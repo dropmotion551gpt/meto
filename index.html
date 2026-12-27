@@ -1,0 +1,1377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,4 90,27 90,73 50,96 10,73 10,27' fill='%232563EB'/%3E%3Ctext x='50' y='66' font-size='46' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+<title>METO — Your AI Workforce. One Platform.</title>
+<meta name="description" content="METO: build AI agents, agent teams and real automations. Voice mode, templates, workflow studio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#2563EB;--blue-d:#1D4ED8;--light:#EAF3FF;--light2:#F5F9FF;--white:#fff;--ink:#0F1E3D;--mut:#5B6B8C;--line:#DCE8FA;--ok:#15803D;--bad:#B91C1C;--r:18px;--sh:0 8px 28px rgba(37,99,235,.10);--sh2:0 16px 40px rgba(37,99,235,.16)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Plus Jakarta Sans","Noto Sans Devanagari",system-ui,sans-serif;background:var(--light2);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:Sora,"Noto Sans Devanagari",sans-serif;margin:0;letter-spacing:-.02em}
+p{margin:0}button{font-family:inherit;cursor:pointer}input,select,textarea{font-family:inherit}
+a{color:var(--blue)}
+/* layout */
+.app{display:flex;min-height:100vh}
+.sidebar{display:none}
+.main{flex:1;min-width:0;padding:18px 16px 110px;max-width:1120px;margin:0 auto;width:100%}
+.topbar{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo b{font-family:Sora,system-ui,sans-serif;font-size:22px;letter-spacing:.06em}
+.logo small{display:block;font-size:10.5px;color:var(--mut);font-weight:600;letter-spacing:0}
+.spacer{flex:1}
+.iconbtn{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--white);display:grid;place-items:center;color:var(--blue);transition:.18s;position:relative;flex:none}
+.iconbtn:hover{transform:translateY(-2px);box-shadow:var(--sh);border-color:var(--blue)}
+.iconbtn:active{transform:scale(.94)}
+.iconbtn svg{width:21px;height:21px}
+.dot{position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.langbtn{height:44px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--white);font-weight:800;color:var(--blue);transition:.18s}
+.langbtn:active{transform:scale(.95)}
+.voicebtn{height:44px;padding:0 16px;border:none;border-radius:14px;background:var(--blue);color:#fff;font-weight:800;display:flex;gap:8px;align-items:center;box-shadow:var(--sh);transition:.18s}
+.voicebtn:hover{background:var(--blue-d);transform:translateY(-2px)}
+.voicebtn:active{transform:scale(.95)}
+.voicebtn svg{width:19px;height:19px}
+@media(min-width:960px){
+ .sidebar{display:flex;flex-direction:column;width:264px;flex:none;background:var(--white);border-right:1px solid var(--line);padding:22px 16px;position:sticky;top:0;height:100vh;overflow:auto}
+ .main{padding:30px 34px 60px}
+ .topbar .logo{display:none}
+ .bottomtabs{display:none!important}
+}
+.side-logo{display:flex;align-items:center;gap:11px;padding:2px 6px 18px}
+.side-logo b{font-family:Sora,system-ui,sans-serif;font-size:24px;letter-spacing:.06em}
+.side-logo small{display:block;color:var(--mut);font-size:11px;font-weight:600}
+.navsec{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--mut);margin:16px 8px 7px}
+.navitem{display:flex;align-items:center;gap:11px;width:100%;text-align:left;border:none;background:none;padding:11px 12px;border-radius:13px;font-weight:700;font-size:14.5px;color:var(--ink);transition:.16s;min-height:44px}
+.navitem svg{width:20px;height:20px;color:var(--mut);flex:none}
+.navitem:hover{background:var(--light);transform:translateX(3px)}
+.navitem.on{background:var(--blue);color:#fff;box-shadow:var(--sh)}
+.navitem.on svg{color:#fff}
+.side-voice{margin-top:auto;background:var(--light);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.side-voice p{font-size:13px;color:var(--mut);line-height:1.5;margin:6px 0 12px}
+/* bottom tabs */
+.bottomtabs{position:fixed;left:10px;right:10px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--white);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh2);display:flex;padding:8px;gap:6px;z-index:60}
+.tab{flex:1;border:none;background:none;border-radius:16px;padding:9px 2px 7px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;font-weight:800;color:var(--mut);transition:.18s;min-height:56px}
+.tab svg{width:22px;height:22px}
+.tab.on{background:var(--blue);color:#fff;transform:translateY(-4px);box-shadow:var(--sh)}
+.tab:active{transform:scale(.94)}
+/* components */
+.page{animation:pagein .38s cubic-bezier(.2,.9,.3,1)}
+@keyframes pagein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero{background:var(--white);border:1px solid var(--line);border-radius:26px;padding:26px 22px;box-shadow:var(--sh);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:var(--light)}
+.hero>*{position:relative;z-index:1}
+.hero h1{font-size:clamp(26px,5vw,40px);line-height:1.12;max-width:620px}
+.hero h1 span{color:var(--blue)}
+.hero p{color:var(--mut);line-height:1.6;margin-top:10px;max-width:560px;font-size:15px}
+.cmd{display:flex;gap:9px;margin-top:20px;flex-wrap:wrap}
+.cmd input{flex:1;min-width:200px;height:54px;border:1.5px solid var(--line);border-radius:16px;padding:0 16px;font-size:15px;background:var(--light2);outline:none;transition:.18s}
+.cmd input:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px var(--light)}
+.btn{border:none;background:var(--blue);color:#fff;font-weight:800;border-radius:15px;padding:0 20px;min-height:48px;display:inline-flex;align-items:center;gap:8px;justify-content:center;font-size:14.5px;transition:.18s;box-shadow:var(--sh);position:relative;overflow:hidden;text-decoration:none}
+.btn:hover{background:var(--blue-d);transform:translateY(-2px)}
+.btn:active{transform:scale(.96)}
+.btn svg{width:18px;height:18px}
+.btn.ghost{background:var(--white);color:var(--blue);border:1.5px solid var(--line);box-shadow:none}
+.btn.ghost:hover{border-color:var(--blue);background:var(--light)}
+.btn.soft{background:var(--light);color:var(--blue);box-shadow:none}
+.btn.danger{background:var(--white);color:var(--bad);border:1.5px solid #F3D2D2;box-shadow:none}
+.btn.small{min-height:40px;padding:0 14px;border-radius:12px;font-size:13.5px}
+.btn:disabled{opacity:.55;pointer-events:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{border:1px solid var(--line);background:var(--white);border-radius:999px;padding:9px 14px;font-weight:700;font-size:13px;color:var(--ink);transition:.16s;min-height:38px}
+.chip:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px)}
+.chip.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+@media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:18px;transition:.2s}
+.stat:hover{transform:translateY(-3px);box-shadow:var(--sh);border-color:var(--blue)}
+.stat .ic{width:42px;height:42px;border-radius:13px;background:var(--light);color:var(--blue);display:grid;place-items:center;margin-bottom:10px}
+.stat .ic svg{width:21px;height:21px}
+.stat b{font-family:Sora,system-ui,sans-serif;font-size:27px;display:block}
+.stat span{color:var(--mut);font-size:13px;font-weight:600}
+.sec{margin-top:28px}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.sec-head h2{font-size:21px}
+.sec-head p{color:var(--mut);font-size:13.5px;width:100%}
+.grid{display:grid;gap:13px}
+@media(min-width:700px){.grid.c2{grid-template-columns:1fr 1fr}.grid.c3{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:19px;transition:.2s;animation:pagein .4s both}
+.card:hover{transform:translateY(-3px);box-shadow:var(--sh);border-color:#B9D2F7}
+.card h3{font-size:16.5px;margin:10px 0 6px}
+.card p{color:var(--mut);font-size:13.5px;line-height:1.55}
+.card .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.aicon{width:46px;height:46px;border-radius:15px;background:var(--light);color:var(--blue);display:grid;place-items:center;font-family:Sora,system-ui,sans-serif;font-weight:800;font-size:18px}
+.aicon svg{width:23px;height:23px}
+.badge svg{width:14px;height:14px}.chip svg{width:15px;height:15px;vertical-align:-2px}.card h3 svg{width:20px;height:20px;vertical-align:-3px}.badge{display:inline-flex;align-items:center;gap:6px;background:var(--light);color:var(--blue);font-size:11.5px;font-weight:800;padding:5px 10px;border-radius:999px}
+.badge.ok{background:#E7F6EC;color:var(--ok)}.badge.bad{background:#FDECEC;color:var(--bad)}.badge.grey{background:#EEF2F8;color:var(--mut)}
+.empty{background:var(--white);border:1.5px dashed #B9D2F7;border-radius:var(--r);padding:30px 22px;text-align:center;color:var(--mut);line-height:1.6}
+.empty b{color:var(--ink);font-family:Sora,system-ui,sans-serif;display:block;font-size:17px;margin-bottom:6px}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:800;font-size:13px;margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;font-size:15px;background:var(--white);outline:none;transition:.16s;min-height:48px}
+.field textarea{min-height:96px;resize:vertical;line-height:1.55}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px var(--light)}
+.hint{font-size:12.5px;color:var(--mut);line-height:1.55;margin-top:6px}
+.searchbar{display:flex;gap:9px;margin-bottom:14px}
+.searchbar input{flex:1;height:50px;border:1.5px solid var(--line);border-radius:15px;padding:0 16px;font-size:15px;background:var(--white);outline:none;min-width:0}
+.searchbar input:focus{border-color:var(--blue)}
+.output{background:var(--ink);color:#DCEBFF;border-radius:var(--r);padding:18px;white-space:pre-wrap;line-height:1.65;font-size:14px;word-break:break-word;max-height:460px;overflow:auto}
+.output.light{background:var(--light2);color:var(--ink);border:1px solid var(--line)}
+.log{font-family:ui-monospace,Menlo,monospace;font-size:12.8px}
+.toast{opacity:0;visibility:hidden;pointer-events:none;position:fixed;left:50%;transform:translate(-50%,80px);bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--ink);color:#fff;padding:14px 20px;border-radius:15px;font-weight:700;font-size:14px;z-index:200;transition:.35s cubic-bezier(.2,.9,.3,1.2);box-shadow:var(--sh2);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+.modal-bg{position:fixed;inset:0;background:rgba(15,30,61,.45);z-index:120;display:none;align-items:flex-end;justify-content:center;padding:0}
+.modal-bg.open{display:flex}
+.modal{background:var(--white);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;padding:24px 20px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));animation:sheet .35s cubic-bezier(.2,.9,.3,1)}
+@media(min-width:700px){.modal-bg{align-items:center;padding:20px}.modal{border-radius:26px}}
+@keyframes sheet{from{transform:translateY(50px);opacity:0}to{transform:none;opacity:1}}
+.modal h2{font-size:21px;margin-bottom:6px}
+.modal .sub{color:var(--mut);font-size:14px;line-height:1.55;margin-bottom:18px}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps i{flex:1;height:5px;border-radius:99px;background:var(--light)}
+.steps i.on{background:var(--blue)}
+.progress{height:10px;background:var(--light);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--blue);border-radius:99px;transition:width .6s}
+.listrow{display:flex;gap:12px;align-items:center;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:14px 16px;transition:.18s;width:100%;text-align:left}
+.listrow:hover{border-color:var(--blue);transform:translateX(3px)}
+.listrow b{display:block;font-size:14.5px}.listrow span{color:var(--mut);font-size:12.8px}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.menu-item{border:1px solid var(--line);background:var(--white);border-radius:17px;padding:18px 14px;text-align:left;font-weight:800;font-size:14.5px;transition:.18s;min-height:92px}
+.menu-item svg{width:24px;height:24px;color:var(--blue);display:block;margin-bottom:9px}
+.menu-item:hover{border-color:var(--blue);background:var(--light);transform:translateY(-3px)}
+.menu-item:active{transform:scale(.96)}
+/* studio */
+.node{position:relative;background:var(--white);border:1.5px solid var(--line);border-radius:var(--r);padding:16px;transition:.2s}
+.node:hover{border-color:var(--blue)}
+.node.running{border-color:var(--blue);box-shadow:0 0 0 4px var(--light)}
+.node.done{border-color:#A7DDB8}
+.node-head{display:flex;align-items:center;gap:11px;margin-bottom:10px}
+.node-head b{font-size:15px}
+.connector{width:2px;height:26px;background:var(--blue);margin:0 auto;position:relative;opacity:.5}
+.connector:after{content:"";position:absolute;bottom:-1px;left:-4px;border:5px solid transparent;border-top:7px solid var(--blue)}
+.node-lib{display:flex;gap:8px;flex-wrap:wrap}
+.node-lib button{border:1.5px solid var(--line);background:var(--white);border-radius:13px;padding:11px 14px;font-weight:800;font-size:13px;display:flex;gap:7px;align-items:center;transition:.16s;min-height:44px}
+.node-lib button svg{width:17px;height:17px;color:var(--blue)}
+.node-lib button:hover{border-color:var(--blue);background:var(--light);transform:translateY(-2px)}
+.node-lib button:active{transform:scale(.94)}
+.spin{width:18px;height:18px;border:2.5px solid var(--light);border-top-color:var(--blue);border-radius:50%;animation:sp .7s linear infinite;display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* voice mode */
+.voice{position:fixed;inset:0;z-index:150;background:var(--white);display:none;flex-direction:column;align-items:center;padding:22px 20px calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));overflow:auto}
+.voice.open{display:flex}
+.voice-top{width:100%;max-width:560px;display:flex;align-items:center;gap:10px}
+.voice-top b{font-family:Sora,system-ui,sans-serif;letter-spacing:.05em}
+.orb-wrap{position:relative;width:230px;height:230px;display:grid;place-items:center;margin:34px 0 8px;flex:none}
+.ring{position:absolute;border-radius:50%;border:2px solid var(--light);inset:0}
+.ring.r2{inset:26px;border-color:#CFE2FD}.ring.r3{inset:52px;border-color:#A9C8FA}
+.voice.listening .ring{animation:pulse 1.6s ease-out infinite}
+.voice.listening .ring.r2{animation-delay:.3s}.voice.listening .ring.r3{animation-delay:.6s}
+.voice.speaking .ring{animation:pulse 1.1s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.92);opacity:1}100%{transform:scale(1.12);opacity:.15}}
+.orb{width:128px;height:128px;flex:none;aspect-ratio:1;border-radius:50%;background:var(--blue);display:grid;place-items:center;color:#fff;box-shadow:0 22px 50px rgba(37,99,235,.38);transition:.3s;position:relative;z-index:2;border:none}
+.orb svg{width:52px;height:52px}
+.voice.listening .orb{animation:orbp 1.2s ease-in-out infinite}
+.voice.speaking .orb{animation:orbp .7s ease-in-out infinite}
+@keyframes orbp{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+.wave{display:flex;gap:5px;align-items:center;height:44px;margin:8px 0}
+.wave i{width:6px;border-radius:99px;background:var(--blue);height:10px;transition:.2s;opacity:.35}
+.voice.listening .wave i,.voice.speaking .wave i{opacity:1;animation:wv .8s ease-in-out infinite}
+.wave i:nth-child(2){animation-delay:.08s}.wave i:nth-child(3){animation-delay:.16s}.wave i:nth-child(4){animation-delay:.24s}.wave i:nth-child(5){animation-delay:.32s}.wave i:nth-child(6){animation-delay:.4s}.wave i:nth-child(7){animation-delay:.48s}.wave i:nth-child(8){animation-delay:.56s}.wave i:nth-child(9){animation-delay:.64s}
+@keyframes wv{0%,100%{height:10px}50%{height:38px}}
+.vstatus{font-family:Sora,system-ui,sans-serif;font-size:20px;text-align:center}
+.vhint{color:var(--mut);font-size:13.5px;text-align:center;line-height:1.6;margin-top:7px;max-width:440px}
+.transcript{width:100%;max-width:560px;margin-top:18px;display:grid;gap:10px}
+.bubble{border-radius:18px;padding:14px 16px;line-height:1.6;font-size:14.5px;animation:pagein .3s}
+.bubble.you{background:var(--light);margin-left:36px}
+.bubble.meto{background:var(--white);border:1px solid var(--line);margin-right:36px}
+.bubble small{display:block;font-weight:800;font-size:11px;letter-spacing:.08em;color:var(--blue);margin-bottom:4px}
+.voice-controls{display:flex;align-items:center;gap:12px;margin-top:24px;flex-wrap:wrap;justify-content:center}
+.vbtn{width:62px;height:62px;flex:none;align-self:center;aspect-ratio:1;border-radius:50%;border:1.5px solid var(--line);background:var(--white);color:var(--blue);display:grid;place-items:center;transition:.18s}
+.vbtn svg{width:25px;height:25px}
+.vbtn:hover{transform:translateY(-3px);border-color:var(--blue);box-shadow:var(--sh)}
+.vbtn:active{transform:scale(.92)}
+.vbtn.vmain{background:var(--blue);color:#fff;border-color:var(--blue);width:74px;height:74px;min-height:74px;max-height:74px}
+.vbtn.on{background:var(--ink);color:#fff}
+.voice-type{display:flex;gap:9px;width:100%;max-width:560px;margin-top:18px}
+.voice-type input{flex:1;height:52px;border:1.5px solid var(--line);border-radius:15px;padding:0 15px;font-size:15px;outline:none;min-width:0}
+.voice-type input:focus{border-color:var(--blue)}
+@media(max-width:560px){
+ .topbar{gap:7px}
+ .logo{gap:7px;min-width:0}
+ .logo svg{width:34px;height:34px}
+ .logo b{font-size:18px}
+ .logo small{display:none}
+ .iconbtn{width:40px;height:40px;border-radius:12px}
+ .langbtn{height:40px;padding:0 10px;border-radius:12px}
+ .voicebtn{height:40px;padding:0 12px;border-radius:12px;font-size:13.5px}
+ .main{padding-left:13px;padding-right:13px}
+ .hero{padding:22px 17px}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="app">
+ <aside class="sidebar" id="sidebar"></aside>
+ <main class="main">
+  <div class="topbar" id="topbar"></div>
+  <div id="view"></div>
+ </main>
+</div>
+<nav class="bottomtabs" id="bottomtabs"></nav>
+<div class="modal-bg" id="modalBg"><div class="modal" id="modalBox"></div></div>
+<div class="voice" id="voiceMode"></div>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+/* ============ icons ============ */
+var ICONS={
+home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>',
+bot:'<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><circle cx="9" cy="14" r="1" fill="currentColor"/><circle cx="15" cy="14" r="1" fill="currentColor"/><path d="M9.5 17.5h5"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+grid:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
+users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 5.9M18.5 15.4c1.6.7 2.7 2.2 3 4.6"/>',
+flow:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><path d="M6.5 10v4a2 2 0 0 0 2 2H14"/>',
+play:'<path d="M7 4.5v15l13-7.5z"/>',
+runs:'<path d="M4 6h16M4 12h16M4 18h10"/>',
+plug:'<path d="M9 2v6M15 2v6M6 8h12v3a6 6 0 0 1-12 0z"/><path d="M12 17v5"/>',
+book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+chart:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
+gauge:'<path d="M4 14a8 8 0 1 1 16 0"/><path d="M12 14l4-4"/><path d="M2 20h20"/>',
+card:'<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/>',
+gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/>',
+mic:'<rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>',
+search:'<circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.8-4.8"/>',
+bell:'<path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/>',
+x:'<path d="M5 5l14 14M19 5L5 19"/>',
+check:'<path d="m4.5 12.5 5 5 10-11"/>',
+send:'<path d="M21 3 10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8z"/>',
+msg:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-5A8 8 0 1 1 21 12z"/>',
+zap:'<path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9z"/>',
+branch:'<circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 7.5v9M18 10.5c0 4-6 3.5-9.5 5"/>',
+repeat:'<path d="m17 2.5 3.5 3.5L17 9.5"/><path d="M3.5 12V9.5A3.5 3.5 0 0 1 7 6h13.5M7 21.5 3.5 18 7 14.5"/><path d="M20.5 12v2.5A3.5 3.5 0 0 1 17 18H3.5"/>',
+type:'<path d="M5 6V4h14v2M12 4v16M9 20h6"/>',
+flag:'<path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>',
+vol:'<path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>',
+volx:'<path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/>',
+stop:'<rect x="6" y="6" width="12" height="12" rx="2.5"/>',
+trash:'<path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13"/>',
+copy:'<rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+dl:'<path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 19h16"/>',
+up:'<path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5"/><path d="M4 19h16"/>',
+pause:'<path d="M8 5v14M16 5v14"/>',
+edit:'<path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4.2 1.2L5 15z"/>',
+spark:'<path d="M12 3l1.8 5.7L19.5 10l-5.7 1.8L12 17.5l-1.8-5.7L4.5 10l5.7-1.3z"/><path d="M19 16.5l.8 2.2 2.2.8-2.2.8L19 22.5l-.8-2.2-2.2-.8 2.2-.8z"/>',
+help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12v1.5"/><circle cx="12" cy="17" r=".6" fill="currentColor"/>',
+more:'<circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/>',
+key:'<circle cx="8" cy="15" r="4.5"/><path d="m11.2 11.8 8.3-8.3M16 7l3 3M13.5 9.5l2 2"/>',
+shield:'<path d="M12 3l7 2.5v6c0 4.6-3 7.7-7 9.5-4-1.8-7-4.9-7-9.5v-6z"/><path d="m9 11.5 2.2 2.2L15.5 9.5"/>'
+};
+function ic(n){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[n]||ICONS.spark)+'</svg>';}
+function logoSVG(s){s=s||42;return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,3 91,26.5 91,73.5 50,97 9,73.5 9,26.5" fill="#2563EB"/><path d="M28 70V32l22 20 22-20v38" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="76" r="4" fill="#fff"/></svg>';}
+/* ============ i18n ============ */
+var STR={
+en:{home:"Home",agents:"Agents",create:"Create Agent",templates:"Templates",teams:"Agent Teams",studio:"Automation Studio",workflows:"Workflows",runs:"Runs",integrations:"Integrations",knowledge:"Knowledge",analytics:"Analytics",usage:"Usage & Credits",billing:"Billing & Plans",settings:"Settings",help:"Help",more:"More",voice:"Voice",workspace:"WORKSPACE",automation:"AUTOMATION",resources:"RESOURCES",account:"ACCOUNT",
+heroT:'Your AI workforce is <span>ready.</span>',heroP:"Build intelligent agents. Automate repetitive work. Focus on growth. Everything you create is saved on this device and can be exported anytime.",
+cmdPh:"What should METO do?",run:"Run",totalAgents:"Total Agents",activeAgents:"Active Agents",completed:"Completed Runs",workflowsN:"Workflows",success:"Success Rate",quick:"Quick actions",recent:"Recent activity",noRuns:"No runs yet",noRunsP:"Run an agent or a workflow and its real result will appear here with full logs.",
+myAgents:"My Agents",myAgentsP:"Your agents and their sub-agent teams. Run them anytime.",searchAgents:"Search agents...",noAgents:"No agents yet",noAgentsP:"Install a ready template below or create your own agent in one minute.",install:"Install",installed:"Installed",templatesP:"24 ready agents. Install creates a real, editable agent in your workspace.",all:"All",
+teamsP:"Specialist agents working one after another on the same task, sharing context.",studioP:"Build a real workflow: trigger, AI, WhatsApp draft, HTTP, logic and output — then run it with live logs.",runsP:"Every agent, team and workflow execution, with status, duration and result.",intP:"Honest status for every connection. Nothing here pretends to be connected when it is not.",knowP:"Save notes and business facts. Agents can use them as context when they run.",analyticsP:"Charts built only from your real executions on this device.",usageP:"Your real usage on this device. No fake numbers.",billingP:"Start free. Upgrade with UPI and WhatsApp activation — no card needed.",settingsP:"Profile, AI key, language and your data.",helpP:"How METO web works, honestly."},
+hi:{home:"होम",agents:"एजेंट्स",create:"एजेंट बनाएँ",templates:"टेम्पलेट्स",teams:"एजेंट टीम्स",studio:"ऑटोमेशन स्टूडियो",workflows:"वर्कफ़्लो",runs:"रन्स",integrations:"इंटीग्रेशन",knowledge:"नॉलेज",analytics:"एनालिटिक्स",usage:"उपयोग",billing:"प्लान और बिलिंग",settings:"सेटिंग्स",help:"मदद",more:"और",voice:"वॉइस",workspace:"वर्कस्पेस",automation:"ऑटोमेशन",resources:"संसाधन",account:"अकाउंट",
+heroT:'आपकी AI वर्कफ़ोर्स <span>तैयार है।</span>',heroP:"स्मार्ट एजेंट बनाएँ। दोहराया काम ऑटोमेट करें। ग्रोथ पर ध्यान दें। आपका डेटा इसी डिवाइस पर सेव होता है और कभी भी एक्सपोर्ट कर सकते हैं।",
+cmdPh:"METO से क्या करवाना है?",run:"चलाएँ",totalAgents:"कुल एजेंट्स",activeAgents:"एक्टिव एजेंट्स",completed:"पूरे हुए रन्स",workflowsN:"वर्कफ़्लो",success:"सफलता दर",quick:"क्विक एक्शन",recent:"हाल की गतिविधि",noRuns:"अभी कोई रन नहीं",noRunsP:"कोई एजेंट या वर्कफ़्लो चलाएँ, उसका असली रिज़ल्ट यहाँ पूरे लॉग के साथ दिखेगा।",
+myAgents:"मेरे एजेंट्स",myAgentsP:"आपके एजेंट्स और उनकी सब-एजेंट टीमें। कभी भी चलाएँ।",searchAgents:"एजेंट खोजें...",noAgents:"अभी कोई एजेंट नहीं",noAgentsP:"नीचे से तैयार टेम्पलेट इंस्टॉल करें या एक मिनट में अपना एजेंट बनाएँ।",install:"इंस्टॉल",installed:"इंस्टॉल है",templatesP:"24 तैयार एजेंट्स। इंस्टॉल करने से आपके वर्कस्पेस में असली, एडिट होने वाला एजेंट बनता है।",all:"सभी",
+teamsP:"विशेषज्ञ एजेंट्स एक ही काम पर एक के बाद एक, साझा संदर्भ के साथ काम करते हैं।",studioP:"असली वर्कफ़्लो बनाएँ: ट्रिगर, AI, WhatsApp ड्राफ़्ट, HTTP, लॉजिक और आउटपुट — फिर लाइव लॉग के साथ चलाएँ।",runsP:"हर एजेंट, टीम और वर्कफ़्लो का रन — स्टेटस, समय और रिज़ल्ट के साथ।",intP:"हर कनेक्शन की सच्ची स्थिति। जो कनेक्ट नहीं है, वह कनेक्ट होने का दिखावा नहीं करता।",knowP:"नोट्स और बिज़नेस जानकारी सेव करें। एजेंट रन के समय इन्हें संदर्भ के रूप में उपयोग कर सकते हैं।",analyticsP:"चार्ट सिर्फ़ आपके असली रन्स से बनते हैं, इसी डिवाइस पर।",usageP:"इसी डिवाइस पर आपका असली उपयोग। कोई नकली संख्या नहीं।",billingP:"फ़्री शुरू करें। UPI और WhatsApp एक्टिवेशन से अपग्रेड करें — कार्ड की ज़रूरत नहीं।",settingsP:"प्रोफ़ाइल, AI कुंजी, भाषा और आपका डेटा।",helpP:"METO वेब कैसे काम करता है, ईमानदारी से।"}};
+function t(k){var l=S.settings.lang||"en";return (STR[l]&&STR[l][k])||STR.en[k]||k;}
+/* ============ state ============ */
+var LS="meto_web_v1";
+var S;
+function defState(){return {agents:[],workflows:[],executions:[],notes:[],teams:[],settings:{lang:"en",name:"",geminiKey:"",founderWA:"",plan:"Free"},usage:{aiCalls:0,localRuns:0}};}
+function load(){try{var raw=localStorage.getItem(LS);S=raw?JSON.parse(raw):defState();}catch(e){S=defState();}
+ var d=defState();for(var k in d){if(S[k]===undefined)S[k]=d[k];}for(var k2 in d.settings){if(S.settings[k2]===undefined)S.settings[k2]=d.settings[k2];}}
+function save(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){toast("Storage full — export your data from Settings");}}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function toast(m){var el=document.getElementById("toast");el.textContent=m;el.classList.add("show");clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove("show");},2600);}
+function fmtTime(ts){try{return new Date(ts).toLocaleString(S.settings.lang==="hi"?"hi-IN":"en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});}catch(e){return ""+ts;}}
+load();
+var page="home", tplCat="All", agentQuery="", noteQuery="", editingAgent=null, wizStep=1, wizDraft=null, studioDraft=null, runTarget=null;
+/* ============ templates (24) ============ */
+function T(name,cat,desc,ins,subs){return{name:name,cat:cat,desc:desc,instructions:ins,subAgents:(subs||[]).map(function(s){return{name:s[0],role:s[1]};})};}
+var TEMPLATES=[
+T("Business Analyst","Business","Turns business numbers and notes into clear decisions, risks and next actions.","Analyse the given business input. Give: 1) Summary 2) Key numbers/facts 3) Risks 4) Three next actions with priority. Be specific, never invent numbers.",[["Data Checker","Verify facts and numbers"],["Strategy Writer","Turn analysis into actions"]]),
+T("Market Researcher","Business","Researches a market, competitors and customer needs into a short brief.","Research brief on the topic: market size signals, main competitors, customer pain points, entry opportunities. Mark anything uncertain as 'verify'.",[["Competitor Scout","List competitors and gaps"],["Insight Writer","Summarise opportunities"]]),
+T("Strategy Assistant","Business","Builds a practical 30-60-90 day plan for any goal.","Create a 30-60-90 day plan for the goal: milestones, weekly actions, resources needed, success metric for each phase.",[["Planner","Break goal into phases"],["Risk Reviewer","Find blockers early"]]),
+T("Startup Idea Validator","Business","Tests an idea: customer, problem, price, first 10 users plan.","Validate the idea: who pays, what problem, price guess with reasoning, how to get first 10 users this week, biggest risk and cheapest test.",[["Customer Lens","Check who really pays"],["Test Designer","Cheapest validation test"]]),
+T("Personal Assistant","Productivity","Plans your day, prioritises tasks and drafts reminders.","From the input, make a prioritised plan: top 3 tasks, time blocks, what to drop or delay, and one reminder message draft.",[["Prioritiser","Rank tasks by impact"],["Scheduler","Make time blocks"]]),
+T("Meeting Assistant","Productivity","Meeting notes into decisions, owners and follow-up message.","Convert notes into: decisions, action items with owner and deadline, open questions, and a short follow-up message ready to send.",[["Note Cleaner","Extract decisions"],["Follow-up Writer","Draft the follow-up"]]),
+T("Email Manager","Productivity","Drafts professional emails in Hindi or English, any tone.","Write a ready-to-send email for the purpose given. Give subject line, polite body, clear call to action. Offer a shorter version too.",[["Tone Checker","Keep tone professional"]]),
+T("Study Coach","Productivity","Turns any topic into a study plan, notes and quiz questions.","Teach the topic simply: key points, memory tricks, 5 practice questions with answers, and a 7-day revision plan.",[["Note Maker","Simple key points"],["Quiz Maker","Practice questions"]]),
+T("Content Creator","Marketing","Reel, post and caption ideas with hooks that stop the scroll.","Create content pack: 3 hooks, one 30-second script, caption, hashtags, CTA. Keep language simple and audience-specific.",[["Hook Writer","Scroll-stopping hooks"],["Script Writer","30-second script"],["Caption Writer","Caption and hashtags"]]),
+T("SEO Agent","Marketing","Keyword ideas, titles and article outline for Google ranking.","For the topic: 10 keyword ideas (easy to hard), 5 titles, article outline with headings, meta description under 155 characters.",[["Keyword Scout","Find keyword ideas"],["Outline Builder","Article structure"]]),
+T("Social Media Manager","Marketing","7-day content calendar for Instagram, YouTube and WhatsApp.","Make a 7-day content calendar: day, platform, topic, hook, format, CTA. Mix education, proof and selling posts.",[["Calendar Planner","7-day plan"],["Hook Writer","Daily hooks"]]),
+T("Ad Copy Writer","Marketing","Short ad copies for Meta and Google with strong offers.","Write 5 ad copies: headline, primary text, CTA button text. Different angles: pain, result, offer, curiosity, trust.",[["Angle Finder","Different selling angles"]]),
+T("Lead Researcher","Sales","Finds who to contact and writes the first outreach message.","For the target customer: where to find them, what to check before contacting, first message draft, follow-up message draft.",[["Prospect Finder","Where leads are"],["Outreach Writer","First message"]]),
+T("Sales Assistant","Sales","Handles objections and writes closing messages that feel human.","For the product and objection: reply that answers the objection, proof point to add, closing question, follow-up if no reply in 2 days.",[["Objection Handler","Calm, clear replies"]]),
+T("CRM Assistant","Sales","Cleans customer notes into follow-up lists and next steps.","From customer notes: who to follow up today, message for each, who is hot/warm/cold and why, next step per customer.",[["Follow-up Planner","Today's follow-up list"]]),
+T("Quotation Maker","Sales","Professional quotation draft with items, total and terms.","Make a quotation: item table with qty, rate, amount; subtotal, GST if mentioned, grand total, payment terms, validity. Calculate carefully.",[["Calculator","Check totals"],["Terms Writer","Payment terms"]]),
+T("Customer Support","Support","Polite, fast replies for common customer questions.","Write a support reply: acknowledge, clear answer, next step, polite closing. Also give a one-line short version for WhatsApp.",[["Reply Writer","Clear support reply"]]),
+T("Ticket Classifier","Support","Sorts complaints by urgency and suggests the right response.","Classify each issue: category, urgency (high/medium/low), suggested reply, escalate or not and why.",[["Classifier","Urgency and category"]]),
+T("FAQ Agent","Support","Builds a ready FAQ list from product details.","Create 10 FAQs with short answers from the product info. Add 3 questions customers ask before buying.",[["Question Finder","Real customer questions"]]),
+T("Review Reply Agent","Support","Replies to good and bad reviews professionally.","Write review replies: thank, address the point, invite back. For bad reviews: apologise, fix offer, move to private chat.",[["Tone Keeper","Calm and professional"]]),
+T("Data Analyst","Data","Explains data in plain words: trends, problems, actions.","Analyse the data given: main trend, best and worst performer, possible reason, 3 actions. Show calculations you used.",[["Trend Finder","Spot patterns"],["Action Writer","What to do next"]]),
+T("Report Generator","Data","Weekly or monthly report in a clean, shareable format.","Create a report: headline result, key numbers table, what improved, what dropped, next period plan.",[["Number Checker","Verify figures"]]),
+T("Spreadsheet Assistant","Data","Formulas and sheet structure for Excel and Google Sheets.","Give exact formulas with cell examples, sheet structure, and common mistakes to avoid for the task described.",[["Formula Writer","Exact formulas"]]),
+T("Price Calculator","Data","Profit, margin, GST and discount calculations with clear steps.","Calculate step by step: cost, margin, GST, discount, final price and profit per unit. Show every formula used.",[["Calculator","Step-by-step maths"]])
+];
+var CATS=["All","Business","Productivity","Marketing","Sales","Support","Data"];
+/* ============ AI engine ============ */
+var MODELS=["gemini-3.5-flash-lite","gemini-2.5-flash-lite","gemini-2.0-flash"];
+function gemini(prompt){
+ var key=(S.settings.geminiKey||"").trim();
+ if(!key)return Promise.reject(new Error("NO_KEY"));
+ var attempt=function(i){
+  if(i>=MODELS.length)return Promise.reject(new Error("All Gemini models failed. Check key / quota in Settings."));
+  return fetch("https://generativelanguage.googleapis.com/v1beta/models/"+MODELS[i]+":generateContent",{
+   method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},
+   body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})
+  }).then(function(r){return r.json().then(function(j){
+   if(!r.ok)throw new Error((j.error&&j.error.message)||("HTTP "+r.status));
+   var txt=j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts&&j.candidates[0].content.parts.map(function(p){return p.text||"";}).join("");
+   if(!txt)throw new Error("Empty AI response");
+   S.usage.aiCalls++;save();return txt;
+  });}).catch(function(e){if(i<MODELS.length-1)return attempt(i+1);throw e;});
+ };
+ return attempt(0);
+}
+function localBrain(agent,input){
+ S.usage.localRuns++;save();
+ var lines=[];
+ lines.push(agent.name+" — result (Local mode)");
+ lines.push("");
+ lines.push("Task: "+input);
+ lines.push("");
+ lines.push("Plan based on this agent's instructions:");
+ String(agent.instructions||"").split(/[.\n]/).map(function(s){return s.trim();}).filter(Boolean).slice(0,6).forEach(function(s,i){lines.push((i+1)+". "+s);});
+ lines.push("");
+ lines.push("Ready draft:");
+ lines.push("Namaste! "+input.charAt(0).toUpperCase()+input.slice(1)+" — is par kaam shuru kar diya hai. Pehla step aaj hi complete hoga, phir main aapko update bhejunga. Koi sawal ho to yahin reply karein.");
+ lines.push("");
+ lines.push("Next actions:");
+ lines.push("- Upar wale plan ke step 1 ko aaj complete karein");
+ lines.push("- Result check karke agent ko dobara run karein");
+ lines.push("");
+ lines.push("Note: Yeh Local mode hai (bina AI key). Settings me free Gemini key dalne par yehi agent asli AI jawab dega.");
+ return lines.join("\n");
+}
+function knowledgeContext(){
+ if(!S.notes.length)return "";
+ return "\n\nKnowledge base (user notes):\n"+S.notes.slice(0,8).map(function(n){return "- "+n.title+": "+n.body.slice(0,300);}).join("\n");
+}
+function runAgentCore(agent,input,onStep){
+ var subs=agent.subAgents||[];
+ var chain=Promise.resolve("");
+ var results=[];
+ var step=function(label,promptFn){
+  chain=chain.then(function(){
+   if(onStep)onStep(label);
+   var prompt=promptFn(results.join("\n\n"));
+   if((S.settings.geminiKey||"").trim()){
+    return gemini(prompt).then(function(txt){results.push("## "+label+"\n"+txt);});
+   }
+   return new Promise(function(res){setTimeout(function(){results.push("## "+label+"\n"+localBrain({name:label,instructions:agent.instructions},input));res();},450);});
+  });
+ };
+ if(subs.length){
+  subs.forEach(function(sa){
+   step(sa.name+" ("+(sa.role||"sub-agent")+")",function(prev){
+    return "You are "+sa.name+", a sub-agent of "+agent.name+". Your role: "+(sa.role||"")+".\nMain agent instructions: "+agent.instructions+knowledgeContext()+"\n\nTask: "+input+(prev?"\n\nPrevious sub-agent output:\n"+prev:"")+"\n\nDo only your part. Be practical and specific. Reply in the same language as the task (Hindi task = Hindi/Hinglish reply).";
+   });
+  });
+  step(agent.name+" — Final",function(prev){
+   return "You are "+agent.name+". Instructions: "+agent.instructions+knowledgeContext()+"\n\nTask: "+input+"\n\nSub-agent outputs:\n"+prev+"\n\nCombine into one final, ready-to-use result. No repetition.";
+  });
+ }else{
+  step(agent.name,function(){
+   return "You are "+agent.name+". "+(agent.desc||"")+"\nInstructions: "+agent.instructions+knowledgeContext()+"\n\nTask: "+input+"\n\nGive a complete, ready-to-use result. Reply in the same language as the task.";
+  });
+ }
+ return chain.then(function(){
+  var out=results.join("\n\n");
+  if(!(S.settings.geminiKey||"").trim()&&!subs.length)out=localBrain(agent,input);
+  return out;
+ });
+}
+function logExec(kind,name,status,input,output,started){
+ var ex={id:uid(),kind:kind,name:name,status:status,input:String(input||"").slice(0,500),output:String(output||"").slice(0,6000),started:started,ended:Date.now(),duration:Date.now()-started};
+ S.executions.unshift(ex);S.executions=S.executions.slice(0,200);save();return ex;
+}
+
+/* ============ navigation ============ */
+var NAV=[
+ {sec:"workspace",items:[["home","home"],["agents","bot"],["create","plus"],["templates","grid"],["teams","users"]]},
+ {sec:"automation",items:[["studio","flow"],["runs","runs"]]},
+ {sec:"resources",items:[["integrations","plug"],["knowledge","book"],["analytics","chart"]]},
+ {sec:"account",items:[["usage","gauge"],["billing","card"],["settings","gear"],["help","help"]]}
+];
+function go(p){page=p;render();window.scrollTo({top:0,behavior:"smooth"});}
+function renderChrome(){
+ var sb=document.getElementById("sidebar");
+ var h='<div class="side-logo">'+logoSVG(44)+'<div><b>METO</b><small>Your AI Workforce. One Platform.</small></div></div>';
+ NAV.forEach(function(g){h+='<div class="navsec">'+t(g.sec)+'</div>';
+  g.items.forEach(function(it){h+='<button class="navitem'+(page===it[0]?" on":"")+'" onclick="go(\''+it[0]+'\')">'+ic(it[1])+t(it[0])+'</button>';});});
+ h+='<div class="side-voice"><b style="font-family:Sora,system-ui,sans-serif">METO Voice Mode</b><p>'+(S.settings.lang==="hi"?"बोलिए, METO सुनेगा और बोलकर जवाब देगा।":"Talk to METO. It listens and replies in voice.")+'</p><button class="btn" style="width:100%" onclick="openVoice()">'+ic("mic")+t("voice")+'</button></div>';
+ sb.innerHTML=h;
+ var tb=document.getElementById("topbar");
+ tb.innerHTML='<a class="logo" href="#" onclick="go(\'home\');return false">'+logoSVG(40)+'<span><b>METO</b><small>Your AI Workforce. One Platform.</small></span></a><div class="spacer"></div>'
+  +'<button class="iconbtn" aria-label="Search" onclick="openSearch()">'+ic("search")+'</button>'
+  +'<button class="iconbtn" aria-label="Notifications" onclick="openNotifs()">'+ic("bell")+(S.executions.length?'<span class="dot"></span>':'')+'</button>'
+  +'<button class="langbtn" onclick="toggleLang()">'+(S.settings.lang==="hi"?"EN":"हिं")+'</button>'
+  +'<button class="voicebtn" onclick="openVoice()">'+ic("mic")+t("voice")+'</button>';
+ var tabs=[["home","home"],["agents","bot"],["studio","flow","Studio"],["runs","runs"],["more","more"]];
+ document.getElementById("bottomtabs").innerHTML=tabs.map(function(x){
+  var on=(page===x[0])||(x[0]==="more"&&["templates","teams","integrations","knowledge","analytics","usage","billing","settings","help","create"].indexOf(page)>-1);
+  return '<button class="tab'+(on?" on":"")+'" onclick="'+(x[0]==="more"?"openMore()":"go('"+x[0]+"')")+'">'+ic(x[1])+(x[2]||t(x[0]))+'</button>';
+ }).join("");
+}
+function toggleLang(){S.settings.lang=S.settings.lang==="hi"?"en":"hi";save();render();toast(S.settings.lang==="hi"?"भाषा: हिंदी":"Language: English");}
+function openMore(){
+ var items=[["create","plus"],["templates","grid"],["teams","users"],["integrations","plug"],["knowledge","book"],["analytics","chart"],["usage","gauge"],["billing","card"],["settings","gear"],["help","help"]];
+ openModal('<h2>METO</h2><p class="sub">Your AI Workforce. One Platform.</p><div class="menu-grid">'
+  +items.map(function(i){return '<button class="menu-item" onclick="closeModal();go(\''+i[0]+'\')">'+ic(i[1])+t(i[0])+'</button>';}).join("")
+  +'</div><button class="btn soft" style="width:100%;margin-top:14px" onclick="closeModal();openVoice()">'+ic("mic")+'METO Voice Mode</button>');
+}
+function openSearch(){
+ openModal('<h2>'+t("searchAgents")+'</h2><p class="sub">Agents + Templates</p><div class="searchbar"><input id="gq" placeholder="Search..." oninput="globalSearch(this.value)"></div><div id="gres" class="grid"></div>');
+ setTimeout(function(){var e=document.getElementById("gq");if(e)e.focus();globalSearch("");},60);
+}
+function globalSearch(q){
+ q=(q||"").toLowerCase();var out=[];
+ S.agents.filter(function(a){return a.name.toLowerCase().indexOf(q)>-1;}).forEach(function(a){out.push('<button class="listrow" onclick="closeModal();go(\'agents\')"><span class="aicon">'+esc(a.name[0]||"M")+'</span><span><b>'+esc(a.name)+'</b><span>'+esc(a.category||"Agent")+'</span></span></button>');});
+ TEMPLATES.filter(function(x){return x.name.toLowerCase().indexOf(q)>-1;}).slice(0,8).forEach(function(x){out.push('<button class="listrow" onclick="closeModal();go(\'templates\')"><span class="aicon">'+ic("grid")+'</span><span><b>'+esc(x.name)+'</b><span>Template · '+esc(x.cat)+'</span></span></button>');});
+ document.getElementById("gres").innerHTML=out.join("")||'<div class="empty"><b>Nothing found</b>Try another word.</div>';
+}
+function openNotifs(){
+ var h='<h2>Notifications</h2><p class="sub">Your latest real activity on this device.</p><div class="grid">';
+ if(!S.executions.length)h+='<div class="empty"><b>'+t("noRuns")+'</b>'+t("noRunsP")+'</div>';
+ S.executions.slice(0,8).forEach(function(e){h+='<button class="listrow" onclick="closeModal();go(\'runs\')"><span class="aicon">'+ic(e.status==="Completed"?"check":"x")+'</span><span><b>'+esc(e.name)+'</b><span>'+e.status+' · '+fmtTime(e.started)+'</span></span></button>';});
+ openModal(h+'</div>');
+}
+/* ============ modal ============ */
+function openModal(html){document.getElementById("modalBox").innerHTML=html;document.getElementById("modalBg").classList.add("open");}
+function closeModal(){document.getElementById("modalBg").classList.remove("open");}
+document.getElementById("modalBg").addEventListener("click",function(e){if(e.target===this)closeModal();});
+function confirmBox(title,body,btnLabel,fn){
+ window._confirmFn=fn;
+ openModal('<h2>'+esc(title)+'</h2><p class="sub">'+esc(body)+'</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn danger" style="flex:1" onclick="closeModal();window._confirmFn()">'+esc(btnLabel)+'</button><button class="btn ghost" style="flex:1" onclick="closeModal()">Cancel</button></div>');
+}
+/* ============ pages ============ */
+function stats(){
+ var done=S.executions.filter(function(e){return e.status==="Completed";}).length;
+ var rate=S.executions.length?Math.round(done/S.executions.length*100):0;
+ return {total:S.agents.length,active:S.agents.filter(function(a){return a.active;}).length,done:done,wf:S.workflows.length,rate:rate};
+}
+function agentCard(a,i){
+ return '<article class="card" style="animation-delay:'+(i*0.05)+'s"><div style="display:flex;gap:12px;align-items:flex-start"><span class="aicon">'+esc((a.name||"M")[0].toUpperCase())+'</span><div style="flex:1;min-width:0"><span class="badge '+(a.active?"ok":"grey")+'">'+(a.active?"Active":"Paused")+'</span> <span class="badge">'+esc(a.category||"General")+'</span><h3>'+esc(a.name)+'</h3><p>'+esc(a.desc||"")+'</p></div></div>'
+ +((a.subAgents&&a.subAgents.length)?'<p style="margin-top:10px"><b style="color:var(--blue)">'+a.subAgents.length+' sub-agents:</b> '+a.subAgents.map(function(s){return esc(s.name);}).join(" → ")+'</p>':"")
+ +'<p class="hint">'+(a.runs||0)+' runs'+(a.lastRun?" · last "+fmtTime(a.lastRun):"")+'</p>'
+ +'<div class="row"><button class="btn small" onclick="openRunAgent(\''+a.id+'\')">'+ic("play")+'Run</button>'
+ +'<button class="btn small ghost" onclick="editAgent(\''+a.id+'\')">'+ic("edit")+'Edit</button>'
+ +'<button class="btn small ghost" onclick="toggleAgent(\''+a.id+'\')">'+ic(a.active?"pause":"zap")+(a.active?"Pause":"Activate")+'</button>'
+ +'<button class="btn small ghost" onclick="dupAgent(\''+a.id+'\')">'+ic("copy")+'</button>'
+ +'<button class="btn small danger" onclick="delAgent(\''+a.id+'\')">'+ic("trash")+'</button></div></article>';
+}
+function tplCard(x,i){
+ var installed=S.agents.some(function(a){return a.name===x.name;});
+ return '<article class="card" style="animation-delay:'+(i*0.04)+'s"><span class="aicon">'+ic("spark")+'</span><h3>'+esc(x.name)+'</h3><p>'+esc(x.desc)+'</p>'
+ +'<p style="margin-top:9px"><span class="badge">'+esc(x.cat)+'</span>'+(x.subAgents.length?' <span class="badge">'+x.subAgents.length+' sub-agents</span>':"")+'</p>'
+ +'<div class="row"><button class="btn small" '+(installed?"disabled":"")+' onclick="installTpl(\''+esc(x.name).replace(/'/g,"\\'")+'\')">'+ic(installed?"check":"plus")+(installed?t("installed"):t("install"))+'</button>'
+ +'<button class="btn small ghost" onclick="previewTpl(\''+esc(x.name).replace(/'/g,"\\'")+'\')">Preview</button></div></article>';
+}
+function pageHome(){
+ var st=stats();
+ var h='<section class="hero page"><span class="badge">'+ic("zap")+' METO Web · '+(S.settings.geminiKey?"AI Connected":"Local Mode")+'</span><h1 style="margin-top:12px">'+t("heroT")+'</h1><p>'+t("heroP")+'</p>'
+ +'<div class="cmd"><input id="cmdInput" placeholder="'+t("cmdPh")+'" onkeydown="if(event.key===\'Enter\')runCommand()"><button class="btn" onclick="runCommand()">'+ic("send")+t("run")+'</button><button class="btn soft" onclick="openVoice()">'+ic("mic")+t("voice")+'</button></div>'
+ +'<div class="chips">'
+ +["Create a research agent","Instagram reel ke liye script banao","Meri dukaan ke liye WhatsApp message likho","Build a lead generation workflow"].map(function(c){return '<button class="chip" onclick="document.getElementById(\'cmdInput\').value=\''+c+'\';runCommand()">'+c+'</button>';}).join("")
+ +'</div><div id="cmdOut"></div></section>';
+ h+='<div class="stats">'
+  +[[st.total,t("totalAgents"),"bot"],[st.active,t("activeAgents"),"zap"],[st.done,t("completed"),"check"],[st.rate+"%",t("success"),"chart"]].map(function(s){
+   return '<div class="stat"><span class="ic">'+ic(s[2])+'</span><b>'+s[0]+'</b><span>'+s[1]+'</span></div>';}).join("")
+  +'</div>';
+ h+='<section class="sec"><div class="sec-head"><h2>'+t("quick")+'</h2></div><div class="grid c2">'
+  +[["create","plus","Create Agent","Name, instructions, sub-agents — ready in 1 minute."],["studio","flow","Build Workflow","Trigger → AI → WhatsApp / HTTP → Output, with live logs."],["templates","grid","Explore Templates","24 ready agents for business, sales, content and support."],["integrations","plug","Connect Integration","Gemini AI, WhatsApp drafts, webhooks — honest status."]].map(function(q){
+   return '<button class="card" style="text-align:left" onclick="go(\''+q[0]+'\')"><span class="aicon">'+ic(q[1])+'</span><h3>'+q[2]+'</h3><p>'+q[3]+'</p></button>';}).join("")
+  +'</div></section>';
+ if(S.agents.length){
+  h+='<section class="sec"><div class="sec-head"><h2>'+t("myAgents")+'</h2><div class="spacer"></div><button class="btn small ghost" onclick="go(\'agents\')">View all</button></div><div class="grid c2">'
+   +S.agents.slice(0,4).map(agentCard).join("")+'</div></section>';
+ }
+ h+='<section class="sec"><div class="sec-head"><h2>'+t("recent")+'</h2></div>';
+ if(!S.executions.length)h+='<div class="empty"><b>'+t("noRuns")+'</b>'+t("noRunsP")+'<div style="margin-top:16px"><button class="btn" onclick="go(\'templates\')">'+ic("grid")+t("templates")+'</button></div></div>';
+ else h+='<div class="grid">'+S.executions.slice(0,5).map(execRow).join("")+'</div>';
+ h+='</section>';
+ h+='<section class="sec"><div class="sec-head"><h2>'+t("templates")+'</h2><div class="spacer"></div><button class="btn small ghost" onclick="go(\'templates\')">All 24</button></div><div class="grid c3">'
+  +TEMPLATES.slice(0,6).map(tplCard).join("")+'</div></section>';
+ return h;
+}
+function runCommand(){
+ var v=document.getElementById("cmdInput").value.trim();if(!v){toast("Pehle kuch likho / Type a task");return;}
+ var out=document.getElementById("cmdOut");
+ var low=v.toLowerCase();
+ if(/^(create|banao|make).*(agent)/.test(low)||low.indexOf("agent banao")>-1){
+  var name=v.replace(/\b(create|make|banao|an|a|agent|ek)\b/gi,"").trim()||"My Agent";
+  name=name.charAt(0).toUpperCase()+name.slice(1);
+  createAgentFrom(name,"Created from command center","Help the user with: "+v+". Give practical, ready-to-use output step by step.","General",[]);
+  out.innerHTML='<div class="output light" style="margin-top:16px">Agent "'+esc(name)+'" created and active. Open Agents to run it.</div>';
+  toast("Agent created: "+name);setTimeout(render,900);return;
+ }
+ if(low.indexOf("workflow")>-1||low.indexOf("automation")>-1){go("studio");toast("Automation Studio — workflow banao");return;}
+ out.innerHTML='<div style="margin-top:16px"><span class="spin"></span> METO soch raha hai...</div>';
+ var started=Date.now();
+ var finish=function(txt,status){
+  logExec("Command","Command Center",status,v,txt,started);
+  out.innerHTML='<div class="output light" style="margin-top:16px">'+esc(txt)+'</div><div class="chips"><button class="chip" onclick="createAgentFromCmd()">'+ic("plus")+' Is kaam ka agent banao</button><button class="chip" onclick="copyText(document.querySelector(\'#cmdOut .output\').innerText)">Copy</button></div>';
+  window._lastCmd=v;
+ };
+ if((S.settings.geminiKey||"").trim()){
+  gemini("You are METO, an AI workforce platform assistant. Help with this task practically, step by step, ready-to-use output. Reply in the user's language.\n\nTask: "+v+knowledgeContext())
+   .then(function(x){finish(x,"Completed");}).catch(function(e){finish("AI error: "+e.message+"\n\nLocal plan:\n"+localBrain({name:"METO",instructions:"Understand task. Break into steps. Give ready draft. Give next action."},v),"Completed");});
+ }else{
+  setTimeout(function(){finish(localBrain({name:"METO",instructions:"Understand the task. Break it into small steps. Give a ready-to-use draft. Give the next action."},v),"Completed");},500);
+ }
+}
+function createAgentFromCmd(){
+ var v=window._lastCmd||"My task";
+ createAgentFrom(v.slice(0,42),"Created from command center","Help the user with: "+v+". Give practical, ready-to-use output.","General",[]);
+ toast("Agent created");go("agents");
+}
+function createAgentFrom(name,desc,ins,cat,subs){
+ var a={id:uid(),name:name,desc:desc,instructions:ins,category:cat,subAgents:subs||[],active:true,runs:0,created:Date.now(),model:"gemini-3.5-flash-lite",temp:0.7};
+ S.agents.unshift(a);save();return a;
+}
+function copyText(txt){
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(function(){toast("Copied");});
+ else toast("Copy not available in this browser");
+}
+function pageAgents(){
+ var list=S.agents.filter(function(a){return a.name.toLowerCase().indexOf(agentQuery.toLowerCase())>-1;});
+ var h='<div class="page"><div class="sec-head"><div><h2 style="font-size:26px">'+t("myAgents")+'</h2><p>'+t("myAgentsP")+'</p></div><div class="spacer"></div>'
+ +'<button class="btn" onclick="go(\'create\')">'+ic("plus")+t("create")+'</button>'
+ +'<button class="btn ghost" onclick="quickWA()">'+ic("msg")+'WhatsApp Agent</button></div>'
+ +'<div class="searchbar"><input placeholder="'+t("searchAgents")+'" value="'+esc(agentQuery)+'" oninput="agentQuery=this.value;renderKeepFocus(this)"></div>';
+ if(!list.length)h+='<div class="empty"><b>'+t("noAgents")+'</b>'+t("noAgentsP")+'</div>';
+ else h+='<div class="grid c2">'+list.map(agentCard).join("")+'</div>';
+ h+='<section class="sec"><div class="sec-head"><h2>'+t("templates")+'</h2></div>'+catChips()+'<div class="grid c3" style="margin-top:14px">'
+  +TEMPLATES.filter(function(x){return tplCat==="All"||x.cat===tplCat;}).map(tplCard).join("")+'</div></section></div>';
+ return h;
+}
+function renderKeepFocus(el){var v=el.value,pos=el.selectionStart;render();var n=document.querySelector(".searchbar input");if(n){n.focus();try{n.setSelectionRange(pos,pos);}catch(e){}}}
+function catChips(){
+ return '<div class="chips" style="margin-top:0">'+CATS.map(function(c){return '<button class="chip'+(tplCat===c?" on":"")+'" onclick="tplCat=\''+c+'\';render()">'+(c==="All"?t("all"):c)+'</button>';}).join("")+'</div>';
+}
+function pageTemplates(){
+ return '<div class="page"><div class="sec-head"><div><h2 style="font-size:26px">'+t("templates")+'</h2><p>'+t("templatesP")+'</p></div></div>'
+ +catChips()+'<div class="grid c3" style="margin-top:16px">'
+ +TEMPLATES.filter(function(x){return tplCat==="All"||x.cat===tplCat;}).map(tplCard).join("")+'</div></div>';
+}
+function installTpl(name){
+ var x=TEMPLATES.filter(function(i){return i.name===name;})[0];if(!x)return;
+ createAgentFrom(x.name,x.desc,x.instructions,x.cat,JSON.parse(JSON.stringify(x.subAgents)));
+ toast(x.name+" installed");render();
+}
+function previewTpl(name){
+ var x=TEMPLATES.filter(function(i){return i.name===name;})[0];if(!x)return;
+ openModal('<span class="badge">'+esc(x.cat)+'</span><h2 style="margin-top:10px">'+esc(x.name)+'</h2><p class="sub">'+esc(x.desc)+'</p>'
+ +'<div class="field"><label>Instructions</label><div class="output light">'+esc(x.instructions)+'</div></div>'
+ +(x.subAgents.length?'<div class="field"><label>Sub-agents</label><p>'+x.subAgents.map(function(s){return "<b>"+esc(s.name)+"</b> — "+esc(s.role);}).join("<br>")+'</p></div>':"")
+ +'<button class="btn" style="width:100%" onclick="closeModal();installTpl(\''+esc(x.name).replace(/'/g,"\\'")+'\')">'+ic("plus")+t("install")+'</button>');
+}
+function quickWA(){
+ createAgentFrom("WhatsApp Message Agent","Writes ready WhatsApp messages. Web version opens a wa.me draft — you press send.","Write a ready-to-send WhatsApp message for the purpose given. Short, polite, clear offer and call to action. Give 2 versions: short and detailed.","Sales",[{name:"Message Writer",role:"Draft the message"},{name:"Tone Checker",role:"Polite, no spam tone"}]);
+ toast("WhatsApp Agent created");render();
+}
+function toggleAgent(id){var a=findAgent(id);if(a){a.active=!a.active;save();toast(a.name+(a.active?" active":" paused"));render();}}
+function dupAgent(id){var a=findAgent(id);if(!a)return;var c=JSON.parse(JSON.stringify(a));c.id=uid();c.name=a.name+" Copy";c.runs=0;S.agents.unshift(c);save();toast("Duplicated");render();}
+function delAgent(id){var a=findAgent(id);if(!a)return;confirmBox("Delete agent?","\""+a.name+"\" will be removed from this device. This cannot be undone.","Delete",function(){S.agents=S.agents.filter(function(x){return x.id!==id;});save();toast("Deleted");render();});}
+function findAgent(id){return S.agents.filter(function(a){return a.id===id;})[0];}
+function openRunAgent(id){
+ var a=findAgent(id);if(!a)return;runTarget=id;
+ openModal('<span class="badge">'+esc(a.category||"Agent")+'</span><h2 style="margin-top:10px">Run '+esc(a.name)+'</h2><p class="sub">'+esc(a.desc||"")+(a.subAgents&&a.subAgents.length?"<br>Sub-agents: "+a.subAgents.map(function(s){return esc(s.name);}).join(" → "):"")+'</p>'
+ +'<div class="field"><label>Task for this agent</label><textarea id="runInput" placeholder="e.g. Meri mobile shop ke liye Diwali offer ka WhatsApp message likho"></textarea></div>'
+ +'<button class="btn" style="width:100%" id="runBtn" onclick="doRunAgent()">'+ic("play")+'Run Agent</button><div id="runOut" style="margin-top:16px"></div>');
+ setTimeout(function(){var e=document.getElementById("runInput");if(e)e.focus();},80);
+}
+function doRunAgent(){
+ var a=findAgent(runTarget);if(!a)return;
+ var input=document.getElementById("runInput").value.trim();
+ if(!input){toast("Task likho pehle");return;}
+ var btn=document.getElementById("runBtn"),out=document.getElementById("runOut");
+ btn.disabled=true;btn.innerHTML='<span class="spin"></span> Running...';
+ var started=Date.now();
+ runAgentCore(a,input,function(step){out.innerHTML='<div class="output light"><span class="spin"></span> '+esc(step)+' kaam kar raha hai...</div>';})
+ .then(function(txt){
+  a.runs=(a.runs||0)+1;a.lastRun=Date.now();a.lastOutput=txt;
+  logExec("Agent",a.name,"Completed",input,txt,started);save();
+  out.innerHTML='<div class="output light">'+esc(txt)+'</div><div class="chips"><button class="chip" onclick="copyText(document.querySelector(\'#runOut .output\').innerText)">Copy result</button>'
+   +'<a class="chip" style="text-decoration:none;display:inline-flex;align-items:center" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(txt.slice(0,900))+'">WhatsApp draft kholo</a></div>'
+   +'<p class="hint">WhatsApp draft khulega — bhejna aapke haath me hai. Web version khud message nahi bhejta.</p>';
+  btn.disabled=false;btn.innerHTML=ic("play")+"Run Again";
+ }).catch(function(e){
+  logExec("Agent",a.name,"Failed",input,e.message,started);
+  out.innerHTML='<div class="output light">Error: '+esc(e.message)+'</div>';
+  btn.disabled=false;btn.innerHTML=ic("play")+"Try Again";
+ });
+}
+/* ============ create / edit wizard ============ */
+function pageCreate(){
+ if(!wizDraft)wizDraft={name:"",desc:"",category:"Business",instructions:"",subs:"",model:"gemini-3.5-flash-lite",temp:0.7};
+ var d=wizDraft;
+ var h='<div class="page"><div class="sec-head"><div><h2 style="font-size:26px">'+(editingAgent?"Edit Agent":t("create"))+'</h2><p>Step '+wizStep+' of 3</p></div></div>'
+ +'<div class="steps"><i class="'+(wizStep>=1?"on":"")+'"></i><i class="'+(wizStep>=2?"on":"")+'"></i><i class="'+(wizStep>=3?"on":"")+'"></i></div><div class="card">';
+ if(wizStep===1){
+  h+='<div class="field"><label>Agent name *</label><input id="w_name" value="'+esc(d.name)+'" placeholder="e.g. Dukaan Sales Agent"></div>'
+  +'<div class="field"><label>What does it do?</label><input id="w_desc" value="'+esc(d.desc)+'" placeholder="e.g. Customers ke liye offer messages likhta hai"></div>'
+  +'<div class="field"><label>Category</label><select id="w_cat">'+CATS.slice(1).concat(["General"]).map(function(c){return '<option'+(d.category===c?" selected":"")+'>'+c+'</option>';}).join("")+'</select></div>'
+  +'<button class="btn" style="width:100%" onclick="wizNext(2)">Next: Instructions</button>';
+ }else if(wizStep===2){
+  h+='<div class="field"><label>Instructions *</label><textarea id="w_ins" style="min-height:140px" placeholder="Agent ko kya karna hai, kis tone me, output kaisa ho...">'+esc(d.instructions)+'</textarea><p class="hint">Jitni clear instructions, utna achha result. Example: &quot;Har reply short rakho, price hamesha ₹ me likho, end me order ke liye call to action do.&quot;</p></div>'
+  +'<div class="field"><label>Sub-agents (optional, ek line me ek: Naam - Kaam)</label><textarea id="w_subs" placeholder="Researcher - Data ikattha kare&#10;Writer - Final message likhe">'+esc(d.subs)+'</textarea><p class="hint">Sub-agents ek ke baad ek kaam karte hain, phir main agent final result banata hai.</p></div>'
+  +'<div style="display:flex;gap:10px"><button class="btn ghost" style="flex:1" onclick="wizSave();wizStep=1;render()">Back</button><button class="btn" style="flex:2" onclick="wizNext(3)">Next: Test &amp; Save</button></div>';
+ }else{
+  h+='<div class="field"><label>AI Model</label><select id="w_model"><option>gemini-3.5-flash-lite</option><option>gemini-2.5-flash-lite</option></select><p class="hint">'+(S.settings.geminiKey?"Gemini key connected hai — asli AI jawab milega.":"Abhi Local mode hai. Settings me free Gemini key dalne par asli AI chalega.")+'</p></div>'
+  +'<div class="field"><label>Creativity (temperature): <span id="tempVal">'+d.temp+'</span></label><input type="range" min="0" max="1" step="0.1" value="'+d.temp+'" oninput="document.getElementById(\'tempVal\').textContent=this.value;wizDraft.temp=parseFloat(this.value)"></div>'
+  +'<div class="output light"><b>'+esc(d.name||"Agent")+'</b> · '+esc(d.category)+'<br>'+esc(d.desc)+'<br><br>'+esc(d.instructions)+'</div>'
+  +'<div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn ghost" onclick="wizStep=2;render()">Back</button><button class="btn soft" onclick="wizTest()">'+ic("play")+'Test</button><button class="btn" style="flex:1" onclick="wizFinish()">'+ic("check")+(editingAgent?"Save Changes":"Create &amp; Activate")+'</button></div><div id="wizTestOut" style="margin-top:14px"></div>';
+ }
+ return h+'</div></div>';
+}
+function wizSave(){
+ var g=function(id){var e=document.getElementById(id);return e?e.value:"";};
+ if(document.getElementById("w_name")){wizDraft.name=g("w_name");wizDraft.desc=g("w_desc");wizDraft.category=g("w_cat");}
+ if(document.getElementById("w_ins")){wizDraft.instructions=g("w_ins");wizDraft.subs=g("w_subs");}
+ if(document.getElementById("w_model"))wizDraft.model=g("w_model");
+}
+function wizNext(step){
+ wizSave();
+ if(step===2&&!wizDraft.name.trim()){toast("Agent ka naam likho");return;}
+ if(step===3&&!wizDraft.instructions.trim()){toast("Instructions likho");return;}
+ wizStep=step;render();
+}
+function parseSubs(txt){
+ return String(txt||"").split("\n").map(function(l){l=l.trim();if(!l)return null;var p=l.split("-");return{name:p[0].trim(),role:(p.slice(1).join("-")||"").trim()};}).filter(Boolean);
+}
+function wizTest(){
+ wizSave();
+ var a={name:wizDraft.name||"Test Agent",desc:wizDraft.desc,instructions:wizDraft.instructions,subAgents:parseSubs(wizDraft.subs)};
+ var out=document.getElementById("wizTestOut");
+ out.innerHTML='<div class="output light"><span class="spin"></span> Test chal raha hai...</div>';
+ runAgentCore(a,"Ek sample task par apna best output dikhao.",function(s){out.innerHTML='<div class="output light"><span class="spin"></span> '+esc(s)+'</div>';})
+ .then(function(txt){out.innerHTML='<div class="output light">'+esc(txt)+'</div>';})
+ .catch(function(e){out.innerHTML='<div class="output light">Error: '+esc(e.message)+'</div>';});
+}
+function wizFinish(){
+ wizSave();
+ if(!wizDraft.name.trim()||!wizDraft.instructions.trim()){toast("Naam aur instructions zaroori hain");wizStep=1;render();return;}
+ if(editingAgent){
+  var a=findAgent(editingAgent);
+  if(a){a.name=wizDraft.name;a.desc=wizDraft.desc;a.category=wizDraft.category;a.instructions=wizDraft.instructions;a.subAgents=parseSubs(wizDraft.subs);a.model=wizDraft.model;a.temp=wizDraft.temp;save();}
+  toast("Agent saved");
+ }else{
+  var n=createAgentFrom(wizDraft.name,wizDraft.desc,wizDraft.instructions,wizDraft.category,parseSubs(wizDraft.subs));
+  n.model=wizDraft.model;n.temp=wizDraft.temp;save();toast("Agent created & active");
+ }
+ editingAgent=null;wizDraft=null;wizStep=1;go("agents");
+}
+function editAgent(id){
+ var a=findAgent(id);if(!a)return;editingAgent=id;wizStep=1;
+ wizDraft={name:a.name,desc:a.desc||"",category:a.category||"General",instructions:a.instructions||"",subs:(a.subAgents||[]).map(function(s){return s.name+" - "+(s.role||"");}).join("\n"),model:a.model||"gemini-3.5-flash-lite",temp:a.temp||0.7};
+ go("create");
+}
+/* ============ teams ============ */
+function pageTeams(){
+ var h='<div class="page"><div class="sec-head"><div><h2 style="font-size:26px">'+t("teams")+'</h2><p>'+t("teamsP")+'</p></div><div class="spacer"></div>'
+ +'<button class="btn" onclick="openCreateTeam()">'+ic("plus")+'Create Team</button></div>';
+ h+='<div class="card" style="margin-bottom:14px"><span class="aicon">'+ic("users")+'</span><h3>Reel Agent Team (Ready)</h3><p>Script → Voice → Video → Upload Pack → Views Review. Ek click me 5 specialist agents + team banegi. Upload pack ready milega — post aap khud karenge, METO fake views nahi dikhata.</p><div class="row"><button class="btn small" onclick="installReelTeam()">'+ic("plus")+'Install Reel Team</button></div></div>';
+ if(!S.teams.length)h+='<div class="empty"><b>No teams yet</b>Upar se Reel Team install karo ya apne agents ki team banao.</div>';
+ else h+='<div class="grid c2">'+S.teams.map(function(tm,i){
+  var names=tm.agentIds.map(function(id){var a=findAgent(id);return a?a.name:"(deleted)";});
+  return '<article class="card"><span class="aicon">'+ic("users")+'</span><h3>'+esc(tm.name)+'</h3><p>'+names.map(esc).join(" → ")+'</p><p class="hint">'+(tm.runs||0)+' team runs</p>'
+  +'<div class="row"><button class="btn small" onclick="openRunTeam(\''+tm.id+'\')">'+ic("play")+'Run Team</button><button class="btn small danger" onclick="delTeam(\''+tm.id+'\')">'+ic("trash")+'</button></div></article>';
+ }).join("")+'</div>';
+ return h+'</div>';
+}
+function installReelTeam(){
+ var defs=[
+  ["Reel Script Agent","30-second reel script: hook, value, CTA","Write a 30-second Instagram Reel script: 0-3s hook, 3-20s value points, 20-30s CTA. Hinglish, fast cuts, on-screen text suggestions."],
+  ["Reel Voice Agent","Voiceover script with tone directions","Write voiceover lines with tone and timing for each part of the reel script. Short lines, easy to speak."],
+  ["Reel Video Agent","Shot list and editing specs","Give visual plan: each scene, camera/screen recording, captions style, BGM suggestion, 9:16 specs."],
+  ["Reel Upload Agent","Caption, hashtags, best time, checklist","Make upload pack: caption, hashtags, cover text, best posting time suggestion, pre-post checklist. Do not claim it is posted."],
+  ["Reel Views Agent","Honest review plan for real numbers","Give a checklist to review real reel performance after posting: what numbers to check, what to improve next reel. Never invent view counts."]
+ ];
+ var ids=defs.map(function(d){
+  var ex=S.agents.filter(function(a){return a.name===d[0];})[0];
+  if(ex)return ex.id;
+  return createAgentFrom(d[0],d[1],d[2],"Marketing",[]).id;
+ });
+ if(!S.teams.some(function(x){return x.name==="Reel Agent Team";}))
+  S.teams.unshift({id:uid(),name:"Reel Agent Team",agentIds:ids,runs:0});
+ save();toast("Reel Team ready");render();
+}
+function openCreateTeam(){
+ if(S.agents.length<2){toast("Pehle kam se kam 2 agents banao");go("templates");return;}
+ openModal('<h2>Create Team</h2><p class="sub">Agents chunein — team run me ye ek ke baad ek kaam karenge.</p>'
+ +'<div class="field"><label>Team name</label><input id="teamName" placeholder="e.g. Dukaan Growth Team"></div>'
+ +'<div class="grid">'+S.agents.map(function(a){return '<label class="listrow" style="cursor:pointer"><input type="checkbox" class="teamPick" value="'+a.id+'" style="width:22px;height:22px;accent-color:var(--blue)"><span><b>'+esc(a.name)+'</b><span>'+esc(a.category||"")+'</span></span></label>';}).join("")+'</div>'
+ +'<button class="btn" style="width:100%;margin-top:16px" onclick="saveTeam()">'+ic("check")+'Save Team</button>');
+}
+function saveTeam(){
+ var name=document.getElementById("teamName").value.trim()||"My Team";
+ var ids=Array.prototype.slice.call(document.querySelectorAll(".teamPick:checked")).map(function(c){return c.value;});
+ if(ids.length<2){toast("Kam se kam 2 agents chunein");return;}
+ S.teams.unshift({id:uid(),name:name,agentIds:ids,runs:0});save();closeModal();toast("Team created");render();
+}
+function delTeam(id){confirmBox("Delete team?","Team hat jayegi, agents rahenge.","Delete",function(){S.teams=S.teams.filter(function(x){return x.id!==id;});save();render();});}
+var runTeamId=null;
+function openRunTeam(id){
+ var tm=S.teams.filter(function(x){return x.id===id;})[0];if(!tm)return;runTeamId=id;
+ openModal('<h2>Run '+esc(tm.name)+'</h2><p class="sub">'+tm.agentIds.map(function(aid){var a=findAgent(aid);return a?esc(a.name):"";}).join(" → ")+'</p>'
+ +'<div class="field"><label>Team task</label><textarea id="teamInput" placeholder="e.g. Aaj ki reel: 3 AI tools jo students ka time bachayein"></textarea></div>'
+ +'<button class="btn" style="width:100%" id="teamBtn" onclick="doRunTeam()">'+ic("play")+'Run Team</button><div id="teamOut" style="margin-top:16px"></div>');
+}
+function doRunTeam(){
+ var tm=S.teams.filter(function(x){return x.id===runTeamId;})[0];if(!tm)return;
+ var input=document.getElementById("teamInput").value.trim();if(!input){toast("Task likho");return;}
+ var btn=document.getElementById("teamBtn"),out=document.getElementById("teamOut");
+ btn.disabled=true;btn.innerHTML='<span class="spin"></span> Team working...';
+ var started=Date.now(),context=input,results=[];
+ var chain=Promise.resolve();
+ tm.agentIds.forEach(function(aid){
+  chain=chain.then(function(){
+   var a=findAgent(aid);if(!a)return;
+   out.innerHTML='<div class="output light"><span class="spin"></span> '+esc(a.name)+' kaam kar raha hai...</div>';
+   return runAgentCore(a,context).then(function(txt){
+    results.push("## "+a.name+"\n"+txt);
+    context=input+"\n\nPrevious team output:\n"+results.join("\n\n");
+    out.innerHTML='<div class="output light">'+esc(results.join("\n\n"))+'</div>';
+   });
+  });
+ });
+ chain.then(function(){
+  tm.runs=(tm.runs||0)+1;logExec("Team",tm.name,"Completed",input,results.join("\n\n"),started);save();
+  btn.disabled=false;btn.innerHTML=ic("play")+"Run Again";
+  out.innerHTML='<div class="output light">'+esc(results.join("\n\n"))+'</div><div class="chips"><button class="chip" onclick="copyText(document.querySelector(\'#teamOut .output\').innerText)">Copy full pack</button></div>';
+ }).catch(function(e){
+  logExec("Team",tm.name,"Failed",input,e.message,started);
+  out.innerHTML='<div class="output light">Error: '+esc(e.message)+'</div>';
+  btn.disabled=false;btn.innerHTML=ic("play")+"Try Again";
+ });
+}
+/* ============ automation studio ============ */
+var NODE_TYPES={
+ trigger:{label:"Trigger",icon:"zap",desc:"Workflow yahan se shuru hota hai"},
+ ai:{label:"AI Agent",icon:"bot",desc:"Gemini AI ya Local mode se jawab"},
+ whatsapp:{label:"WhatsApp Draft",icon:"msg",desc:"wa.me draft link banata hai"},
+ http:{label:"HTTP Request",icon:"globe",desc:"Asli API call (fetch)"},
+ condition:{label:"Condition",icon:"branch",desc:"Text mila to aage, warna next node skip"},
+ transform:{label:"Transform",icon:"type",desc:"Text badlo: upper, lower, count..."},
+ delay:{label:"Delay",icon:"clock",desc:"Kuch seconds ruko"},
+ loop:{label:"Loop",icon:"repeat",desc:"Text ko kai baar dohrao"},
+ output:{label:"Output",icon:"flag",desc:"Final result dikhao"}
+};
+function newNode(type){
+ var n={id:uid(),type:type,text:"",url:"",phone:"",seconds:2,times:3,mode:"uppercase"};
+ if(type==="trigger")n.text="Meri dukaan ke liye aaj ka offer message";
+ if(type==="ai")n.text="Is input par best ready-to-use output do: {{input}}";
+ if(type==="whatsapp")n.text="{{input}}";
+ if(type==="http")n.url="https://api.github.com/zen";
+ if(type==="condition")n.text="offer";
+ return n;
+}
+function ensureStudio(){
+ if(!studioDraft)studioDraft={id:null,name:"My Workflow",nodes:[newNode("trigger"),newNode("ai"),newNode("whatsapp"),newNode("output")]};
+}
+function pageStudio(){
+ ensureStudio();
+ var h='<div class="page"><div class="sec-head"><div><h2 style="font-size:26px">'+t("studio")+'</h2><p>'+t("studioP")+'</p></div></div>';
+ if(S.workflows.length){
+  h+='<div class="chips" style="margin:0 0 14px">'+S.workflows.map(function(w){
+   return '<button class="chip'+(studioDraft.id===w.id?" on":"")+'" onclick="loadWorkflow(\''+w.id+'\')">'+esc(w.name)+'</button>';
+  }).join("")+'<button class="chip" onclick="newWorkflow()">+ New</button></div>';
+ }
+ h+='<div class="card" style="margin-bottom:14px"><div class="field" style="margin:0"><label>Workflow name</label><input id="wfName" value="'+esc(studioDraft.name)+'" oninput="studioDraft.name=this.value"></div></div>';
+ h+='<div class="card" style="margin-bottom:14px"><b style="font-family:Sora,system-ui,sans-serif">Add Node</b><p class="hint" style="margin-bottom:12px">Node tap karo, workflow ke end me jud jayega. {{input}} likhne se pichle node ka output use hoga.</p><div class="node-lib">'
+  +Object.keys(NODE_TYPES).map(function(k){return '<button onclick="addNode(\''+k+'\')">'+ic(NODE_TYPES[k].icon)+NODE_TYPES[k].label+'</button>';}).join("")
+  +'</div></div>';
+ h+='<div id="nodeList">';
+ studioDraft.nodes.forEach(function(n,i){
+  if(i>0)h+='<div class="connector"></div>';
+  h+='<div class="node" id="node-'+n.id+'"><div class="node-head"><span class="aicon">'+ic(NODE_TYPES[n.type].icon)+'</span><div style="flex:1"><b>'+(i+1)+'. '+NODE_TYPES[n.type].label+'</b><p class="hint" style="margin:0">'+NODE_TYPES[n.type].desc+'</p></div>'
+   +'<button class="iconbtn" aria-label="Move up" onclick="moveNode('+i+',-1)">↑</button><button class="iconbtn" aria-label="Move down" onclick="moveNode('+i+',1)">↓</button>'
+   +'<button class="iconbtn" aria-label="Delete node" onclick="delNode('+i+')">'+ic("trash")+'</button></div>'
+   +nodeFields(n,i)+'</div>';
+ });
+ h+='</div>';
+ h+='<div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><button class="btn" style="flex:2" id="wfRunBtn" onclick="runWorkflow()">'+ic("play")+'Run Workflow</button>'
+  +'<button class="btn ghost" style="flex:1" onclick="saveWorkflow()">'+ic("check")+'Save</button>'
+  +(studioDraft.id?'<button class="btn danger" onclick="delWorkflow()">'+ic("trash")+'</button>':"")
+  +'</div><div id="wfOut" style="margin-top:16px"></div></div>';
+ return h;
+}
+function nodeFields(n,i){
+ var upd='oninput="studioDraft.nodes['+i+'].';
+ if(n.type==="trigger")return '<div class="field" style="margin:0"><label>Starting input</label><textarea '+upd+'text=this.value">'+esc(n.text)+'</textarea></div>';
+ if(n.type==="ai")return '<div class="field" style="margin:0"><label>AI prompt</label><textarea '+upd+'text=this.value">'+esc(n.text)+'</textarea></div>';
+ if(n.type==="whatsapp")return '<div class="field"><label>Phone (country code ke saath, khali = choose karenge)</label><input inputmode="tel" placeholder="91XXXXXXXXXX" value="'+esc(n.phone)+'" '+upd+'phone=this.value"></div><div class="field" style="margin:0"><label>Message</label><textarea '+upd+'text=this.value">'+esc(n.text)+'</textarea><p class="hint">Draft link banega — bhejna aapke haath me hai.</p></div>';
+ if(n.type==="http")return '<div class="field" style="margin:0"><label>URL (GET request)</label><input placeholder="https://api.example.com/data" value="'+esc(n.url)+'" '+upd+'url=this.value"><p class="hint">Asli fetch call hogi. Kuch sites browser se block karti hain (CORS) — error sach me dikhega.</p></div>';
+ if(n.type==="condition")return '<div class="field" style="margin:0"><label>Input me ye text hona chahiye</label><input value="'+esc(n.text)+'" '+upd+'text=this.value"><p class="hint">Text nahi mila to agla node skip hoga.</p></div>';
+ if(n.type==="transform")return '<div class="field" style="margin:0"><label>Transform</label><select onchange="studioDraft.nodes['+i+'].mode=this.value">'
+  +[["uppercase","UPPERCASE"],["lowercase","lowercase"],["trim","Trim spaces"],["reverse","Reverse text"],["wordcount","Word count"],["hashtags","Add hashtags"]].map(function(m){return '<option value="'+m[0]+'"'+(n.mode===m[0]?" selected":"")+'>'+m[1]+'</option>';}).join("")+'</select></div>';
+ if(n.type==="delay")return '<div class="field" style="margin:0"><label>Seconds (max 5)</label><input type="number" min="1" max="5" value="'+n.seconds+'" '+upd+'seconds=this.value"></div>';
+ if(n.type==="loop")return '<div class="field" style="margin:0"><label>Kitni baar dohrao (max 10)</label><input type="number" min="2" max="10" value="'+n.times+'" '+upd+'times=this.value"></div>';
+ if(n.type==="output")return '<p class="hint" style="margin:0">Final result yahan dikhega aur Runs me save hoga.</p>';
+ return "";
+}
+function addNode(type){studioDraft.nodes.push(newNode(type));render();setTimeout(function(){window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});},60);}
+function delNode(i){studioDraft.nodes.splice(i,1);render();}
+function moveNode(i,dir){var j=i+dir;if(j<0||j>=studioDraft.nodes.length)return;var tmp=studioDraft.nodes[i];studioDraft.nodes[i]=studioDraft.nodes[j];studioDraft.nodes[j]=tmp;render();}
+function newWorkflow(){studioDraft={id:null,name:"My Workflow",nodes:[newNode("trigger"),newNode("output")]};render();}
+function loadWorkflow(id){var w=S.workflows.filter(function(x){return x.id===id;})[0];if(w){studioDraft=JSON.parse(JSON.stringify(w));render();}}
+function saveWorkflow(){
+ studioDraft.name=(document.getElementById("wfName")||{}).value||studioDraft.name||"My Workflow";
+ if(studioDraft.id){
+  var idx=S.workflows.findIndex(function(w){return w.id===studioDraft.id;});
+  if(idx>-1)S.workflows[idx]=JSON.parse(JSON.stringify(studioDraft));
+ }else{
+  studioDraft.id=uid();S.workflows.unshift(JSON.parse(JSON.stringify(studioDraft)));
+ }
+ save();toast("Workflow saved");render();
+}
+function delWorkflow(){
+ confirmBox("Delete workflow?","\""+studioDraft.name+"\" hat jayega.","Delete",function(){
+  S.workflows=S.workflows.filter(function(w){return w.id!==studioDraft.id;});save();studioDraft=null;ensureStudio();toast("Deleted");render();
+ });
+}
+function fillTpl(text,input){return String(text||"").replace(/\{\{input\}\}/g,input);}
+function runWorkflow(){
+ var btn=document.getElementById("wfRunBtn"),out=document.getElementById("wfOut");
+ btn.disabled=true;btn.innerHTML='<span class="spin"></span> Running...';
+ var logs=[],input="",skipNext=false,started=Date.now(),finalOut="";
+ var log=function(m){logs.push("["+new Date().toLocaleTimeString("en-IN")+"] "+m);
+  out.innerHTML='<div class="output log">'+esc(logs.join("\n"))+'</div>';};
+ var chain=Promise.resolve();
+ studioDraft.nodes.forEach(function(n,i){
+  chain=chain.then(function(){
+   var el=document.getElementById("node-"+n.id);
+   if(skipNext){skipNext=false;log("SKIP "+NODE_TYPES[n.type].label+" (condition false)");return;}
+   if(el)el.classList.add("running");
+   var done=function(){if(el){el.classList.remove("running");el.classList.add("done");}};
+   log("RUN  "+(i+1)+". "+NODE_TYPES[n.type].label);
+   if(n.type==="trigger"){input=n.text;log("Input: "+input.slice(0,120));done();return;}
+   if(n.type==="ai"){
+    var prompt=fillTpl(n.text,input);
+    if((S.settings.geminiKey||"").trim()){
+     return gemini(prompt+knowledgeContext()).then(function(txt){input=txt;log("AI output ("+txt.length+" chars)");done();});
+    }
+    return new Promise(function(res){setTimeout(function(){input=localBrain({name:"AI Node",instructions:"Understand input. Give ready output. Give next action."},prompt);log("Local mode output ("+input.length+" chars)");done();res();},500);});
+   }
+   if(n.type==="whatsapp"){
+    var msg=fillTpl(n.text,input);
+    var link="https://wa.me/"+String(n.phone||"").replace(/[^0-9]/g,"")+"?text="+encodeURIComponent(msg);
+    input=msg;finalOut=link;
+    log("WhatsApp draft ready: "+link.slice(0,90)+"...");
+    done();return;
+   }
+   if(n.type==="http"){
+    return fetch(n.url).then(function(r){return r.text().then(function(tx){
+     log("HTTP "+r.status+" · "+tx.length+" chars");
+     input=tx.slice(0,2000);done();
+    });}).catch(function(e){log("HTTP error: "+e.message+" (site may block browser calls / CORS)");input="HTTP failed: "+e.message;done();});
+   }
+   if(n.type==="condition"){
+    var ok=input.toLowerCase().indexOf(String(n.text||"").toLowerCase())>-1;
+    log("Condition '"+n.text+"': "+(ok?"TRUE — aage badho":"FALSE — next node skip"));
+    if(!ok)skipNext=true;done();return;
+   }
+   if(n.type==="transform"){
+    if(n.mode==="uppercase")input=input.toUpperCase();
+    else if(n.mode==="lowercase")input=input.toLowerCase();
+    else if(n.mode==="trim")input=input.trim().replace(/\s+/g," ");
+    else if(n.mode==="reverse")input=input.split("").reverse().join("");
+    else if(n.mode==="wordcount")input=input+"\n\nWords: "+input.trim().split(/\s+/).filter(Boolean).length;
+    else if(n.mode==="hashtags")input=input+"\n\n#METO #AIAgents #Automation #SmallBusiness";
+    log("Transformed ("+n.mode+")");done();return;
+   }
+   if(n.type==="delay"){
+    var s=Math.min(5,Math.max(1,parseInt(n.seconds)||1));
+    log("Waiting "+s+"s...");
+    return new Promise(function(res){setTimeout(function(){done();res();},s*1000);});
+   }
+   if(n.type==="loop"){
+    var times=Math.min(10,Math.max(2,parseInt(n.times)||3));
+    input=Array(times).fill(input).join("\n");
+    log("Looped x"+times);done();return;
+   }
+   if(n.type==="output"){finalOut=input;log("Output ready ("+input.length+" chars)");done();return;}
+  });
+ });
+ chain.then(function(){
+  var result=finalOut&&finalOut.indexOf("https://wa.me")===0?input:finalOut||input;
+  logExec("Workflow",studioDraft.name,"Completed",studioDraft.nodes[0]?studioDraft.nodes[0].text:"",logs.join("\n")+"\n\nOUTPUT:\n"+result,started);
+  var waBtn="";
+  if(finalOut&&finalOut.indexOf("https://wa.me")===0)
+   waBtn='<a class="btn" style="margin-top:12px" target="_blank" rel="noopener" href="'+esc(finalOut)+'">'+ic("msg")+'WhatsApp Draft Kholo</a><p class="hint">Draft khulega — send aap dabayenge. METO web khud message nahi bhejta.</p>';
+  out.innerHTML='<div class="output log">'+esc(logs.join("\n"))+'</div><div class="output light" style="margin-top:12px">'+esc(result)+'</div>'+waBtn
+   +'<div class="chips"><button class="chip" onclick="copyText('+JSON.stringify(result).replace(/</g,"\\u003c")+')">Copy output</button></div>';
+  btn.disabled=false;btn.innerHTML=ic("play")+"Run Again";
+ }).catch(function(e){
+  log("FAILED: "+e.message);
+  logExec("Workflow",studioDraft.name,"Failed","",logs.join("\n"),started);
+  btn.disabled=false;btn.innerHTML=ic("play")+"Try Again";
+ });
+}
+/* ============ executions ============ */
+function execRow(e){
+ return '<button class="listrow" onclick="viewExec(\''+e.id+'\')"><span class="aicon">'+ic(e.status==="Completed"?"check":"x")+'</span><span style="flex:1;min-width:0"><b>'+esc(e.name)+'</b><span>'+esc(e.kind)+' · '+e.status+' · '+fmtTime(e.started)+' · '+Math.max(1,Math.round((e.duration||0)/100)/10)+'s</span></span><span class="badge '+(e.status==="Completed"?"ok":"bad")+'">'+e.status+'</span></button>';
+}
+function viewExec(id){
+ var e=S.executions.filter(function(x){return x.id===id;})[0];if(!e)return;
+ openModal('<span class="badge '+(e.status==="Completed"?"ok":"bad")+'">'+e.status+'</span><h2 style="margin-top:10px">'+esc(e.name)+'</h2><p class="sub">'+esc(e.kind)+' · '+fmtTime(e.started)+'</p>'
+ +(e.input?'<div class="field"><label>Input</label><div class="output light">'+esc(e.input)+'</div></div>':"")
+ +'<div class="field"><label>Result / Logs</label><div class="output light">'+esc(e.output||"—")+'</div></div>'
+ +'<button class="btn ghost" style="width:100%" onclick="copyText(document.querySelector(\'#modalBox .output:last-of-type\')?document.querySelectorAll(\'#modalBox .output\')[document.querySelectorAll(\'#modalBox .output\').length-1].innerText:\'\')">Copy result</button>');
+}
+function pageRuns(){
+ var h='<div class="page"><div class="sec-head"><div><h2 style="font-size:26px">'+t("runs")+'</h2><p>'+t("runsP")+'</p></div><div class="spacer"></div>'
+ +(S.executions.length?'<button class="btn ghost small" onclick="clearRuns()">'+ic("trash")+'Clear</button>':"")+'</div>';
+ if(!S.executions.length)h+='<div class="empty"><b>'+t("noRuns")+'</b>'+t("noRunsP")+'</div>';
+ else h+='<div class="grid">'+S.executions.map(execRow).join("")+'</div>';
+ return h+'</div>';
+}
+function clearRuns(){confirmBox("Clear run history?","Saare purane runs hat jayenge.","Clear",function(){S.executions=[];save();render();});}
+/* ============ integrations ============ */
+function pageIntegrations(){
+ var hasKey=!!(S.settings.geminiKey||"").trim();
+ var cards=[
+  {icon:"spark",name:"Gemini AI",status:hasKey?"Connected":"Not connected",ok:hasKey,desc:hasKey?"Model: gemini-3.5-flash-lite (fallback ke saath). Agents asli AI jawab dete hain.":"Free Gemini key dalne par agents asli AI jawab denge. Bina key Local mode chalta hai.",btn:hasKey?"Key Badlo":"Connect",fn:"go('settings')"},
+  {icon:"msg",name:"WhatsApp (Web Draft)",status:"Draft only",ok:false,desc:"Web version wa.me draft kholta hai — message aap bhejte hain. Khud auto-send sirf METO Android app me hota hai.",btn:"WhatsApp Agent Banao",fn:"quickWA();go('agents')"},
+  {icon:"globe",name:"HTTP / REST API",status:"Ready",ok:true,desc:"Studio ke HTTP node se koi bhi public API call karo. CORS block wali sites error dikhayengi — sach me.",btn:"Studio Kholo",fn:"go('studio')"},
+  {icon:"zap",name:"Webhook",status:"Test ready",ok:true,desc:"Apne webhook URL par test payload bhejo aur asli response dekho.",btn:"Test Webhook",fn:"openWebhookTest()"},
+  {icon:"users",name:"Instagram / YouTube",status:"Not connected",ok:false,desc:"METO upload pack (script, caption, hashtags) ready karta hai. Post aap khud karte hain — koi fake posting ya fake views nahi.",btn:"Reel Team Dekho",fn:"go('teams')"},
+  {icon:"book",name:"Gmail / Google Sheets",status:"Not connected",ok:false,desc:"Web version me Google login connected nahi hai. Email drafts agents bana dete hain, bhejna aapke haath me hai.",btn:"Email Agent Install",fn:"installTpl('Email Manager');go('agents')"}
+ ];
+ return '<div class="page"><div class="sec-head"><div><h2 style="font-size:26px">'+t("integrations")+'</h2><p>'+t("intP")+'</p></div></div>'
+ +'<div class="grid c2">'+cards.map(function(c,i){
+  return '<article class="card" style="animation-delay:'+(i*0.05)+'s"><div style="display:flex;justify-content:space-between;align-items:flex-start"><span class="aicon">'+ic(c.icon)+'</span><span class="badge '+(c.ok?"ok":"grey")+'">'+c.status+'</span></div><h3>'+c.name+'</h3><p>'+c.desc+'</p><div class="row"><button class="btn small '+(c.ok?"ghost":"")+'" onclick="'+c.fn+'">'+c.btn+'</button></div></article>';
+ }).join("")+'</div></div>';
+}
+function openWebhookTest(){
+ openModal('<h2>Test Webhook</h2><p class="sub">URL par asli POST request jayegi: {"source":"METO","event":"test"}</p>'
+ +'<div class="field"><label>Webhook URL</label><input id="whUrl" placeholder="https://webhook.site/..."></div>'
+ +'<button class="btn" style="width:100%" id="whBtn" onclick="doWebhookTest()">'+ic("send")+'Send Test</button><div id="whOut" style="margin-top:14px"></div>');
+}
+function doWebhookTest(){
+ var url=document.getElementById("whUrl").value.trim();
+ var out=document.getElementById("whOut"),btn=document.getElementById("whBtn");
+ if(!/^https?:\/\//.test(url)){toast("Sahi URL likho (https://...)");return;}
+ btn.disabled=true;btn.innerHTML='<span class="spin"></span> Sending...';
+ var started=Date.now();
+ fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({source:"METO",event:"test",time:new Date().toISOString()})})
+ .then(function(r){return r.text().then(function(tx){
+  logExec("Webhook","Webhook Test",r.ok?"Completed":"Failed",url,"HTTP "+r.status+"\n"+tx.slice(0,1000),started);
+  out.innerHTML='<div class="output light">HTTP '+r.status+'\n'+esc(tx.slice(0,1000)||"(empty response)")+'</div>';
+  btn.disabled=false;btn.innerHTML=ic("send")+"Send Again";
+ });})
+ .catch(function(e){
+  logExec("Webhook","Webhook Test","Failed",url,e.message,started);
+  out.innerHTML='<div class="output light">Failed: '+esc(e.message)+'\n\nNote: Kuch servers browser se direct call block karte hain (CORS). URL sahi hai to server par payload phir bhi pahunch sakta hai — wahan check karein.</div>';
+  btn.disabled=false;btn.innerHTML=ic("send")+"Try Again";
+ });
+}
+/* ============ knowledge ============ */
+function pageKnowledge(){
+ var list=S.notes.filter(function(n){return (n.title+n.body).toLowerCase().indexOf(noteQuery.toLowerCase())>-1;});
+ var h='<div class="page"><div class="sec-head"><div><h2 style="font-size:26px">'+t("knowledge")+'</h2><p>'+t("knowP")+'</p></div><div class="spacer"></div>'
+ +'<button class="btn" onclick="openNote()">'+ic("plus")+'Add Note</button></div>'
+ +'<div class="searchbar"><input placeholder="Search notes..." value="'+esc(noteQuery)+'" oninput="noteQuery=this.value;renderKeepFocus(this)"></div>';
+ if(!list.length)h+='<div class="empty"><b>No notes yet</b>Dukaan ki price list, offers, business facts — yahan save karo. Agents run ke time ye padhenge.</div>';
+ else h+='<div class="grid c2">'+list.map(function(n){
+  return '<article class="card"><span class="aicon">'+ic("book")+'</span><h3>'+esc(n.title)+'</h3><p>'+esc(n.body.slice(0,220))+(n.body.length>220?"...":"")+'</p><p class="hint">'+fmtTime(n.created)+'</p>'
+  +'<div class="row"><button class="btn small ghost" onclick="openNote(\''+n.id+'\')">'+ic("edit")+'Edit</button><button class="btn small danger" onclick="delNote(\''+n.id+'\')">'+ic("trash")+'</button></div></article>';
+ }).join("")+'</div>';
+ return h+'</div>';
+}
+var noteEditId=null;
+function openNote(id){
+ noteEditId=id||null;
+ var n=id?S.notes.filter(function(x){return x.id===id;})[0]:{title:"",body:""};
+ openModal('<h2>'+(id?"Edit Note":"Add Note")+'</h2><p class="sub">Ye jaankari agents ko context ke roop me milegi.</p>'
+ +'<div class="field"><label>Title</label><input id="noteTitle" value="'+esc(n.title)+'" placeholder="e.g. Dukaan Price List"></div>'
+ +'<div class="field"><label>Details</label><textarea id="noteBody" style="min-height:150px" placeholder="Prices, offers, timing, rules...">'+esc(n.body)+'</textarea></div>'
+ +'<button class="btn" style="width:100%" onclick="saveNote()">'+ic("check")+'Save Note</button>');
+}
+function saveNote(){
+ var title=document.getElementById("noteTitle").value.trim(),body=document.getElementById("noteBody").value.trim();
+ if(!title||!body){toast("Title aur details likho");return;}
+ if(noteEditId){var n=S.notes.filter(function(x){return x.id===noteEditId;})[0];if(n){n.title=title;n.body=body;}}
+ else S.notes.unshift({id:uid(),title:title,body:body,created:Date.now()});
+ save();closeModal();toast("Note saved");render();
+}
+function delNote(id){confirmBox("Delete note?","Ye note hat jayega.","Delete",function(){S.notes=S.notes.filter(function(x){return x.id!==id;});save();render();});}
+/* ============ analytics / usage ============ */
+function pageAnalytics(){
+ var days=[],labels=[];
+ for(var i=6;i>=0;i--){
+  var d=new Date();d.setDate(d.getDate()-i);
+  var key=d.toDateString();
+  days.push(S.executions.filter(function(e){return new Date(e.started).toDateString()===key;}).length);
+  labels.push(d.toLocaleDateString("en-IN",{weekday:"short"}));
+ }
+ var max=Math.max.apply(null,days.concat([1]));
+ var W=640,H=220,bw=56,gap=(W-bw*7)/8;
+ var bars=days.map(function(v,i){
+  var bh=Math.round((v/max)*(H-60)),x=gap+i*(bw+gap),y=H-34-bh;
+  return '<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+Math.max(bh,4)+'" rx="9" fill="#2563EB" opacity="'+(v?1:0.18)+'"><title>'+labels[i]+': '+v+' runs</title></rect>'
+   +'<text x="'+(x+bw/2)+'" y="'+(y-8)+'" text-anchor="middle" font-weight="800" fill="#0F1E3D" font-size="15">'+v+'</text>'
+   +'<text x="'+(x+bw/2)+'" y="'+(H-10)+'" text-anchor="middle" fill="#5B6B8C" font-size="13" font-weight="700">'+labels[i]+'</text>';
+ }).join("");
+ var st=stats();
+ var top=S.agents.slice().sort(function(a,b){return (b.runs||0)-(a.runs||0);}).slice(0,5);
+ return '<div class="page"><div class="sec-head"><div><h2 style="font-size:26px">'+t("analytics")+'</h2><p>'+t("analyticsP")+'</p></div></div>'
+ +'<div class="stats"><div class="stat"><span class="ic">'+ic("runs")+'</span><b>'+S.executions.length+'</b><span>Total Runs</span></div>'
+ +'<div class="stat"><span class="ic">'+ic("check")+'</span><b>'+st.rate+'%</b><span>'+t("success")+'</span></div>'
+ +'<div class="stat"><span class="ic">'+ic("spark")+'</span><b>'+S.usage.aiCalls+'</b><span>AI Calls</span></div>'
+ +'<div class="stat"><span class="ic">'+ic("bot")+'</span><b>'+st.total+'</b><span>'+t("totalAgents")+'</span></div></div>'
+ +'<section class="sec"><div class="card"><h3 style="margin-top:0">Runs — last 7 days</h3>'
+ +(S.executions.length?'<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto" role="img" aria-label="Runs per day chart">'+bars+'</svg>':'<div class="empty" style="margin-top:12px"><b>'+t("noRuns")+'</b>'+t("noRunsP")+'</div>')
+ +'</div></section>'
+ +'<section class="sec"><div class="sec-head"><h2>Top Agents</h2></div>'
+ +(top.length&&top[0].runs?'<div class="grid">'+top.filter(function(a){return a.runs;}).map(function(a){return '<div class="listrow"><span class="aicon">'+esc(a.name[0])+'</span><span style="flex:1"><b>'+esc(a.name)+'</b><span>'+a.runs+' runs</span></span></div>';}).join("")+'</div>':'<div class="empty"><b>No agent runs yet</b>Agent run karo, ranking yahan dikhegi.</div>')
+ +'</section></div>';
+}
+function pageUsage(){
+ var plan=S.settings.plan||"Free";
+ var limits={Free:{agents:5,runs:50},Pro:{agents:50,runs:1000},Business:{agents:500,runs:10000}};
+ var lim=limits[plan]||limits.Free;
+ function bar(label,val,max){
+  var pct=Math.min(100,Math.round(val/max*100));
+  return '<div class="field"><label>'+label+': '+val+' / '+max+'</label><div class="progress"><i style="width:'+pct+'%"></i></div></div>';
+ }
+ return '<div class="page"><div class="sec-head"><div><h2 style="font-size:26px">'+t("usage")+'</h2><p>'+t("usageP")+'</p></div></div>'
+ +'<div class="card"><span class="badge ok">Current Plan: '+esc(plan)+'</span><h3>Is device ka usage</h3>'
+ +bar("Agents",S.agents.length,lim.agents)+bar("Total runs",S.executions.length,lim.runs)
+ +'<p class="hint">AI calls: '+S.usage.aiCalls+' · Local runs: '+S.usage.localRuns+' · Workflows: '+S.workflows.length+' · Notes: '+S.notes.length+'</p>'
+ +'<div class="row"><button class="btn small" onclick="go(\'billing\')">'+ic("card")+t("billing")+'</button></div></div></div>';
+}
+/* ============ billing ============ */
+function pageBilling(){
+ var plans=[
+  {name:"Free",price:"₹0",per:"forever",feats:["5 agents","50 runs","24 templates","Voice Mode","Local mode + apni Gemini key"]},
+  {name:"Pro",price:"₹299",per:"/month",feats:["50 agents","1,000 runs","Agent Teams","Automation Studio full","Priority support on WhatsApp"]},
+  {name:"Business",price:"₹999",per:"/month",feats:["500 agents","10,000 runs","Multi-agent teams","Business templates","Setup help included"]}
+ ];
+ return '<div class="page"><div class="sec-head"><div><h2 style="font-size:26px">'+t("billing")+'</h2><p>'+t("billingP")+'</p></div></div>'
+ +'<div class="grid c3">'+plans.map(function(p,i){
+  var cur=(S.settings.plan||"Free")===p.name;
+  return '<article class="card" style="animation-delay:'+(i*0.06)+'s;'+(p.name==="Pro"?"border:2px solid var(--blue)":"")+'">'
+  +(p.name==="Pro"?'<span class="badge">Most Popular</span>':"")
+  +'<h3 style="font-size:19px">'+p.name+'</h3><p><b style="font-family:Sora,system-ui,sans-serif;font-size:32px;color:var(--ink)">'+p.price+'</b> '+p.per+'</p>'
+  +'<p style="margin-top:12px;line-height:2">'+p.feats.map(function(f){return "✓ "+f;}).join("<br>")+'</p>'
+  +'<div class="row"><button class="btn small '+(cur?"soft":"")+'" '+(cur?"disabled":"")+' onclick="choosePlan(\''+p.name+'\',\''+p.price+'\')">'+(cur?"Current Plan":"Choose "+p.name)+'</button></div></article>';
+ }).join("")+'</div>'
+ +'<div class="card" style="margin-top:14px"><h3 style="margin-top:0">UPI + WhatsApp Activation</h3><p>Plan choose karo → WhatsApp par message jayega → UPI se payment → plan activate. Koi card nahi, koi auto-debit nahi. Payment confirm hone ke baad hi plan badlega.</p>'
+ +(S.settings.founderWA?"":'<p class="hint">Founder: Settings me apna WhatsApp number dalo, tabhi activation message sahi number par jayega.</p>')
+ +'</div></div>';
+}
+function choosePlan(name,price){
+ var num=String(S.settings.founderWA||"").replace(/[^0-9]/g,"");
+ var msg="Namaste! Main METO "+name+" plan ("+price+"/month) lena chahta hoon. UPI payment details bhej dijiye.";
+ if(!num){
+  openModal('<h2>'+name+' Plan</h2><p class="sub">Activation WhatsApp se hota hai, lekin founder ka WhatsApp number abhi Settings me set nahi hai.</p>'
+  +'<div class="output light">'+esc(msg)+'</div><div class="chips"><button class="chip" onclick="copyText(\''+msg.replace(/'/g,"")+'\')">Message Copy Karo</button><button class="chip" onclick="closeModal();go(\'settings\')">Settings Kholo</button></div>');
+  return;
+ }
+ window.open("https://wa.me/"+num+"?text="+encodeURIComponent(msg),"_blank");
+ toast("WhatsApp khul raha hai");
+}
+/* ============ settings / help ============ */
+function pageSettings(){
+ var s=S.settings;
+ return '<div class="page"><div class="sec-head"><div><h2 style="font-size:26px">'+t("settings")+'</h2><p>'+t("settingsP")+'</p></div></div>'
+ +'<div class="grid c2"><div class="card"><h3 style="margin-top:0">Profile</h3>'
+ +'<div class="field"><label>Your name</label><input id="setName" value="'+esc(s.name)+'" placeholder="Sahil"></div>'
+ +'<div class="field"><label>Language / भाषा</label><select id="setLang"><option value="en"'+(s.lang==="en"?" selected":"")+'>English</option><option value="hi"'+(s.lang==="hi"?" selected":"")+'>हिंदी</option></select></div>'
+ +'<div class="field"><label>Founder WhatsApp (plan activation ke liye)</label><input id="setWA" inputmode="tel" value="'+esc(s.founderWA)+'" placeholder="91XXXXXXXXXX"></div>'
+ +'<button class="btn" style="width:100%" onclick="saveSettings()">'+ic("check")+'Save Settings</button></div>'
+ +'<div class="card"><h3 style="margin-top:0">'+ic("key")+' Gemini AI Key</h3>'
+ +'<p>'+(s.geminiKey?'<span class="badge ok">Connected</span> Agents asli AI jawab de rahe hain.':'<span class="badge grey">Not connected</span> Local mode chal raha hai.')+'</p>'
+ +'<div class="field" style="margin-top:12px"><label>API Key</label><input id="setKey" type="password" value="'+esc(s.geminiKey)+'" placeholder="AIza..."><p class="hint">Free key: Google AI Studio se banti hai. Key sirf is device par save hoti hai, kahin bheji nahi jati — sirf Google ko AI jawab ke liye.</p></div>'
+ +'<div style="display:flex;gap:10px"><button class="btn" style="flex:1" onclick="saveKey()">Save Key</button><button class="btn ghost" style="flex:1" id="keyTestBtn" onclick="testKey()">Test Key</button></div><div id="keyOut" style="margin-top:12px"></div></div></div>'
+ +'<div class="card" style="margin-top:14px"><h3 style="margin-top:0">Your Data</h3><p>Agents, workflows, notes aur runs is device ke browser me save hain. Export karke backup rakho ya dusre device par import karo.</p>'
+ +'<div class="row"><button class="btn small" onclick="exportData()">'+ic("dl")+'Export Data (JSON)</button>'
+ +'<label class="btn small ghost" style="cursor:pointer">'+ic("up")+'Import Data<input type="file" accept=".json,application/json" style="display:none" onchange="importData(this)"></label>'
+ +'<button class="btn small ghost" onclick="downloadPage()">'+ic("dl")+'Download Website File</button>'
+ +'<button class="btn small danger" onclick="resetData()">'+ic("trash")+'Reset All Data</button></div>'
+ +'<p class="hint">Website file download karke GitHub Pages par index.html ke roop me upload karne se METO public website ban jata hai.</p></div></div>';
+}
+function saveSettings(){
+ S.settings.name=document.getElementById("setName").value.trim();
+ S.settings.lang=document.getElementById("setLang").value;
+ S.settings.founderWA=document.getElementById("setWA").value.trim();
+ save();toast("Settings saved");render();
+}
+function saveKey(){S.settings.geminiKey=document.getElementById("setKey").value.trim();save();toast(S.settings.geminiKey?"Gemini key saved":"Key removed — Local mode");render();}
+function testKey(){
+ saveKey();
+ var out=document.getElementById("keyOut"),btn=document.getElementById("keyTestBtn");
+ if(!S.settings.geminiKey){out.innerHTML='<div class="output light">Pehle key dalo.</div>';return;}
+ btn.disabled=true;out.innerHTML='<div class="output light"><span class="spin"></span> Testing gemini-3.5-flash-lite...</div>';
+ gemini("Reply with exactly: METO AI connected").then(function(x){
+  out.innerHTML='<div class="output light">'+esc(x)+'</div>';btn.disabled=false;toast("AI connected");
+ }).catch(function(e){
+  out.innerHTML='<div class="output light">Error: '+esc(e.message)+'</div>';btn.disabled=false;
+ });
+}
+function downloadBlob(content,name,type){
+ var a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([content],{type:type}));a.download=name;
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+}
+function exportData(){downloadBlob(JSON.stringify(S,null,2),"meto-data.json","application/json");toast("Data exported");}
+function importData(input){
+ var f=input.files&&input.files[0];if(!f)return;
+ var r=new FileReader();
+ r.onload=function(){
+  try{
+   var data=JSON.parse(r.result);
+   if(!data||!Array.isArray(data.agents))throw new Error("Invalid METO data file");
+   S=data;var d=defState();for(var k in d)if(S[k]===undefined)S[k]=d[k];
+   save();toast("Data imported");render();
+  }catch(e){toast("Import failed: "+e.message);}
+ };
+ r.readAsText(f);
+}
+function downloadPage(){
+ var html="<!doctype html>\n"+document.documentElement.outerHTML;
+ downloadBlob(html,"index.html","text/html");
+ toast("index.html downloaded — GitHub par upload karo");
+}
+function resetData(){
+ confirmBox("Reset all data?","Agents, workflows, notes, runs — sab hat jayega. Pehle export kar lo.","Reset Everything",function(){
+  S=defState();save();studioDraft=null;wizDraft=null;toast("Data reset");go("home");
+ });
+}
+function pageHelp(){
+ var items=[
+  ["Voice Mode kaise use karun?","Neeche Voice button dabao. METO ka apna voice screen khulega — bada neela orb, live text. Bolo: 'agent banao', 'templates kholo', 'studio kholo', ya koi bhi sawal. METO bolkar jawab dega. Mic permission browser mangega, wo zaroori hai."],
+  ["AI jawab asli kab milega?","Settings me free Gemini key dalne par. Bina key Local mode plan aur draft deta hai — saaf likha aata hai ki ye Local mode hai."],
+  ["WhatsApp message khud jayega?","Web version me nahi. Draft khulta hai, send aap dabate hain. Auto-send sirf METO Android app me hai."],
+  ["Mera data kahan hai?","Isi device ke browser me. Settings se JSON export karke backup rakho. Dusre device par import ho jata hai."],
+  ["Website public kaise karun?","Settings → Download Website File → GitHub repo me index.html upload → Settings → Pages on. Link sabko bhej sakte ho."],
+  ["Instagram post khud hoga?","Nahi. Reel Team pura upload pack ready karti hai — script, voice, video plan, caption. Post aap karte hain. Fake views kabhi nahi dikhte."]
+ ];
+ return '<div class="page"><div class="sec-head"><div><h2 style="font-size:26px">'+t("help")+'</h2><p>'+t("helpP")+'</p></div></div>'
+ +'<div class="grid">'+items.map(function(i){return '<article class="card"><h3 style="margin-top:0">'+i[0]+'</h3><p>'+i[1]+'</p></article>';}).join("")+'</div></div>';
+}
+/* ============ METO Voice Mode ============ */
+var V={rec:null,listening:false,speaking:false,muted:false,lang:"hi",supported:!!(window.SpeechRecognition||window.webkitSpeechRecognition)};
+function openVoice(){
+ V.lang=S.settings.lang==="hi"?"hi":"en";
+ var el=document.getElementById("voiceMode");
+ el.innerHTML='<div class="voice-top">'+logoSVG(36)+'<div><b>METO VOICE</b><div style="font-size:11px;color:var(--mut);font-weight:700">Your AI Workforce. One Platform.</div></div><div class="spacer"></div>'
+ +'<button class="langbtn" onclick="voiceLangToggle()">'+(V.lang==="hi"?"EN":"हिं")+'</button>'
+ +'<button class="iconbtn" aria-label="Close voice mode" onclick="closeVoice()">'+ic("x")+'</button></div>'
+ +'<div class="orb-wrap"><span class="ring"></span><span class="ring r2"></span><span class="ring r3"></span>'
+ +'<button class="orb" id="vOrb" aria-label="Tap to talk" onclick="voiceTap()">'+ic("mic")+'</button></div>'
+ +'<div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>'
+ +'<div class="vstatus" id="vStatus">'+(V.lang==="hi"?"बोलने के लिए ऑर्ब दबाएँ":"Tap the orb and speak")+'</div>'
+ +'<p class="vhint" id="vHint">'+(V.supported
+   ?(V.lang==="hi"?"कहें: &quot;एजेंट बनाओ&quot;, &quot;टेम्पलेट खोलो&quot;, &quot;स्टूडियो खोलो&quot; — या कोई भी सवाल पूछें।":"Say: &quot;create agent&quot;, &quot;open templates&quot;, &quot;open studio&quot; — or ask anything.")
+   :(V.lang==="hi"?"इस ब्राउज़र में वॉइस पहचान उपलब्ध नहीं है। नीचे लिखकर बात करें — METO बोलकर जवाब देगा। Chrome में वॉइस पूरी तरह चलती है।":"Voice recognition is not available in this browser. Type below — METO will still reply in voice. Chrome supports full voice."))
+ +'</p>'
+ +'<div class="transcript" id="vTranscript"></div>'
+ +'<div class="voice-controls">'
+ +'<button class="vbtn" id="vMute" aria-label="Mute" onclick="voiceMute()">'+ic("vol")+'</button>'
+ +'<button class="vbtn vmain" id="vMic" aria-label="Start or stop listening" onclick="voiceTap()">'+ic("mic")+'</button>'
+ +'<button class="vbtn" aria-label="Stop speaking" onclick="voiceStopSpeak()">'+ic("stop")+'</button>'
+ +'</div>'
+ +'<div class="voice-type"><input id="vType" placeholder="'+(V.lang==="hi"?"यहाँ लिखें...":"Type here...")+'" onkeydown="if(event.key===\'Enter\')voiceTyped()"><button class="btn" onclick="voiceTyped()">'+ic("send")+'</button></div>';
+ el.classList.add("open");
+ document.body.style.overflow="hidden";
+}
+function closeVoice(){
+ voiceStopListen();voiceStopSpeak();
+ document.getElementById("voiceMode").classList.remove("open");
+ document.body.style.overflow="";
+ render();
+}
+function voiceLangToggle(){V.lang=V.lang==="hi"?"en":"hi";voiceStopListen();voiceStopSpeak();openVoice();}
+function setVoiceState(state,status){
+ var el=document.getElementById("voiceMode");
+ el.classList.toggle("listening",state==="listening");
+ el.classList.toggle("speaking",state==="speaking");
+ var st=document.getElementById("vStatus");if(st&&status)st.textContent=status;
+ var mic=document.getElementById("vMic");if(mic)mic.classList.toggle("on",state==="listening");
+}
+function addBubble(who,text){
+ var box=document.getElementById("vTranscript");if(!box)return;
+ var d=document.createElement("div");
+ d.className="bubble "+who;
+ d.innerHTML="<small>"+(who==="you"?"YOU":"METO")+"</small>"+esc(text);
+ box.appendChild(d);
+ d.scrollIntoView({behavior:"smooth",block:"nearest"});
+ return d;
+}
+function voiceTap(){
+ if(V.listening){voiceStopListen();setVoiceState("idle",V.lang==="hi"?"रुक गया। फिर बोलने के लिए दबाएँ":"Stopped. Tap to speak again");return;}
+ if(!V.supported){toast(V.lang==="hi"?"इस ब्राउज़र में वॉइस पहचान नहीं है — नीचे लिखें":"No voice recognition here — type below");var i=document.getElementById("vType");if(i)i.focus();return;}
+ voiceStopSpeak();
+ var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ var rec=new SR();
+ rec.lang=V.lang==="hi"?"hi-IN":"en-IN";
+ rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
+ V.rec=rec;V.listening=true;
+ var live=addBubble("you","...");
+ setVoiceState("listening",V.lang==="hi"?"सुन रहा हूँ... बोलिए":"Listening... speak now");
+ var finalText="";
+ rec.onresult=function(e){
+  var interim="";
+  for(var i=e.resultIndex;i<e.results.length;i++){
+   if(e.results[i].isFinal)finalText+=e.results[i][0].transcript;
+   else interim+=e.results[i][0].transcript;
+  }
+  live.innerHTML="<small>YOU</small>"+esc(finalText||interim||"...");
+ };
+ rec.onerror=function(e){
+  V.listening=false;
+  var msg=e.error==="not-allowed"
+   ?(V.lang==="hi"?"माइक की अनुमति नहीं मिली। ब्राउज़र सेटिंग में माइक चालू करें, या नीचे लिखें।":"Microphone permission denied. Allow mic in browser settings, or type below.")
+   :(V.lang==="hi"?"आवाज़ समझ नहीं आई। फिर कोशिश करें या नीचे लिखें।":"Could not hear that. Try again or type below.");
+  setVoiceState("idle",msg);
+  if(live)live.remove();
+ };
+ rec.onend=function(){
+  V.listening=false;
+  if(finalText.trim()){handleVoiceCommand(finalText.trim());}
+  else if(document.getElementById("voiceMode").classList.contains("open")&&!V.speaking)
+   setVoiceState("idle",V.lang==="hi"?"बोलने के लिए ऑर्ब दबाएँ":"Tap the orb and speak");
+ };
+ try{rec.start();}catch(e){V.listening=false;setVoiceState("idle","Mic start nahi hua — dobara dabayein");}
+}
+function voiceStopListen(){if(V.rec){try{V.rec.stop();}catch(e){}V.rec=null;}V.listening=false;}
+function voiceStopSpeak(){if(window.speechSynthesis)speechSynthesis.cancel();V.speaking=false;
+ var el=document.getElementById("voiceMode");if(el)el.classList.remove("speaking");}
+function voiceMute(){
+ V.muted=!V.muted;
+ if(V.muted)voiceStopSpeak();
+ var b=document.getElementById("vMute");
+ if(b){b.innerHTML=ic(V.muted?"volx":"vol");b.classList.toggle("on",V.muted);}
+ toast(V.muted?"Voice muted":"Voice on");
+}
+function speak(text){
+ if(V.muted||!window.speechSynthesis)return;
+ voiceStopSpeak();
+ var clean=String(text).replace(/[#*_`>]/g,"").replace(/\s+/g," ").slice(0,600);
+ var u=new SpeechSynthesisUtterance(clean);
+ u.lang=V.lang==="hi"?"hi-IN":"en-IN";u.rate=1;u.pitch=1;
+ var voices=speechSynthesis.getVoices()||[];
+ var want=V.lang==="hi"?"hi":"en";
+ var v=voices.filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf(want)===0;})[0];
+ if(v)u.voice=v;
+ u.onstart=function(){V.speaking=true;setVoiceState("speaking",V.lang==="hi"?"METO बोल रहा है...":"METO is speaking...");};
+ u.onend=u.onerror=function(){V.speaking=false;setVoiceState("idle",V.lang==="hi"?"बोलने के लिए ऑर्ब दबाएँ":"Tap the orb and speak");};
+ speechSynthesis.speak(u);
+}
+function voiceReply(text){
+ addBubble("meto",text);
+ speak(text);
+}
+function voiceTyped(){
+ var i=document.getElementById("vType");if(!i||!i.value.trim())return;
+ var v=i.value.trim();i.value="";
+ addBubble("you",v);
+ handleVoiceCommand(v,true);
+}
+function handleVoiceCommand(text,alreadyShown){
+ var low=text.toLowerCase();
+ var hi=V.lang==="hi";
+ /* navigation commands */
+ var navMap=[["template","templates"],["टेम्पलेट","templates"],["studio","studio"],["स्टूडियो","studio"],["workflow","studio"],["agent page","agents"],["एजेंट खोल","agents"],["agents kholo","agents"],["home","home"],["होम","home"],["team","teams"],["टीम","teams"],["setting","settings"],["सेटिंग","settings"],["analytics","analytics"],["runs","runs"]];
+ if(/(open|kholo|खोल|dikhao|दिखा|jao|जाओ)/.test(low)){
+  for(var i=0;i<navMap.length;i++){
+   if(low.indexOf(navMap[i][0])>-1){
+    var dest=navMap[i][1];
+    voiceReply(hi?"ठीक है, खोल रहा हूँ।":"Okay, opening it now.");
+    setTimeout(function(){closeVoice();go(dest);},900);
+    return;
+   }
+  }
+ }
+ /* create agent */
+ if(/(create|make|banao|बनाओ|बना)/.test(low)&&/(agent|एजेंट)/.test(low)){
+  var name=text.replace(/\b(create|make|banao|an|a|agent|ek)\b|एजेंट|बनाओ|बना|एक/gi,"").trim();
+  if(!name)name=hi?"मेरा एजेंट":"My Agent";
+  name=name.charAt(0).toUpperCase()+name.slice(1);
+  createAgentFrom(name,"Created by METO Voice Mode","Help the user with "+name+" tasks. Give practical, ready-to-use output step by step.","General",[]);
+  voiceReply(hi?("हो गया! "+name+" एजेंट बन गया और एक्टिव है। एजेंट्स पेज पर उसे चला सकते हैं।"):("Done! Agent "+name+" is created and active. You can run it from the Agents page."));
+  return;
+ }
+ /* run agent */
+ if(/(run|chalao|चलाओ|start)/.test(low)){
+  var found=S.agents.filter(function(a){return low.indexOf(a.name.toLowerCase())>-1;})[0]||S.agents[0];
+  if(found){
+   voiceReply(hi?(found.name+" चला रहा हूँ..."):( "Running "+found.name+"..."));
+   var started=Date.now();
+   runAgentCore(found,text).then(function(out){
+    found.runs=(found.runs||0)+1;found.lastRun=Date.now();
+    logExec("Agent (Voice)",found.name,"Completed",text,out,started);save();
+    voiceReply(out.slice(0,700));
+   }).catch(function(e){voiceReply("Error: "+e.message);});
+   return;
+  }
+  voiceReply(hi?"अभी कोई एजेंट नहीं है। कहें: एजेंट बनाओ।":"No agents yet. Say: create agent.");
+  return;
+ }
+ /* status */
+ if(/(kitne|how many|status|स्थिति)/.test(low)&&/(agent|एजेंट)/.test(low)){
+  var st=stats();
+  voiceReply(hi?("आपके पास "+st.total+" एजेंट्स हैं, "+st.active+" एक्टिव हैं, और "+st.done+" रन पूरे हुए हैं।")
+              :("You have "+st.total+" agents, "+st.active+" active, and "+st.done+" completed runs."));
+  return;
+ }
+ /* general question */
+ setVoiceState("idle",hi?"सोच रहा हूँ...":"Thinking...");
+ var started2=Date.now();
+ if((S.settings.geminiKey||"").trim()){
+  gemini("You are METO voice assistant. Answer briefly in "+(hi?"Hindi (Devanagari)":"simple English")+", maximum 4 short sentences, friendly. User said: "+text)
+  .then(function(x){logExec("Voice","Voice Mode","Completed",text,x,started2);voiceReply(x);})
+  .catch(function(e){voiceReply(hi?"AI से जवाब नहीं मिला। सेटिंग्स में कुंजी जांचें।":"AI did not respond. Please check the key in Settings.");});
+ }else{
+  setTimeout(function(){
+   var ans=hi
+    ?"समझ गया: "+text+"। मैं अभी लोकल मोड में हूँ। सेटिंग्स में मुफ़्त Gemini कुंजी डालने पर मैं हर सवाल का असली AI जवाब बोलूँगा। तब तक कहें: एजेंट बनाओ, या टेम्पलेट खोलो।"
+    :"Got it: "+text+". I am in Local mode right now. Add a free Gemini key in Settings and I will answer every question with real AI voice. Meanwhile, say: create agent, or open templates.";
+   logExec("Voice","Voice Mode","Completed",text,ans,started2);
+   voiceReply(ans);
+  },450);
+ }
+}
+/* ============ render ============ */
+function render(){
+ renderChrome();
+ var pages={home:pageHome,agents:pageAgents,create:pageCreate,templates:pageTemplates,teams:pageTeams,studio:pageStudio,runs:pageRuns,integrations:pageIntegrations,knowledge:pageKnowledge,analytics:pageAnalytics,usage:pageUsage,billing:pageBilling,settings:pageSettings,help:pageHelp};
+ var fn=pages[page]||pageHome;
+ document.getElementById("view").innerHTML=fn();
+}
+if(window.speechSynthesis)speechSynthesis.getVoices();
+render();
+</script>
+</body>
+</html>
