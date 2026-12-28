@@ -398,7 +398,7 @@ function kindLabel(x){var m={Agent:"एजेंट",Team:"टीम",Workflow:"
 /* ============ state ============ */
 var LS="meto_web_v1";
 var S;
-function defState(){return {agents:[],workflows:[],executions:[],notes:[],teams:[],settings:{lang:"en",name:"",geminiKey:"",founderWA:"",plan:"Free",dark:false},chats:{},tasks:[],cash:[],leads:[],catalog:[],prices:[],earnings:[],earnGoal:10000,schedules:[],secureNotes:[],usage:{aiCalls:0,localRuns:0},approvals:[],followups:[],reviews:[],appointments:[],documents:[],team:[],backups:[],contentCal:[],clients:[],packsActive:[],adsCampaigns:[],creatorProfile:{name:"",handle:"",niche:"",bio:"",link:""},creatorLog:[],creatorPosts:[],channels:[],polls:[],channelDrafts:[],smartReminders:[],deadlines:[],videos:[],videoLog:[],videoChannel:{name:"",niche:"",days:"",goal:""},clientWork:[],wallet:{on:false,balance:0,perRun:5,customer:"",ledger:[]},costGuard:{budget:500,perRun:2,stop:true,month:"",spentBase:0},upi:{id:"",name:""}};}
+function defState(){return {agents:[],workflows:[],executions:[],notes:[],teams:[],settings:{lang:"en",name:"",geminiKey:"",founderWA:"",plan:"Free",dark:false},chats:{},tasks:[],cash:[],leads:[],catalog:[],prices:[],earnings:[],earnGoal:10000,schedules:[],secureNotes:[],usage:{aiCalls:0,localRuns:0},approvals:[],followups:[],reviews:[],appointments:[],documents:[],team:[],backups:[],contentCal:[],clients:[],packsActive:[],adsCampaigns:[],creatorProfile:{name:"",handle:"",niche:"",bio:"",link:""},creatorLog:[],creatorPosts:[],channels:[],polls:[],channelDrafts:[],smartReminders:[],deadlines:[],videos:[],videoLog:[],videoChannel:{name:"",niche:"",days:"",goal:""},clientWork:[],wallet:{on:false,balance:500,perRun:5,customer:"",ledger:[],fixedV2:true},costGuard:{budget:500,perRun:2,stop:true,month:"",spentBase:0},upi:{id:"",name:""}};}
 function load(){try{var raw=localStorage.getItem(LS);S=raw?JSON.parse(raw):defState();}catch(e){S=defState();}
  var d=defState();for(var k in d){if(S[k]===undefined)S[k]=d[k];}for(var k2 in d.settings){if(S.settings[k2]===undefined)S.settings[k2]=d.settings[k2];}
  if(!S.costGuard||typeof S.costGuard!=="object")S.costGuard=d.costGuard;
@@ -407,7 +407,16 @@ function load(){try{var raw=localStorage.getItem(LS);S=raw?JSON.parse(raw):defSt
  for(var k4 in d.upi){if(S.upi[k4]===undefined)S.upi[k4]=d.upi[k4];}
  ["approvals","followups","reviews","appointments","documents","team","backups","contentCal","clients","packsActive","adsCampaigns","creatorLog","creatorPosts","channels","polls","channelDrafts","smartReminders","deadlines","videos","videoLog","clientWork"].forEach(function(a){if(!Array.isArray(S[a]))S[a]=[];});
  ["creatorProfile","videoChannel","wallet"].forEach(function(k){if(!S[k]||typeof S[k]!=="object")S[k]=d[k];for(var kk in d[k]){if(S[k][kk]===undefined)S[k][kk]=d[k][kk];}});
- if(!Array.isArray(S.wallet.ledger))S.wallet.ledger=[];}
+ if(!Array.isArray(S.wallet.ledger))S.wallet.ledger=[];
+ ["agents","workflows","executions","notes","teams","tasks","leads"].forEach(function(a){if(!Array.isArray(S[a]))S[a]=[];});
+ if(!S.wallet.fixedV2){S.wallet.fixedV2=true;
+  if(S.settings.plan!=="Pro"&&S.settings.plan!=="Business"){
+   S.wallet.on=false;
+   if(!(Number(S.wallet.perRun)>0)||Number(S.wallet.perRun)>100)S.wallet.perRun=5;
+   if((Number(S.wallet.balance)||0)<=0)S.wallet.balance=500;
+  }
+  try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}
+ }}
 function save(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){toast(L("Storage full — export your data from Settings","स्टोरेज भर गया है — सेटिंग्स से डेटा एक्सपोर्ट करें"));}}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -483,7 +492,36 @@ function costGuardState(){
  return {cg:cg,calls:calls,spent:spent,left:Math.max(0,(Number(cg.budget)||0)-spent),
   runsLeft:(Number(cg.perRun)>0)?Math.floor(Math.max(0,(Number(cg.budget)||0)-spent)/Number(cg.perRun)):0};
 }
+function replyLangName(){return S.settings.lang==="hi"?"Hindi (Devanagari script)":"English";}
+function langRule(){
+ return "\n\nSTRICT LANGUAGE RULE: Reply ONLY in "+replyLangName()+", because that is the language selected in METO settings. Never reply in Spanish or any other language, even if the task, examples or notes are in another language. Brand names, proper names and technical terms may stay as they are."
+ +"\nFORMAT RULE: Plain text only, no markdown. Do not use **, ###, ---, backticks or tables with | pipes. Use simple headings, numbered lines, or lines starting with - for lists.";
+}
+function cleanMd(txt){
+ var t=String(txt==null?"":txt);
+ t=t.replace(/```[a-zA-Z]*\n?/g,"").replace(/```/g,"");
+ t=t.split("\n").map(function(line){
+  var l=line;
+  if(/^\s*\|?[\s:|-]+\|\s*$/.test(l)&&l.indexOf("-")>-1&&l.indexOf("|")>-1)return "";
+  if(/^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(l))return "";
+  if(l.indexOf("|")>-1&&/^\s*\|.*\|\s*$/.test(l)){
+   l=l.replace(/^\s*\|/,"").replace(/\|\s*$/,"").split("|").map(function(c){return c.trim();}).filter(Boolean).join(" \u00b7 ");
+  }
+  l=l.replace(/^\s{0,3}#{1,6}\s+/,"");
+  l=l.replace(/^\s*>\s?/,"");
+  l=l.replace(/^(\s*)\*\s+/,"$1- ");
+  l=l.replace(/^(\s*)\+\s+/,"$1- ");
+  return l;
+ }).join("\n");
+ t=t.replace(/\*\*([^*]+)\*\*/g,"$1").replace(/__([^_]+)__/g,"$1");
+ t=t.replace(/\*([^\n*]+)\*/g,"$1");
+ t=t.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,"$1 ($2)");
+ t=t.replace(/`([^`]+)`/g,"$1");
+ t=t.replace(/\n{3,}/g,"\n\n");
+ return t.trim();
+}
 function gemini(prompt){
+ prompt=prompt+langRule();
  var key=(S.settings.geminiKey||"").trim();
  if(!key)return Promise.reject(new Error("NO_KEY"));
  var cgst=costGuardState();
@@ -499,7 +537,7 @@ function gemini(prompt){
    if(!r.ok)throw new Error((j.error&&j.error.message)||("HTTP "+r.status));
    var txt=j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts&&j.candidates[0].content.parts.map(function(p){return p.text||"";}).join("");
    if(!txt)throw new Error("Empty AI response");
-   S.usage.aiCalls++;save();return txt;
+   S.usage.aiCalls++;save();return cleanMd(txt);
   });}).catch(function(e){if(i<MODELS.length-1)return attempt(i+1);throw e;});
  };
  return attempt(0);
@@ -543,15 +581,15 @@ function runAgentCore(agent,input,onStep){
    if(onStep)onStep(label);
    var prompt=promptFn(results.join("\n\n"));
    if((S.settings.geminiKey||"").trim()){
-    return gemini(prompt).then(function(txt){results.push("## "+label+"\n"+txt);});
+    return gemini(prompt).then(function(txt){results.push(label+"\n"+txt);});
    }
-   return new Promise(function(res){setTimeout(function(){results.push("## "+label+"\n"+localBrain({name:label,instructions:agent.instructions},input));res();},450);});
+   return new Promise(function(res){setTimeout(function(){results.push(label+"\n"+localBrain({name:label,instructions:agent.instructions},input));res();},450);});
   });
  };
  if(subs.length){
   subs.forEach(function(sa){
    step(sa.name+" ("+(sa.role||"sub-agent")+")",function(prev){
-    return "You are "+sa.name+", a sub-agent of "+agent.name+". Your role: "+(sa.role||"")+".\nMain agent instructions: "+agent.instructions+knowledgeContext()+"\n\nTask: "+input+(prev?"\n\nPrevious sub-agent output:\n"+prev:"")+"\n\nDo only your part. Be practical and specific. Reply in the same language as the task (Hindi task = Hindi/Hinglish reply).";
+    return "You are "+sa.name+", a sub-agent of "+agent.name+". Your role: "+(sa.role||"")+".\nMain agent instructions: "+agent.instructions+knowledgeContext()+"\n\nTask: "+input+(prev?"\n\nPrevious sub-agent output:\n"+prev:"")+"\n\nDo only your part. Be practical and specific.";
    });
   });
   step(agent.name+" — Final",function(prev){
@@ -559,18 +597,18 @@ function runAgentCore(agent,input,onStep){
   });
  }else{
   step(agent.name,function(){
-   return "You are "+agent.name+". "+(agent.desc||"")+"\nInstructions: "+agent.instructions+knowledgeContext()+"\n\nTask: "+input+"\n\nGive a complete, ready-to-use result. Reply in the same language as the task.";
+   return "You are "+agent.name+". "+(agent.desc||"")+"\nInstructions: "+agent.instructions+knowledgeContext()+"\n\nTask: "+input+"\n\nGive a complete, ready-to-use result.";
   });
  }
  return chain.then(function(){
   var out=results.join("\n\n");
   if(!(S.settings.geminiKey||"").trim()&&!subs.length)out=localBrain(agent,input);
-  return out;
+  return cleanMd(out);
  });
 }
 function logExec(kind,name,status,input,output,started){
  var ex={id:uid(),kind:kind,name:name,status:status,input:String(input||"").slice(0,500),output:String(output||"").slice(0,6000),started:started,ended:Date.now(),duration:Date.now()-started};
- S.executions.unshift(ex);S.executions=S.executions.slice(0,200);if(status==="Completed")walletDeduct(kind,name);save();return ex;
+ S.executions.unshift(ex);S.executions=S.executions.slice(0,200);if(status==="Completed")walletDeduct(kind,name);save();refreshStats();return ex;
 }
 
 /* ============ navigation ============ */
@@ -639,9 +677,14 @@ function confirmBox(title,body,btnLabel,fn){
 }
 /* ============ pages ============ */
 function stats(){
- var done=S.executions.filter(function(e){return e.status==="Completed";}).length;
- var rate=S.executions.length?Math.round(done/S.executions.length*100):0;
- return {total:S.agents.length,active:S.agents.filter(function(a){return a.active;}).length,done:done,wf:S.workflows.length,rate:rate};
+ var agents=Array.isArray(S.agents)?S.agents:[],execs=Array.isArray(S.executions)?S.executions:[];
+ var done=execs.filter(function(e){return e.status==="Completed";}).length;
+ var rate=execs.length?Math.round(done/execs.length*100):0;
+ return {total:agents.length,active:agents.filter(function(a){return a.active;}).length,done:done,wf:(S.workflows||[]).length,rate:rate};
+}
+function refreshStats(){
+ var st=stats(),map={total:st.total,active:st.active,done:st.done,rate:st.rate+"%"};
+ document.querySelectorAll("[data-stat]").forEach(function(el){var k=el.getAttribute("data-stat");if(map[k]!==undefined)el.textContent=map[k];});
 }
 function agentCard(a,i){
  return '<article class="card" style="animation-delay:'+(i*0.05)+'s"><div style="display:flex;gap:12px;align-items:flex-start"><span class="aicon">'+esc((a.name||"M")[0].toUpperCase())+'</span><div style="flex:1;min-width:0"><span class="badge '+(a.active?"ok":"grey")+'">'+(a.active?L("Active","एक्टिव"):L("Paused","रुका हुआ"))+'</span> <span class="badge">'+esc(catLabel(a.category||"General"))+'</span><h3>'+esc(a.name)+'</h3><p>'+esc(a.desc||"")+'</p></div></div>'
@@ -650,7 +693,8 @@ function agentCard(a,i){
  +'<div class="row"><button class="btn small" onclick="openRunAgent(\''+a.id+'\')">'+ic("play")+L("Run","चलाएं")+'</button>'
  +'<button class="btn small ghost" onclick="editAgent(\''+a.id+'\')">'+ic("edit")+L("Edit","बदलें")+'</button>'
  +'<button class="btn small ghost" onclick="toggleAgent(\''+a.id+'\')">'+ic(a.active?"pause":"zap")+(a.active?L("Pause","रोकें"):L("Activate","एक्टिव करें"))+'</button>'
- +'<button class="btn small ghost" onclick="dupAgent(\''+a.id+'\')">'+ic("copy")+'</button>'
+ +'<button class="btn small ghost" onclick="copyAgentPrompt(\''+a.id+'\',this)">'+ic("copy")+L("Copy Prompt","प्रॉम्प्ट कॉपी")+'</button>'
+ +'<button class="btn small ghost" title="'+L("Duplicate agent","एजेंट की कॉपी बनाएं")+'" aria-label="'+L("Duplicate agent","एजेंट की कॉपी बनाएं")+'" onclick="dupAgent(\''+a.id+'\')">'+ic("copy")+'</button>'
  +'<button class="btn small danger" onclick="delAgent(\''+a.id+'\')">'+ic("trash")+'</button></div></article>';
 }
 function tplCard(x,i){
@@ -658,7 +702,8 @@ function tplCard(x,i){
  return '<article class="card" style="animation-delay:'+(i*0.04)+'s"><span class="aicon">'+ic("spark")+'</span><h3>'+esc(x.name)+'</h3><p>'+esc(tplDesc(x))+'</p>'
  +'<p style="margin-top:9px"><span class="badge">'+esc(catLabel(x.cat))+'</span>'+(x.subAgents.length?' <span class="badge">'+x.subAgents.length+' '+L("sub-agents","सब-एजेंट्स")+'</span>':"")+'</p>'
  +'<div class="row"><button class="btn small" '+(installed?"disabled":"")+' onclick="installTpl(\''+esc(x.name).replace(/'/g,"\\'")+'\')">'+ic(installed?"check":"plus")+(installed?t("installed"):t("install"))+'</button>'
- +'<button class="btn small ghost" onclick="previewTpl(\''+esc(x.name).replace(/'/g,"\\'")+'\')">'+L("Preview","झलक")+'</button></div></article>';
+ +'<button class="btn small ghost" onclick="previewTpl(\''+esc(x.name).replace(/'/g,"\\'")+'\')">'+L("Preview","झलक")+'</button>'
+ +'<button class="btn small ghost" onclick="copyTplPrompt(\''+esc(x.name).replace(/'/g,"\\'")+'\',this)">'+ic("copy")+L("Copy Prompt","प्रॉम्प्ट कॉपी")+'</button></div></article>';
 }
 function pageHome(){
  var st=stats();
@@ -670,8 +715,8 @@ function pageHome(){
    :["Create a research agent","Write a script for an Instagram reel","Write a WhatsApp message for my shop","Build a lead generation workflow"]).map(function(c){return '<button class="chip" onclick="document.getElementById(\'cmdInput\').value=\''+c+'\';runCommand()">'+c+'</button>';}).join("")
  +'</div><div id="cmdOut"></div></section>';
  h+='<div class="stats">'
-  +[[st.total,t("totalAgents"),"bot"],[st.active,t("activeAgents"),"zap"],[st.done,t("completed"),"check"],[st.rate+"%",t("success"),"chart"]].map(function(s){
-   return '<div class="stat"><span class="ic">'+ic(s[2])+'</span><b>'+s[0]+'</b><span>'+s[1]+'</span></div>';}).join("")
+  +[[st.total,t("totalAgents"),"bot","total"],[st.active,t("activeAgents"),"zap","active"],[st.done,t("completed"),"check","done"],[st.rate+"%",t("success"),"chart","rate"]].map(function(s){
+   return '<div class="stat"><span class="ic">'+ic(s[2])+'</span><b data-stat="'+s[3]+'">'+s[0]+'</b><span>'+s[1]+'</span></div>';}).join("")
   +'</div>';
  var pendingAppr=S.approvals.filter(function(a){return a.status==="Pending";}).length;
  h+='<section class="sec"><div class="card" style="border:2px solid var(--blue)"><div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap"><span class="aicon" style="width:54px;height:54px;border-radius:17px">'+ic("target")+'</span><div style="flex:1;min-width:220px"><span class="badge">'+L("New · Outcome Center","नया · आउटकम सेंटर")+'</span><h3 style="font-size:19px">'+L("One pack. Full outcome. No 10 different apps.","एक पैक। पूरा परिणाम। 10 अलग ऐप नहीं।")+'</h3><p>'+L("Coaching, Clinic, Dukaan and Creator packs combine agent + poster text + WhatsApp draft + payment reminder + follow-up + report. Nothing sends without your approval.","कोचिंग, क्लिनिक, दुकान और क्रिएटर पैक में एजेंट + पोस्टर टेक्स्ट + WhatsApp ड्राफ़्ट + पेमेंट रिमाइंडर + फ़ॉलो-अप + रिपोर्ट एक साथ। आपकी मंज़ूरी के बिना कुछ नहीं भेजा जाता।")+'</p>'
@@ -717,7 +762,7 @@ function runCommand(){
   window._lastCmd=v;
  };
  if((S.settings.geminiKey||"").trim()){
-  gemini("You are METO, an AI workforce platform assistant. Help with this task practically, step by step, ready-to-use output. Reply in the user's language.\n\nTask: "+v+knowledgeContext())
+  gemini("You are METO, an AI workforce platform assistant. Help with this task practically, step by step, ready-to-use output. \n\nTask: "+v+knowledgeContext())
    .then(function(x){finish(x,"Completed");}).catch(function(e){finish(L("AI error: ","AI त्रुटि: ")+e.message+L("\n\nLocal plan:\n","\n\nलोकल योजना:\n")+localBrain({name:"METO",instructions:"Understand task. Break into steps. Give ready draft. Give next action."},v),"Completed");});
  }else{
   setTimeout(function(){finish(localBrain({name:"METO",instructions:"Understand the task. Break it into small steps. Give a ready-to-use draft. Give the next action."},v),"Completed");},500);
@@ -730,11 +775,38 @@ function createAgentFromCmd(){
 }
 function createAgentFrom(name,desc,ins,cat,subs){
  var a={id:uid(),name:name,desc:desc,instructions:ins,category:cat,subAgents:subs||[],active:true,runs:0,created:Date.now(),model:"gemini-3.5-flash-lite",temp:0.7};
- S.agents.unshift(a);save();return a;
+ S.agents.unshift(a);save();refreshStats();return a;
 }
-function copyText(txt){
- if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(function(){toast(L("Copied","कॉपी हो गया"));});
- else toast(L("Copy is not available in this browser","इस ब्राउज़र में कॉपी उपलब्ध नहीं है"));
+function copyText(txt,msg){
+ var done=function(){toast(msg||L("Copied","कॉपी हो गया"));};
+ var fail=function(){toast(L("Copy is not available in this browser","इस ब्राउज़र में कॉपी उपलब्ध नहीं है"));};
+ var fallback=function(){try{var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();var ok=document.execCommand("copy");document.body.removeChild(ta);if(ok)done();else fail();}catch(e){fail();}};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done).catch(fallback);
+ else fallback();
+}
+/* ============ copy prompt ============ */
+function exampleRunTask(){return L("Write a Diwali offer WhatsApp message for my mobile shop","मेरी मोबाइल दुकान के लिए दिवाली ऑफ़र का WhatsApp संदेश लिखो");}
+function buildAgentPrompt(name,desc,cat,instructions,subs,task,isExample){
+ var lines=[];
+ lines.push(L('You are "'+name+'", a METO agent.','तुम "'+name+'" हो, एक METO एजेंट।')+(cat?" ("+L("Category: ","श्रेणी: ")+catLabel(cat)+")":""));
+ if(desc)lines.push("",L("What you do: ","तुम क्या करते हो: ")+desc);
+ if(instructions)lines.push("",L("Instructions:","निर्देश:"),instructions);
+ if(subs&&subs.length){
+  lines.push("",L("Sub-agents — work through them in this order, then give the final result:","सब-एजेंट्स — इस क्रम में काम करो, फिर अंतिम परिणाम दो:"));
+  subs.forEach(function(x,i){lines.push((i+1)+". "+x.name+(x.role?" — "+roleLabel(x.role):""));});
+ }
+ lines.push("",L("Task: ","कार्य: ")+(task||exampleRunTask())+(isExample?L("  (example task — change it to your own)","  (उदाहरण कार्य — इसे अपने काम से बदलो)"):""));
+ lines.push("",L("Output: practical and ready to use, step by step, in plain text (no markdown). Reply only in English. Do not invent facts — mark anything uncertain as 'verify'.","आउटपुट: व्यावहारिक और उपयोग के लिए तैयार, चरण-दर-चरण, सादे टेक्स्ट में (markdown नहीं)। केवल हिंदी में जवाब दो। तथ्य मत गढ़ो — अनिश्चित बात पर 'verify' लिखो।"));
+ return lines.join("\n");
+}
+function flashCopied(btn){if(!btn)return;var old=btn.innerHTML;btn.innerHTML=ic("check")+L("Copied","कॉपी हो गया");btn.disabled=true;setTimeout(function(){btn.innerHTML=old;btn.disabled=false;},1600);}
+function copyPromptText(txt,btn){copyText(txt,L("Prompt copied — paste it in any AI","प्रॉम्प्ट कॉपी हो गया — किसी भी AI में पेस्ट करें"),function(){flashCopied(btn);});}
+function copyAgentPrompt(id,btn){var a=findAgent(id);if(!a)return;copyPromptText(buildAgentPrompt(a.name,a.desc||"",a.category||"General",a.instructions||"",a.subAgents||[],exampleRunTask(),true),btn);}
+function copyTplPrompt(name,btn){var x=TEMPLATES.filter(function(i){return i.name===name;})[0];if(!x)return;copyPromptText(buildAgentPrompt(x.name,tplDesc(x),x.cat,x.instructions,x.subAgents,exampleRunTask(),true),btn);}
+function copyRunPrompt(btn){
+ var a=findAgent(runTarget);if(!a)return;
+ var el=document.getElementById("runInput"),task=el?el.value.trim():"";
+ copyPromptText(buildAgentPrompt(a.name,a.desc||"",a.category||"General",a.instructions||"",a.subAgents||[],task||exampleRunTask(),!task),btn);
 }
 function pageAgents(){
  var list=S.agents.filter(function(a){return a.name.toLowerCase().indexOf(agentQuery.toLowerCase())>-1;});
@@ -767,7 +839,8 @@ function previewTpl(name){
  openModal('<span class="badge">'+esc(catLabel(x.cat))+'</span><h2 style="margin-top:10px">'+esc(x.name)+'</h2><p class="sub">'+esc(tplDesc(x))+'</p>'
  +'<div class="field"><label>'+L("Instructions","निर्देश")+'</label><div class="output light">'+esc(x.instructions)+'</div></div>'
  +(x.subAgents.length?'<div class="field"><label>'+L("Sub-agents","सब-एजेंट्स")+'</label><p>'+x.subAgents.map(function(s){return "<b>"+esc(s.name)+"</b> — "+esc(roleLabel(s.role));}).join("<br>")+'</p></div>':"")
- +'<button class="btn" style="width:100%" onclick="closeModal();installTpl(\''+esc(x.name).replace(/'/g,"\\'")+'\')">'+ic("plus")+t("install")+'</button>');
+ +'<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" style="flex:2;min-width:160px" onclick="closeModal();installTpl(\''+esc(x.name).replace(/'/g,"\\'")+'\')">'+ic("plus")+t("install")+'</button>'
+ +'<button class="btn ghost" style="flex:1;min-width:150px" onclick="copyTplPrompt(\''+esc(x.name).replace(/'/g,"\\'")+'\',this)">'+ic("copy")+L("Copy Prompt","प्रॉम्प्ट कॉपी करें")+'</button></div>');
 }
 function quickWA(){
  createAgentFrom("WhatsApp Message Agent",L("Writes ready WhatsApp messages. Web version opens a wa.me draft — you press send.","तैयार WhatsApp संदेश लिखता है। वेब संस्करण wa.me ड्राफ़्ट खोलता है — भेजना आप दबाते हैं।"),"Write a ready-to-send WhatsApp message for the purpose given. Short, polite, clear offer and call to action. Give 2 versions: short and detailed.","Sales",[{name:"Message Writer",role:"Draft the message"},{name:"Tone Checker",role:"Polite, no spam tone"}]);
@@ -781,7 +854,10 @@ function openRunAgent(id){
  var a=findAgent(id);if(!a)return;runTarget=id;
  openModal('<span class="badge">'+esc(catLabel(a.category||"General"))+'</span><h2 style="margin-top:10px">'+L("Run ","चलाएं ")+esc(a.name)+'</h2><p class="sub">'+esc(a.desc||"")+(a.subAgents&&a.subAgents.length?"<br>"+L("Sub-agents: ","सब-एजेंट्स: ")+a.subAgents.map(function(s){return esc(s.name);}).join(" → "):"")+'</p>'
  +'<div class="field"><label>'+L("Task for this agent","इस एजेंट के लिए कार्य")+'</label><textarea id="runInput" placeholder="'+L("e.g. Write a Diwali offer WhatsApp message for my mobile shop","उदा. मेरी मोबाइल दुकान के लिए दिवाली ऑफ़र का WhatsApp संदेश लिखो")+'"></textarea></div>'
- +'<button class="btn" style="width:100%" id="runBtn" onclick="doRunAgent()">'+ic("play")+L("Run Agent","एजेंट चलाएं")+'</button><div id="runOut" style="margin-top:16px"></div>');
+ +'<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" style="flex:1.6;min-width:158px;white-space:nowrap" id="runBtn" onclick="doRunAgent()">'+ic("play")+L("Run Agent","एजेंट चलाएं")+'</button>'
+ +'<button class="btn ghost" style="flex:1.2;min-width:162px;white-space:nowrap" onclick="copyRunPrompt(this)">'+ic("copy")+L("Copy Prompt","प्रॉम्प्ट कॉपी करें")+'</button></div>'
+ +'<p class="hint">'+L("Copy Prompt copies this agent\'s name, work, sub-agents and your task above (example task if empty) — paste it in any AI like ChatGPT, Claude or Gemini.","प्रॉम्प्ट कॉपी करने से इस एजेंट का नाम, काम, सब-एजेंट्स और ऊपर लिखा आपका कार्य (खाली हो तो उदाहरण कार्य) कॉपी होगा — इसे ChatGPT, Claude या Gemini जैसे किसी भी AI में पेस्ट करें।")+'</p>'
+ +'<div id="runOut" style="margin-top:16px"></div>');
  setTimeout(function(){var e=document.getElementById("runInput");if(e)e.focus();},80);
 }
 function doRunAgent(){
@@ -1122,7 +1198,7 @@ function viewExec(id){
  var e=S.executions.filter(function(x){return x.id===id;})[0];if(!e)return;
  openModal('<span class="badge '+(e.status==="Completed"?"ok":"bad")+'">'+statusLabel(e.status)+'</span><h2 style="margin-top:10px">'+esc(e.name)+'</h2><p class="sub">'+esc(kindLabel(e.kind))+' · '+fmtTime(e.started)+'</p>'
  +(e.input?'<div class="field"><label>'+L("Input","इनपुट")+'</label><div class="output light">'+esc(e.input)+'</div></div>':"")
- +'<div class="field"><label>'+L("Result / Logs","परिणाम / लॉग")+'</label><div class="output light">'+esc(e.output||"—")+'</div></div>'
+ +'<div class="field"><label>'+L("Result / Logs","परिणाम / लॉग")+'</label><div class="output light">'+esc(cleanMd(e.output||"—"))+'</div></div>'
  +'<button class="btn ghost" style="width:100%" onclick="copyText(document.querySelector(\'#modalBox .output:last-of-type\')?document.querySelectorAll(\'#modalBox .output\')[document.querySelectorAll(\'#modalBox .output\').length-1].innerText:\'\')">'+L("Copy result","परिणाम कॉपी करें")+'</button>');
 }
 function pageRuns(){
@@ -1380,7 +1456,7 @@ function pageHelp(){
   ["What is the Outcome Center?","13 modules in one place: Coaching/Clinic/Dukaan/Creator packs, Approval Inbox, Cost Guard, Reliability Score, Client Portal, Follow-up Engine, UPI link/QR, 30-day calendar, reviews, appointments, document expiry, team roles and backup. Activating a pack puts drafts in the Approval Inbox — nothing sends without your approval."],
   ["Will Instagram posts happen automatically?","No. The Reel Team prepares the full upload pack — script, voice, video plan, caption. You post it. Fake views are never shown."],
   ["What is the Growth Center?","Ads Studio, Creator Profile, Channels, Smart Clock/Calendar, Video Studio, Agent Rankings, Client Dashboard, Personal AI Account wallet and the Connectors hub — good ideas from big platforms, redesigned the METO way. Everything saves on this device; no fake followers, views or payments are ever shown."],
-  ["How does the Personal AI Account wallet work?","It is a Pro/Business feature (on Free it runs in clearly-labelled demo mode with test money). Whatever the customer adds goes into the balance — payment comes by UPI to your account, METO never touches the money, you confirm and add the balance. Every completed run deducts the per-run price, and work stops when the balance reaches zero."]
+  ["How does the Personal AI Account wallet work?","It is a Pro/Business feature for your customer. On Free it stays OFF by default with ₹500 demo test money prefilled, and your own testing is never blocked — even in demo mode the balance refills itself. On Pro/Business, whatever the customer adds goes into the balance (payment by UPI to your account, METO never touches the money, you confirm and add it), every completed run deducts the per-run price (₹5 by default), and work stops when the balance reaches zero."]
  ];
  return '<div class="page"><div class="sec-head"><div><h2 style="font-size:26px">'+t("help")+'</h2><p>'+t("helpP")+'</p></div></div>'
  +'<div class="grid">'+items.map(function(i){return '<article class="card"><h3 style="margin-top:0">'+i[0]+'</h3><p>'+i[1]+'</p></article>';}).join("")+'</div></div>';
@@ -1588,12 +1664,12 @@ function inr(n){return "₹"+Number(n||0).toLocaleString("en-IN",{maximumFractio
 function F(label,id,type,ph,v){return '<div class="field"><label>'+label+'</label><input id="'+id+'" type="'+(type||"text")+'" placeholder="'+esc(ph||"")+'" value="'+esc(v||"")+'"></div>';}
 function TA(label,id,ph,v){return '<div class="field"><label>'+label+'</label><textarea id="'+id+'" placeholder="'+esc(ph||"")+'">'+esc(v||"")+'</textarea></div>';}
 function SEL(label,id,opts,cur){return '<div class="field"><label>'+label+'</label><select id="'+id+'">'+opts.map(function(o){return '<option value="'+esc(o[0])+'"'+(o[0]===cur?" selected":"")+'>'+esc(o[1])+'</option>';}).join("")+'</select></div>';}
-function outBox(id,txt){return '<div class="output light" id="'+id+'" style="margin-top:14px">'+esc(txt||"")+'</div>';}
-function setOut(id,txt){var e=document.getElementById(id);if(e)e.textContent=txt;}
+function outBox(id,txt){return '<div class="output light" id="'+id+'" style="margin-top:14px">'+esc(cleanMd(txt||""))+'</div>';}
+function setOut(id,txt){var e=document.getElementById(id);if(e)e.textContent=cleanMd(txt);}
 function copyOut(id){var e=document.getElementById(id);if(e)copyText(e.innerText);}
 function dlText(name,txt){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/plain"}));a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},2000);}
 function dlCanvas(id,name){var c=document.getElementById(id);if(!c)return;var a=document.createElement("a");a.href=c.toDataURL("image/png");a.download=name;a.click();toast(L("PNG downloaded","PNG डाउनलोड हो गया"));}
-function aiOrLocal(prompt,localText,cb){
+function aiOrLocal(prompt,localText,cb){localText=cleanMd(localText);
  if((S.settings.geminiKey||"").trim()){gemini(prompt).then(cb).catch(function(e){cb(localText+"\n\n("+L("AI error: ","AI त्रुटि: ")+e.message+")");});}
  else cb(localText+"\n\n"+L("Local mode result. Add a free Gemini key in Settings for real AI output.","लोकल मोड परिणाम। असली AI के लिए सेटिंग्स में मुफ़्त Gemini कुंजी डालें।"));
 }
@@ -1677,7 +1753,7 @@ function sendChat(){
  S.chats[chatAgentId].push({who:"me",text:v,ts:Date.now()});save();render();
  var agent=S.agents.filter(function(a){return a.id===chatAgentId;})[0];
  var hist=S.chats[chatAgentId].slice(-12).map(function(m){return (m.who==="me"?"User: ":"Assistant: ")+m.text;}).join("\n");
- var prompt="You are "+(agent?agent.name:"METO")+". "+(agent?("Instructions: "+agent.instructions):"You are METO, a helpful AI workforce assistant.")+knowledgeContext()+"\n\nConversation so far:\n"+hist+"\n\nReply helpfully and practically in the user's language.";
+ var prompt="You are "+(agent?agent.name:"METO")+". "+(agent?("Instructions: "+agent.instructions):"You are METO, a helpful AI workforce assistant.")+knowledgeContext()+"\n\nConversation so far:\n"+hist+"\n\nReply helpfully and practically.";
  var local=localBrain(agent||{name:"METO",instructions:"Understand the message. Give a helpful, practical reply. Give the next step."},v);
  aiOrLocal(prompt,local,function(txt){
   S.chats[chatAgentId].push({who:"ai",text:txt,ts:Date.now()});
@@ -3254,11 +3330,15 @@ function pageCompare(){
 function planName(){return S.settings.plan||"Free";}
 function isPro(){return planName()==="Pro"||planName()==="Business";}
 /* ---- Personal AI Account / Wallet ---- */
-function walletBlock(){var w=S.wallet;return !!(w&&w.on&&(Number(w.balance)||0)<(Number(w.perRun)||0));}
+function walletBlock(){var w=S.wallet;return !!(isPro()&&w&&w.on&&(Number(w.balance)||0)<(Number(w.perRun)||0));}
 function walletBlockMsg(){return L("AI Account balance is over ("+inr(S.wallet.balance)+" left, "+inr(S.wallet.perRun)+" needed per run). Work stops here — add money to the Personal AI Account in Growth Center to continue.","AI अकाउंट का बैलेंस खत्म है ("+inr(S.wallet.balance)+" बाकी, प्रति रन "+inr(S.wallet.perRun)+" चाहिए)। काम यहीं रुकता है — आगे बढ़ने के लिए ग्रोथ सेंटर में Personal AI Account में पैसे डालें।");}
 function walletDeduct(kind,name){
  var w=S.wallet;if(!w||!w.on)return;
  if(["Agent","Team","Workflow","Command","Agent (Voice)"].indexOf(kind)<0)return;
+ if(!isPro()&&(Number(w.balance)||0)<(Number(w.perRun)||0)){
+  w.balance=Math.round(((Number(w.balance)||0)+500)*100)/100;
+  w.ledger.unshift({id:uid(),ts:Date.now(),type:"credit",amount:500,note:L("Demo refill — Free plan testing is never blocked","डेमो रिफिल — Free प्लान टेस्टिंग कभी नहीं रुकती"),balance:w.balance});
+ }
  var amt=Math.min(Number(w.perRun)||0,Number(w.balance)||0);
  if(amt<=0)return;
  w.balance=Math.round(((Number(w.balance)||0)-amt)*100)/100;
@@ -3269,15 +3349,16 @@ function secWallet(){
  var w=S.wallet,pro=isPro();
  var runsLeft=(Number(w.perRun)>0)?Math.floor((Number(w.balance)||0)/Number(w.perRun)):0;
  var h='<section class="sec anchor-sec" id="sec-wallet">'+secHead(8,"wallet",L("Personal AI Account — Wallet","Personal AI Account — वॉलेट"),
-  L("The customer builds an AI account and adds money. Agents and automations work only while balance remains — every completed run deducts the per-run price, and work stops at zero. This is a Pro and Business plan feature.","ग्राहक अपना AI अकाउंट बनाकर पैसे डालता है। एजेंट और ऑटोमेशन तभी काम करते हैं जब तक बैलेंस है — हर पूरा रन प्रति-रन कीमत से कटता है, और शून्य पर काम रुक जाता है। यह Pro और Business प्लान की सुविधा है।"));
- if(!pro)h+='<div class="card" style="border:2px solid var(--blue);margin-bottom:14px"><span class="badge">'+ic("lock")+' '+L("Pro / Business feature","Pro / Business सुविधा")+'</span><h3>'+L("You are on the Free plan — demo mode is on","आप Free प्लान पर हैं — डेमो मोड चालू है")+'</h3><p>'+L("Try the full wallet flow below with test money, clearly labelled demo, so you can show it to a client. Real customer money works after Pro or Business activation. METO never touches the money — payment comes by UPI to your account and you confirm it here.","नीचे पूरा वॉलेट प्रवाह टेस्ट पैसे से आज़माएं, साफ़ डेमो लिखा आएगा, ताकि क्लाइंट को दिखा सकें। असली ग्राहक पैसा Pro या Business एक्टिवेशन के बाद चलेगा। METO पैसे नहीं छूता — पेमेंट UPI से आपके खाते में आता है और आप यहाँ पुष्टि करते हैं।")+'</p><div class="row"><button class="btn small" onclick="go(\'billing\')">'+ic("card")+L("See Pro / Business plans","Pro / Business प्लान देखें")+'</button></div></div>';
+  L("This wallet is for your customer, not for you. It stays OFF by default, so your own testing is never blocked. On Pro/Business, the customer adds money and agents work only while balance remains.","यह वॉलेट आपके ग्राहक के लिए है, आपके लिए नहीं। यह डिफ़ॉल्ट रूप से बंद रहता है, इसलिए आपकी अपनी टेस्टिंग कभी नहीं रुकती। Pro/Business पर ग्राहक पैसे डालता है और एजेंट तभी काम करते हैं जब तक बैलेंस है।"));
+ if(!pro)h+='<div class="card" style="border:2px solid var(--blue);margin-bottom:14px"><span class="badge">'+ic("lock")+' '+L("Pro / Business feature","Pro / Business सुविधा")+'</span><h3>'+L("Free plan: wallet is OFF for you — testing never blocks","Free प्लान: वॉलेट आपके लिए बंद है — टेस्टिंग कभी नहीं रुकती")+'</h3><p>'+L("Your own agents will always run. The ₹500 below is demo test money, prefilled so you can show the flow to a client: turn the wallet ON only for that demo, and even then the demo balance refills itself instead of stopping your work. Real customer money (work stops at zero balance) works only after Pro or Business activation. METO never touches the money — payment comes by UPI to your account and you confirm it here.","आपके अपने एजेंट हमेशा चलेंगे। नीचे के ₹500 डेमो टेस्ट पैसे हैं, पहले से भरे हुए ताकि आप क्लाइंट को प्रवाह दिखा सकें: वॉलेट सिर्फ़ उस डेमो के लिए चालू करें, और तब भी डेमो बैलेंस खुद रिफिल हो जाएगा, आपका काम नहीं रुकेगा। असली ग्राहक पैसा (बैलेंस शून्य पर काम रुके) सिर्फ़ Pro या Business एक्टिवेशन के बाद चलेगा। METO पैसे नहीं छूता — पेमेंट UPI से आपके खाते में आता है और आप यहाँ पुष्टि करते हैं।")+'</p><div class="row"><button class="btn small" onclick="go(\'billing\')">'+ic("card")+L("See Pro / Business plans","Pro / Business प्लान देखें")+'</button></div></div>';
  h+='<div class="walletcard"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start"><div><p style="font-weight:800;font-size:13px">'+L("AI ACCOUNT BALANCE","AI अकाउंट बैलेंस")+(pro?"":" · "+L("DEMO","डेमो"))+'</p><div class="bal">'+inr(w.balance)+'</div><p>'+(w.customer?esc(w.customer)+" · ":"")+runsLeft+" "+L("runs left at","रन बाकी, प्रति रन")+" "+inr(w.perRun)+'</p></div>'
-  +'<span class="badge '+(w.on?(walletBlock()?"bad":"ok"):"grey")+'">'+(w.on?(walletBlock()?L("Stopped — balance over","रुका है — बैलेंस खत्म"):L("Active — work running","एक्टिव — काम चल रहा है")):L("Wallet off","वॉलेट बंद"))+'</span></div>'
+  +'<span class="badge '+(w.on?(walletBlock()?"bad":"ok"):"grey")+'">'+(w.on?(walletBlock()?L("Stopped — balance over","रुका है — बैलेंस खत्म"):(pro?L("Active — work running","एक्टिव — काम चल रहा है"):L("Demo on — testing never blocks","डेमो चालू — टेस्टिंग नहीं रुकती"))):L("Wallet off — your testing is free","वॉलेट बंद — आपकी टेस्टिंग फ़्री है"))+'</span></div>'
   +'<div class="progress" style="margin-top:16px;background:rgba(255,255,255,.18)"><i style="width:'+Math.min(100,runsLeft*5)+'%"></i></div>'
-  +'<p class="hint" style="color:#B9CDEB">'+L("Rule is simple: jitna paisa, utna kaam. Balance zero means agents and automations stop automatically.","नियम आसान है: जितना पैसा, उतना काम। बैलेंस शून्य मतलब एजेंट और ऑटोमेशन अपने आप रुक जाएंगे।")+'</p></div>';
+  +'<p class="hint" style="color:#B9CDEB">'+L(pro?"Rule is simple: jitna paisa, utna kaam. Balance zero means agents and automations stop automatically.":"For customers on Pro/Business: jitna paisa, utna kaam — balance zero stops work. For you on Free: demo money only, your testing never stops.",pro?"नियम आसान है: जितना पैसा, उतना काम। बैलेंस शून्य मतलब एजेंट और ऑटोमेशन अपने आप रुक जाएंगे।":"Pro/Business पर ग्राहकों के लिए: जितना पैसा, उतना काम — बैलेंस शून्य पर काम रुकेगा। आपके लिए Free पर: सिर्फ़ डेमो पैसा, आपकी टेस्टिंग कभी नहीं रुकेगी।")+'</p></div>';
  h+='<div class="grid c2" style="margin-top:14px"><div class="card"><h3 style="margin-top:0">'+L("Account setup","अकाउंट सेटअप")+'</h3>'
   +F(L("Customer name","ग्राहक का नाम"),"walCustomer","text",L("e.g. Ramesh Gupta","जैसे: रमेश गुप्ता"),w.customer)
   +F(L("Price per completed run (₹)","प्रति पूरा रन कीमत (₹)"),"walPerRun","number","5",String(w.perRun))
+  +'<p class="hint">'+L("Sane price: ₹5 per run. On the Free plan, a price above ₹100 is reset to ₹5 so your testing never gets stuck.","सही कीमत: प्रति रन ₹5। Free प्लान पर ₹100 से ज़्यादा कीमत ₹5 पर वापस आ जाएगी ताकि आपकी टेस्टिंग कभी न अटके।")+'</p>' 
   +SEL(L("Wallet switch","वॉलेट स्विच"),"walOn",[["1",L("On — deduct per run, stop at zero","चालू — प्रति रन कटे, शून्य पर रुके")],["0",L("Off — no deduction","बंद — कोई कटौती नहीं")]],w.on?"1":"0")
   +'<button class="btn" onclick="walletSaveSettings()">'+ic("check")+L("Save account","अकाउंट सेव करें")+'</button>'
   +'<p class="hint">'+L("Deduction happens on completed Agent, Team, Workflow and Command runs. Failed runs are never charged.","कटौती पूरे हुए Agent, Team, Workflow और Command रन पर होती है। असफल रन पर कभी चार्ज नहीं लगता।")+'</p></div>';
@@ -3300,10 +3381,14 @@ function secWallet(){
 }
 function walletSaveSettings(){
  S.wallet.customer=val("walCustomer");
- S.wallet.perRun=Math.max(0,num("walPerRun"));
+ var raw=num("walPerRun"),fixed=false;
+ if(!isPro()&&(!(raw>0)||raw>100)){raw=5;fixed=true;}
+ S.wallet.perRun=Math.max(0,raw);
  S.wallet.on=val("walOn")==="1";
+ if(!isPro()&&(Number(S.wallet.balance)||0)<=0)S.wallet.balance=500;
  save();render();scrollToId("sec-wallet");
- toast(S.wallet.on?L("AI Account active — work stops at zero balance","AI अकाउंट एक्टिव — बैलेंस शून्य पर काम रुकेगा"):L("Wallet saved (off)","वॉलेट सेव हो गया (बंद)"));
+ if(fixed)toast(L("Price reset to ₹5 per run — sane demo price, testing will not get stuck","कीमत प्रति रन ₹5 पर वापस — सही डेमो कीमत, टेस्टिंग नहीं अटकेगी"));
+ else toast(S.wallet.on?(isPro()?L("AI Account active — work stops at zero balance","AI अकाउंट एक्टिव — बैलेंस शून्य पर काम रुकेगा"):L("Demo wallet on — demo balance deducts per run and refills itself; your testing never blocks","डेमो वॉलेट चालू — डेमो बैलेंस प्रति रन कटेगा और खुद रिफिल होगा; आपकी टेस्टिंग नहीं रुकेगी")):L("Wallet off — your agents run free, nothing is deducted","वॉलेट बंद — आपके एजेंट फ़्री चलेंगे, कुछ नहीं कटेगा"));
 }
 function walletAddMoney(){
  var amt=num("walAmt");if(amt<=0){toast(L("Write the amount received","मिली राशि लिखें"));return;}
