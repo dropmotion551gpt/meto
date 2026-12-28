@@ -297,6 +297,14 @@ body.dark .clockcell{background:#0D1E38}
 .growbars div{flex:1;background:var(--blue);border-radius:9px 9px 4px 4px;min-height:8px;position:relative;opacity:.92}
 .growbars div:last-child{opacity:1;background:var(--blue-d)}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* 24x7 auto center */
+.creditbtn{height:44px;padding:0 13px;border-radius:14px;border:1px solid var(--line);background:var(--white);font-weight:800;color:var(--blue);display:flex;align-items:center;gap:6px;transition:.18s;flex:none}
+.creditbtn:hover{transform:translateY(-2px);box-shadow:var(--sh);border-color:var(--blue)}
+.creditbtn:active{transform:scale(.95)}
+.creditbtn svg{width:18px;height:18px}
+@media(max-width:640px){.topbar{gap:6px}.logo small{display:none}.logo b{font-size:17px}.logo svg{width:34px;height:34px}.iconbtn{width:38px;height:38px;border-radius:12px}.langbtn{height:38px;padding:0 9px}.creditbtn{height:38px;padding:0 9px;font-size:13px}.voicebtn{height:38px;padding:0 11px;font-size:0;gap:0}}
+@media(max-width:480px){.logo b{display:none}.logo{gap:0}}
 </style>
 </head>
 <body>
@@ -380,12 +388,12 @@ function ic(n){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor
 function logoSVG(s){s=s||42;return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,3 91,26.5 91,73.5 50,97 9,73.5 9,26.5" fill="#2563EB"/><path d="M28 70V32l22 20 22-20v38" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="76" r="4" fill="#fff"/></svg>';}
 /* ============ i18n ============ */
 var STR={
-en:{growth:"Growth Center",tools:"Power Tools",studioShort:"Studio",home:"Home",outcomes:"Outcome Center",outcomesShort:"Outcomes",compare:"METO vs Others",agents:"Agents",create:"Create Agent",templates:"Templates",teams:"Agent Teams",studio:"Automation Studio",workflows:"Workflows",runs:"Runs",integrations:"Integrations",knowledge:"Knowledge",analytics:"Analytics",usage:"Usage & Credits",billing:"Billing & Plans",settings:"Settings",help:"Help",more:"More",voice:"Voice",workspace:"WORKSPACE",automation:"AUTOMATION",resources:"RESOURCES",account:"ACCOUNT",
+en:{auto:"24×7 Auto Center",autoP:"Login, credits, Auto Mode, daily/weekly schedules, AI builder and free server connect.",growth:"Growth Center",tools:"Power Tools",studioShort:"Studio",home:"Home",outcomes:"Outcome Center",outcomesShort:"Outcomes",compare:"METO vs Others",agents:"Agents",create:"Create Agent",templates:"Templates",teams:"Agent Teams",studio:"Automation Studio",workflows:"Workflows",runs:"Runs",integrations:"Integrations",knowledge:"Knowledge",analytics:"Analytics",usage:"Usage & Credits",billing:"Billing & Plans",settings:"Settings",help:"Help",more:"More",voice:"Voice",workspace:"WORKSPACE",automation:"AUTOMATION",resources:"RESOURCES",account:"ACCOUNT",
 heroT:'Your AI workforce is <span>ready.</span>',heroP:"Build intelligent agents. Automate repetitive work. Focus on growth. Everything you create is saved on this device and can be exported anytime.",
 cmdPh:"What should METO do?",run:"Run",totalAgents:"Total Agents",activeAgents:"Active Agents",completed:"Completed Runs",workflowsN:"Workflows",success:"Success Rate",quick:"Quick actions",recent:"Recent activity",noRuns:"No runs yet",noRunsP:"Run an agent or a workflow and its real result will appear here with full logs.",
 myAgents:"My Agents",myAgentsP:"Your agents and their sub-agent teams. Run them anytime.",searchAgents:"Search agents...",noAgents:"No agents yet",noAgentsP:"Install a ready template below or create your own agent in one minute.",install:"Install",installed:"Installed",templatesP:"24 ready agents. Install creates a real, editable agent in your workspace.",all:"All",
 teamsP:"Specialist agents working one after another on the same task, sharing context.",studioP:"Build a real workflow: trigger, AI, WhatsApp draft, HTTP, logic and output — then run it with live logs.",runsP:"Every agent, team and workflow execution, with status, duration and result.",intP:"Honest status for every connection. Nothing here pretends to be connected when it is not.",knowP:"Save notes and business facts. Agents can use them as context when they run.",analyticsP:"Charts built only from your real executions on this device.",usageP:"Your real usage on this device. No fake numbers.",billingP:"Start free. Upgrade with UPI and WhatsApp activation — no card needed.",settingsP:"Profile, AI key, language and your data.",helpP:"How METO web works, honestly."},
-hi:{growth:"ग्रोथ सेंटर",tools:"पावर टूल्स",studioShort:"स्टूडियो",home:"होम",outcomes:"आउटकम सेंटर",outcomesShort:"आउटकम",compare:"METO बनाम अन्य",agents:"एजेंट्स",create:"एजेंट बनाएँ",templates:"टेम्पलेट्स",teams:"एजेंट टीम्स",studio:"ऑटोमेशन स्टूडियो",workflows:"वर्कफ़्लो",runs:"रन्स",integrations:"इंटीग्रेशन",knowledge:"नॉलेज",analytics:"एनालिटिक्स",usage:"उपयोग",billing:"प्लान और बिलिंग",settings:"सेटिंग्स",help:"मदद",more:"और",voice:"वॉइस",workspace:"वर्कस्पेस",automation:"ऑटोमेशन",resources:"संसाधन",account:"अकाउंट",
+hi:{auto:"24×7 ऑटो सेंटर",autoP:"लॉगिन, क्रेडिट, ऑटो मोड, रोज़/साप्ताहिक शेड्यूल, AI बिल्डर और फ़्री सर्वर कनेक्ट।",growth:"ग्रोथ सेंटर",tools:"पावर टूल्स",studioShort:"स्टूडियो",home:"होम",outcomes:"आउटकम सेंटर",outcomesShort:"आउटकम",compare:"METO बनाम अन्य",agents:"एजेंट्स",create:"एजेंट बनाएँ",templates:"टेम्पलेट्स",teams:"एजेंट टीम्स",studio:"ऑटोमेशन स्टूडियो",workflows:"वर्कफ़्लो",runs:"रन्स",integrations:"इंटीग्रेशन",knowledge:"नॉलेज",analytics:"एनालिटिक्स",usage:"उपयोग",billing:"प्लान और बिलिंग",settings:"सेटिंग्स",help:"मदद",more:"और",voice:"वॉइस",workspace:"वर्कस्पेस",automation:"ऑटोमेशन",resources:"संसाधन",account:"अकाउंट",
 heroT:'आपकी AI वर्कफ़ोर्स <span>तैयार है।</span>',heroP:"स्मार्ट एजेंट बनाएँ। दोहराया काम ऑटोमेट करें। ग्रोथ पर ध्यान दें। आपका डेटा इसी डिवाइस पर सेव होता है और कभी भी एक्सपोर्ट कर सकते हैं।",
 cmdPh:"METO से क्या करवाना है?",run:"चलाएँ",totalAgents:"कुल एजेंट्स",activeAgents:"एक्टिव एजेंट्स",completed:"पूरे हुए रन्स",workflowsN:"वर्कफ़्लो",success:"सफलता दर",quick:"क्विक एक्शन",recent:"हाल की गतिविधि",noRuns:"अभी कोई रन नहीं",noRunsP:"कोई एजेंट या वर्कफ़्लो चलाएँ, उसका असली रिज़ल्ट यहाँ पूरे लॉग के साथ दिखेगा।",
 myAgents:"मेरे एजेंट्स",myAgentsP:"आपके एजेंट्स और उनकी सब-एजेंट टीमें। कभी भी चलाएँ।",searchAgents:"एजेंट खोजें...",noAgents:"अभी कोई एजेंट नहीं",noAgentsP:"नीचे से तैयार टेम्पलेट इंस्टॉल करें या एक मिनट में अपना एजेंट बनाएँ।",install:"इंस्टॉल",installed:"इंस्टॉल है",templatesP:"24 तैयार एजेंट्स। इंस्टॉल करने से आपके वर्कस्पेस में असली, एडिट होने वाला एजेंट बनता है।",all:"सभी",
@@ -398,7 +406,7 @@ function kindLabel(x){var m={Agent:"एजेंट",Team:"टीम",Workflow:"
 /* ============ state ============ */
 var LS="meto_web_v1";
 var S;
-function defState(){return {agents:[],workflows:[],executions:[],notes:[],teams:[],settings:{lang:"en",name:"",geminiKey:"",founderWA:"",plan:"Free",dark:false},chats:{},tasks:[],cash:[],leads:[],catalog:[],prices:[],earnings:[],earnGoal:10000,schedules:[],secureNotes:[],usage:{aiCalls:0,localRuns:0},approvals:[],followups:[],reviews:[],appointments:[],documents:[],team:[],backups:[],contentCal:[],clients:[],packsActive:[],adsCampaigns:[],creatorProfile:{name:"",handle:"",niche:"",bio:"",link:""},creatorLog:[],creatorPosts:[],channels:[],polls:[],channelDrafts:[],smartReminders:[],deadlines:[],videos:[],videoLog:[],videoChannel:{name:"",niche:"",days:"",goal:""},clientWork:[],wallet:{on:false,balance:500,perRun:5,customer:"",ledger:[],fixedV2:true},costGuard:{budget:500,perRun:2,stop:true,month:"",spentBase:0},upi:{id:"",name:""}};}
+function defState(){return {agents:[],workflows:[],executions:[],notes:[],teams:[],settings:{lang:"en",name:"",geminiKey:"",founderWA:"",plan:"Free",dark:false},chats:{},tasks:[],cash:[],leads:[],catalog:[],prices:[],earnings:[],earnGoal:10000,schedules:[],secureNotes:[],usage:{aiCalls:0,localRuns:0},approvals:[],followups:[],reviews:[],appointments:[],documents:[],team:[],backups:[],contentCal:[],clients:[],packsActive:[],adsCampaigns:[],creatorProfile:{name:"",handle:"",niche:"",bio:"",link:""},creatorLog:[],creatorPosts:[],channels:[],polls:[],channelDrafts:[],smartReminders:[],deadlines:[],videos:[],videoLog:[],videoChannel:{name:"",niche:"",days:"",goal:""},clientWork:[],wallet:{on:false,balance:500,perRun:5,customer:"",ledger:[],fixedV2:true},costGuard:{budget:500,perRun:2,stop:true,month:"",spentBase:0},upi:{id:"",name:""},account:{users:[],session:null},auto:{mode:"approval",serverUrl:"",serverKey:"",serverStatus:"",lastSync:0},payRequests:[]};}
 function load(){try{var raw=localStorage.getItem(LS);S=raw?JSON.parse(raw):defState();}catch(e){S=defState();}
  var d=defState();for(var k in d){if(S[k]===undefined)S[k]=d[k];}for(var k2 in d.settings){if(S.settings[k2]===undefined)S.settings[k2]=d.settings[k2];}
  if(!S.costGuard||typeof S.costGuard!=="object")S.costGuard=d.costGuard;
@@ -408,6 +416,11 @@ function load(){try{var raw=localStorage.getItem(LS);S=raw?JSON.parse(raw):defSt
  ["approvals","followups","reviews","appointments","documents","team","backups","contentCal","clients","packsActive","adsCampaigns","creatorLog","creatorPosts","channels","polls","channelDrafts","smartReminders","deadlines","videos","videoLog","clientWork"].forEach(function(a){if(!Array.isArray(S[a]))S[a]=[];});
  ["creatorProfile","videoChannel","wallet"].forEach(function(k){if(!S[k]||typeof S[k]!=="object")S[k]=d[k];for(var kk in d[k]){if(S[k][kk]===undefined)S[k][kk]=d[k][kk];}});
  if(!Array.isArray(S.wallet.ledger))S.wallet.ledger=[];
+ if(!S.account||typeof S.account!=="object")S.account={users:[],session:null};
+ if(!Array.isArray(S.account.users))S.account.users=[];
+ if(!S.auto||typeof S.auto!=="object")S.auto={mode:"approval",serverUrl:"",serverKey:"",serverStatus:"",lastSync:0};
+ if(!Array.isArray(S.payRequests))S.payRequests=[];
+ if(!Array.isArray(S.schedules))S.schedules=[];
  ["agents","workflows","executions","notes","teams","tasks","leads"].forEach(function(a){if(!Array.isArray(S[a]))S[a]=[];});
  if(!S.wallet.fixedV2){S.wallet.fixedV2=true;
   if(S.settings.plan!=="Pro"&&S.settings.plan!=="Business"){
@@ -573,6 +586,7 @@ function knowledgeContext(){
 }
 function runAgentCore(agent,input,onStep){
  if(walletBlock())return Promise.reject(new Error(walletBlockMsg()));
+ if(creditBlock(RUN_COST))return Promise.reject(new Error(creditBlockMsg()));
  var subs=agent.subAgents||[];
  var chain=Promise.resolve("");
  var results=[];
@@ -608,13 +622,13 @@ function runAgentCore(agent,input,onStep){
 }
 function logExec(kind,name,status,input,output,started){
  var ex={id:uid(),kind:kind,name:name,status:status,input:String(input||"").slice(0,500),output:String(output||"").slice(0,6000),started:started,ended:Date.now(),duration:Date.now()-started};
- S.executions.unshift(ex);S.executions=S.executions.slice(0,200);if(status==="Completed")walletDeduct(kind,name);save();refreshStats();return ex;
+ S.executions.unshift(ex);S.executions=S.executions.slice(0,200);if(status==="Completed"){walletDeduct(kind,name);deductCredits(kind,name);}save();refreshStats();return ex;
 }
 
 /* ============ navigation ============ */
 var NAV=[
  {sec:"workspace",items:[["home","home"],["outcomes","target","outcomesShort"],["growth","mega"],["agents","bot"],["create","plus"],["templates","grid"],["teams","users"]]},
- {sec:"automation",items:[["studio","flow"],["runs","runs"]]},
+ {sec:"automation",items:[["auto","zap"],["studio","flow"],["runs","runs"]]},
  {sec:"resources",items:[["tools","zap"],["compare","shield"],["integrations","plug"],["knowledge","book"],["analytics","chart"]]},
  {sec:"account",items:[["usage","gauge"],["billing","card"],["settings","gear"],["help","help"]]}
 ];
@@ -632,16 +646,17 @@ function renderChrome(){
   +'<button class="iconbtn" aria-label="'+L("Notifications","सूचनाएं")+'" onclick="openNotifs()">'+ic("bell")+(S.executions.length?'<span class="dot"></span>':'')+'</button>'
   +'<button class="iconbtn" aria-label="'+L("Dark mode","डार्क मोड")+'" onclick="toggleDark()">'+ic(S.settings.dark?"sun":"moon")+'</button>'
   +'<button class="langbtn" onclick="toggleLang()">'+(S.settings.lang==="hi"?"EN":"हिं")+'</button>'
+  +'<button class="creditbtn" aria-label="'+L("Account and credits","अकाउंट और क्रेडिट")+'" onclick="go(\'auto\');setTimeout(function(){scrollToId(\'sec-account\')},150)">'+ic("zap")+(curUser()?curUser().credits:L("Login","लॉगिन"))+'</button>'
   +'<button class="voicebtn" onclick="openVoice()">'+ic("mic")+t("voice")+'</button>';
  var tabs=[["home","home"],["outcomes","target"],["agents","bot"],["studio","flow","studioShort"],["more","more"]];
  document.getElementById("bottomtabs").innerHTML=tabs.map(function(x){
-  var on=(page===x[0])||(x[0]==="more"&&["templates","teams","tools","compare","runs","integrations","knowledge","analytics","usage","billing","settings","help","create","growth"].indexOf(page)>-1);
+  var on=(page===x[0])||(x[0]==="more"&&["templates","teams","tools","compare","runs","integrations","knowledge","analytics","usage","billing","settings","help","create","growth","auto"].indexOf(page)>-1);
   return '<button class="tab'+(on?" on":"")+'" onclick="'+(x[0]==="more"?"openMore()":"go('"+x[0]+"')")+'">'+ic(x[1])+t(x[2]||x[0])+'</button>';
  }).join("");
 }
 function toggleLang(){S.settings.lang=S.settings.lang==="hi"?"en":"hi";save();render();toast(S.settings.lang==="hi"?"भाषा: हिंदी":"Language: English");}
 function openMore(){
- var items=[["outcomes","target"],["growth","mega"],["compare","shield"],["runs","runs"],["tools","zap"],["create","plus"],["templates","grid"],["teams","users"],["integrations","plug"],["knowledge","book"],["analytics","chart"],["usage","gauge"],["billing","card"],["settings","gear"],["help","help"]];
+ var items=[["auto","zap"],["outcomes","target"],["growth","mega"],["compare","shield"],["runs","runs"],["tools","zap"],["create","plus"],["templates","grid"],["teams","users"],["integrations","plug"],["knowledge","book"],["analytics","chart"],["usage","gauge"],["billing","card"],["settings","gear"],["help","help"]];
  openModal('<h2>METO</h2><p class="sub">Your AI Workforce. One Platform.</p><div class="menu-grid">'
   +items.map(function(i){return '<button class="menu-item" onclick="closeModal();go(\''+i[0]+'\')">'+ic(i[1])+t(i[0])+'</button>';}).join("")
   +'</div><button class="btn soft" style="width:100%;margin-top:14px" onclick="closeModal();openVoice()">'+ic("mic")+L("METO Voice Mode","METO वॉइस मोड")+'</button>');
@@ -723,6 +738,9 @@ function pageHome(){
  +(pendingAppr?'<p style="margin-top:8px"><span class="badge bad">'+pendingAppr+' '+L("drafts waiting for approval","ड्राफ़्ट मंज़ूरी का इंतज़ार कर रहे हैं")+'</span></p>':"")
  +'</div></div><div class="row"><button class="btn" onclick="go(\'outcomes\')">'+ic("target")+L("Open Outcome Center","आउटकम सेंटर खोलें")+'</button><button class="btn ghost" onclick="go(\'compare\')">'+ic("shield")+L("METO vs n8n / Zapier","METO बनाम n8n / Zapier")+'</button></div></div></section>';
  h+='<section class="sec"><div class="card" style="border:2px solid var(--blue)"><div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap"><span class="aicon" style="width:54px;height:54px;border-radius:17px">'+ic("mega")+'</span><div style="flex:1;min-width:220px"><span class="badge">'+L("New · Growth Center","नया · ग्रोथ सेंटर")+'</span><h3 style="font-size:19px">'+L("Ads, Creator, Channels, Clock, Video — redesigned for METO","विज्ञापन, क्रिएटर, चैनल, घड़ी, वीडियो — METO के लिए नए रूप में")+'</h3><p>'+L("Ads Studio, Creator Profile, broadcast Channels, Smart Clock/Calendar, Video Studio, Agent Rankings, Client Dashboard, Personal AI Account wallet and the Connectors hub. Honest labels everywhere — nothing fake, nothing auto-posted.","Ads Studio, Creator Profile, ब्रॉडकास्ट Channels, Smart Clock/Calendar, Video Studio, Agent Rankings, Client Dashboard, Personal AI Account वॉलेट और Connectors हब। हर जगह ईमानदार लेबल — कुछ नकली नहीं, कुछ अपने आप पोस्ट नहीं।")+'</p></div></div><div class="row"><button class="btn" onclick="go(\'growth\')">'+ic("mega")+L("Open Growth Center","ग्रोथ सेंटर खोलें")+'</button><button class="btn ghost" onclick="go(\'growth\');setTimeout(function(){scrollToId(\'sec-wallet\')},150)">'+ic("wallet")+L("AI Account Wallet","AI अकाउंट वॉलेट")+'</button></div></div></section>';
+ h+='<section class="sec"><div class="card" style="border:2px solid var(--blue)"><div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap"><span class="aicon" style="width:54px;height:54px;border-radius:17px">'+ic("zap")+'</span><div style="flex:1;min-width:220px"><span class="badge">'+L("New · 24×7 Auto Center","नया · 24×7 ऑटो सेंटर")+'</span><h3 style="font-size:19px">'+L("Login, credits, Auto Mode, schedule — agents work on their own","लॉगिन, क्रेडिट, ऑटो मोड, शेड्यूल — एजेंट खुद काम करें")+'</h3><p>'+L("Signup par 100 free credits, credits khatam to plan. Auto Mode me baar-baar approval nahi. Daily/weekly schedule par agent khud chalega. Bolkar AI builder se agent/automation banao, free Cloudflare server se asli 24×7.","साइनअप पर 100 फ़्री क्रेडिट, क्रेडिट खत्म तो प्लान। ऑटो मोड में बार-बार मंज़ूरी नहीं। रोज़/साप्ताहिक शेड्यूल पर एजेंट खुद चलेगा। बोलकर AI बिल्डर से एजेंट/ऑटोमेशन बनाओ, फ़्री Cloudflare सर्वर से असली 24×7।")+'</p>'
+ +(curUser()?'<p style="margin-top:8px"><span class="badge ok">'+curUser().credits+' '+L("credits · "+curUser().plan+" plan","क्रेडिट · "+curUser().plan+" प्लान")+'</span> <span class="badge '+(autoModeOn()?"ok":"grey")+'">'+(autoModeOn()?L("Auto Mode ON","ऑटो मोड चालू"):L("Approval Mode","मंज़ूरी मोड"))+'</span></p>':"")
+ +'</div></div><div class="row"><button class="btn" onclick="go(\'auto\')">'+ic("zap")+L("Open 24×7 Auto Center","24×7 ऑटो सेंटर खोलें")+'</button><button class="btn ghost" onclick="go(\'auto\');setTimeout(function(){scrollToId(\'sec-builder\')},150)">'+ic("spark")+L("AI Builder — bolkar banao","AI बिल्डर — बोलकर बनाओ")+'</button></div></div></section>';
  h+='<section class="sec"><div class="sec-head"><h2>'+t("quick")+'</h2></div><div class="grid c2">'
   +[[ "create","plus",t("create"),L("Name, instructions, sub-agents — ready in 1 minute.","नाम, निर्देश, सब-एजेंट्स — 1 मिनट में तैयार।")],["studio","flow",L("Build Workflow","वर्कफ़्लो बनाएं"),L("Trigger → AI → WhatsApp / HTTP → Output, with live logs.","ट्रिगर → AI → WhatsApp / HTTP → आउटपुट, लाइव लॉग के साथ।")],["templates","grid",L("Explore Templates","टेम्पलेट्स देखें"),L("24 ready agents for business, sales, content and support.","बिज़नेस, सेल्स, कंटेंट और सपोर्ट के लिए 24 तैयार एजेंट्स।")],["integrations","plug",L("Connect Integration","इंटीग्रेशन जोड़ें"),L("Gemini AI, WhatsApp drafts, webhooks — honest status.","Gemini AI, WhatsApp ड्राफ़्ट, वेबहुक — सच्ची स्थिति।")]].map(function(q){
    return '<button class="card" style="text-align:left" onclick="go(\''+q[0]+'\')"><span class="aicon">'+ic(q[1])+'</span><h3>'+q[2]+'</h3><p>'+q[3]+'</p></button>';}).join("")
@@ -753,7 +771,10 @@ function runCommand(){
   out.innerHTML='<div class="output light" style="margin-top:16px">'+L('Agent "'+esc(name)+'" created and active. Open Agents to run it.','एजेंट "'+esc(name)+'" बन गया और एक्टिव है। चलाने के लिए एजेंट्स खोलें।')+'</div>';
   toast(L("Agent created: ","एजेंट बन गया: ")+name);setTimeout(render,900);return;
  }
- if(low.indexOf("workflow")>-1||low.indexOf("automation")>-1||low.indexOf("वर्कफ़्लो")>-1||low.indexOf("ऑटोमेशन")>-1){go("studio");toast(L("Automation Studio — build your workflow","ऑटोमेशन स्टूडियो — अपना वर्कफ़्लो बनाएं"));return;}
+ if(/(automation|workflow|ऑटोमेशन|वर्कफ़्लो|schedule|शेड्यूल)/.test(low)||(/(roz|daily|रोज़|har din|हर दिन)/.test(low)&&/(bhej|send|भेज|chalao|चलाओ|banao|बनाओ)/.test(low))){
+  go("auto");setTimeout(function(){scrollToId("sec-builder");var e=document.getElementById("builderText");if(e)e.value=v;buildFromText();},250);return;
+ }
+ if(creditBlock(RUN_COST)){toast(creditBlockMsg());go("billing");return;}
  out.innerHTML='<div style="margin-top:16px"><span class="spin"></span> '+L("METO is thinking...","METO सोच रहा है...")+'</div>';
  var started=Date.now();
  var finish=function(txt,status){
@@ -1000,6 +1021,7 @@ function openRunTeam(id){
 function doRunTeam(){
  var tm=S.teams.filter(function(x){return x.id===runTeamId;})[0];if(!tm)return;
  var input=document.getElementById("teamInput").value.trim();if(!input){toast(L("Write the task","कार्य लिखें"));return;}
+ if(creditBlock(RUN_COST)){toast(creditBlockMsg());closeModal();go("billing");return;}
  var btn=document.getElementById("teamBtn"),out=document.getElementById("teamOut");
  btn.disabled=true;btn.innerHTML='<span class="spin"></span> '+L("Team working...","टीम काम कर रही है...");
  var started=Date.now(),context=input,results=[];
@@ -1114,6 +1136,7 @@ function delWorkflow(){
 function fillTpl(text,input){return String(text||"").replace(/\{\{input\}\}/g,input);}
 function runWorkflow(){
  if(walletBlock()){toast(walletBlockMsg());return;}
+ if(creditBlock(RUN_COST)){toast(creditBlockMsg());go("billing");return;}
  var btn=document.getElementById("wfRunBtn"),out=document.getElementById("wfOut");
  btn.disabled=true;btn.innerHTML='<span class="spin"></span> '+L("Running...","चल रहा है...");
  var logs=[],input="",skipNext=false,started=Date.now(),finalOut="";
@@ -1334,15 +1357,16 @@ function pageUsage(){
  return '<div class="page"><div class="sec-head"><div><h2 style="font-size:26px">'+t("usage")+'</h2><p>'+t("usageP")+'</p></div></div>'
  +'<div class="card"><span class="badge ok">'+L("Current Plan: ","वर्तमान प्लान: ")+esc(plan)+'</span><h3>'+L("Usage on this device","इस डिवाइस का उपयोग")+'</h3>'
  +bar(L("Agents","एजेंट्स"),S.agents.length,lim.agents)+bar(L("Total runs","कुल रन्स"),S.executions.length,lim.runs)
+ +(curUser()?'<p style="margin-top:10px"><span class="badge '+(curUser().credits>=RUN_COST?"ok":"bad")+'">'+curUser().credits+' '+L("credits left","क्रेडिट बाकी")+'</span> <span class="hint" style="margin:0">'+RUN_COST+' '+L("credits per run · credits khatam to plan lena padega","क्रेडिट प्रति रन · क्रेडिट खत्म तो प्लान लेना पड़ेगा")+'</span></p>':"")
  +'<p class="hint">'+L("AI calls: ","AI कॉल्स: ")+S.usage.aiCalls+L(" · Local runs: "," · लोकल रन्स: ")+S.usage.localRuns+L(" · Workflows: "," · वर्कफ़्लो: ")+S.workflows.length+L(" · Notes: "," · नोट्स: ")+S.notes.length+'</p>'
  +'<div class="row"><button class="btn small" onclick="go(\'billing\')">'+ic("card")+t("billing")+'</button></div></div></div>';
 }
 /* ============ billing ============ */
 function pageBilling(){
  var plans=[
-  {name:"Free",price:"₹0",per:L("forever","हमेशा के लिए"),feats:[L("5 agents","5 एजेंट्स"),L("50 runs","50 रन्स"),L("24 templates","24 टेम्पलेट्स"),L("Voice Mode","वॉइस मोड"),L("Local mode + your own Gemini key","लोकल मोड + अपनी Gemini कुंजी")]},
-  {name:"Pro",price:"₹299",per:L("/month","/माह"),feats:[L("50 agents","50 एजेंट्स"),L("1,000 runs","1,000 रन्स"),L("Agent Teams","एजेंट टीम्स"),L("Full Automation Studio","पूरा ऑटोमेशन स्टूडियो"),L("Priority support on WhatsApp","WhatsApp पर प्राथमिकता सहायता"),L("Personal AI Account (wallet) — customer pays, work runs till balance ends","पर्सनल AI अकाउंट (वॉलेट) — ग्राहक पैसे डाले, बैलेंस खत्म होने तक काम चले")]},
-  {name:"Business",price:"₹999",per:L("/month","/माह"),feats:[L("500 agents","500 एजेंट्स"),L("10,000 runs","10,000 रन्स"),L("Multi-agent teams","मल्टी-एजेंट टीम्स"),L("Business templates","बिज़नेस टेम्पलेट्स"),L("Setup help included","सेटअप सहायता शामिल"),L("Personal AI Account (wallet) + Client Dashboard","पर्सनल AI अकाउंट (वॉलेट) + क्लाइंट डैशबोर्ड")]}
+  {name:"Free",price:"₹0",per:L("forever","हमेशा के लिए"),feats:[L("100 free credits on signup","साइनअप पर 100 फ़्री क्रेडिट"),L("5 agents","5 एजेंट्स"),L("50 runs","50 रन्स"),L("24 templates","24 टेम्पलेट्स"),L("Voice Mode","वॉइस मोड"),L("Local mode + your own Gemini key","लोकल मोड + अपनी Gemini कुंजी")]},
+  {name:"Pro",price:"₹299",per:L("/month","/माह"),feats:[L("1,000 credits/month","1,000 क्रेडिट/माह"),L("50 agents","50 एजेंट्स"),L("1,000 runs","1,000 रन्स"),L("Agent Teams","एजेंट टीम्स"),L("Full Automation Studio","पूरा ऑटोमेशन स्टूडियो"),L("Priority support on WhatsApp","WhatsApp पर प्राथमिकता सहायता"),L("Personal AI Account (wallet) — customer pays, work runs till balance ends","पर्सनल AI अकाउंट (वॉलेट) — ग्राहक पैसे डाले, बैलेंस खत्म होने तक काम चले")]},
+  {name:"Business",price:"₹999",per:L("/month","/माह"),feats:[L("5,000 credits/month","5,000 क्रेडिट/माह"),L("500 agents","500 एजेंट्स"),L("10,000 runs","10,000 रन्स"),L("Multi-agent teams","मल्टी-एजेंट टीम्स"),L("Business templates","बिज़नेस टेम्पलेट्स"),L("Setup help included","सेटअप सहायता शामिल"),L("Personal AI Account (wallet) + Client Dashboard","पर्सनल AI अकाउंट (वॉलेट) + क्लाइंट डैशबोर्ड")]}
  ];
  return '<div class="page"><div class="sec-head"><div><h2 style="font-size:26px">'+t("billing")+'</h2><p>'+t("billingP")+'</p></div></div>'
  +'<div class="grid c3">'+plans.map(function(p,i){
@@ -1353,20 +1377,34 @@ function pageBilling(){
   +'<p style="margin-top:12px;line-height:2">'+p.feats.map(function(f){return "✓ "+f;}).join("<br>")+'</p>'
   +'<div class="row"><button class="btn small '+(cur?"soft":"")+'" '+(cur?"disabled":"")+' onclick="choosePlan(\''+p.name+'\',\''+p.price+'\')">'+(cur?L("Current Plan","वर्तमान प्लान"):L("Choose ","चुनें ")+p.name)+'</button></div></article>';
  }).join("")+'</div>'
- +'<div class="card" style="margin-top:14px"><h3 style="margin-top:0">'+L("UPI + WhatsApp Activation","UPI + WhatsApp एक्टिवेशन")+'</h3><p>'+L("Choose a plan → a WhatsApp message opens → pay by UPI → plan activates. No card, no auto-debit. The plan changes only after payment is confirmed.","प्लान चुनें → WhatsApp संदेश खुलेगा → UPI से भुगतान → प्लान एक्टिव होगा। कोई कार्ड नहीं, कोई ऑटो-डेबिट नहीं। भुगतान की पुष्टि के बाद ही प्लान बदलेगा।")+'</p>'
- +(S.settings.founderWA?"":'<p class="hint">'+L("Founder: add your WhatsApp number in Settings so the activation message reaches the right number.","संस्थापक: सेटिंग्स में अपना WhatsApp नंबर डालें, तभी एक्टिवेशन संदेश सही नंबर पर जाएगा।")+'</p>')
+ +'<div class="card" style="margin-top:14px"><h3 style="margin-top:0">'+ic("shield")+' '+L("Private activation — owner number/UPI never shown","निजी एक्टिवेशन — मालिक का नंबर/UPI कभी नहीं दिखता")+'</h3><p>'+L("Choose a plan → you get a request code → payment details are shared with you privately → plan + credits activate. No card, no auto-debit. The owner's phone number and UPI ID are never shown to customers anywhere in METO.","प्लान चुनें → अनुरोध कोड मिलेगा → पेमेंट विवरण निजी तौर पर मिलेगा → प्लान + क्रेडिट एक्टिव होगा। कोई कार्ड नहीं, कोई ऑटो-डेबिट नहीं। मालिक का फ़ोन नंबर और UPI ID METO में कहीं भी ग्राहकों को नहीं दिखता।")+'</p>'
+ +(curUser()?'<p class="hint">'+L("Your credits: ","आपके क्रेडिट: ")+'<b>'+curUser().credits+'</b> · '+esc(curUser().plan)+' '+L("plan","प्लान")+' · '+RUN_COST+' '+L("credits per run","क्रेडिट प्रति रन")+'</p>'
+   :'<p class="hint">'+L("Pehle account banao — signup par 100 free credits milte hain.","पहले अकाउंट बनाओ — साइनअप पर 100 फ़्री क्रेडिट मिलते हैं।")+'</p><div class="row"><button class="btn small" onclick="go(\'auto\');setTimeout(function(){scrollToId(\'sec-account\')},150)">'+ic("zap")+L("Signup — 100 free credits","साइनअप — 100 फ़्री क्रेडिट")+'</button></div>')
  +'</div></div>';
 }
 function choosePlan(name,price){
- var num=String(S.settings.founderWA||"").replace(/[^0-9]/g,"");
- var msg=L("Hello! I want the METO "+name+" plan ("+price+"/month). Please send UPI payment details.","नमस्ते! मैं METO "+name+" प्लान ("+price+"/माह) लेना चाहता हूं। UPI भुगतान विवरण भेज दीजिए।");
- if(!num){
-  openModal('<h2>'+name+L(" Plan"," प्लान")+'</h2><p class="sub">'+L("Activation happens on WhatsApp, but the founder's WhatsApp number is not set in Settings yet.","एक्टिवेशन WhatsApp से होता है, लेकिन संस्थापक का WhatsApp नंबर अभी सेटिंग्स में सेट नहीं है।")+'</p>'
-  +'<div class="output light">'+esc(msg)+'</div><div class="chips"><button class="chip" onclick="copyText(\''+msg.replace(/'/g,"")+'\')">'+L("Copy Message","संदेश कॉपी करें")+'</button><button class="chip" onclick="closeModal();go(\'settings\')">'+L("Open Settings","सेटिंग्स खोलें")+'</button></div>');
+ var u=curUser();
+ if(name==="Free"){
+  if(u){u.plan="Free";S.settings.plan="Free";save();render();}
+  toast(L("Free plan active — signup credits se kaam chalega","फ़्री प्लान एक्टिव — साइनअप क्रेडिट से काम चलेगा"));
   return;
  }
- window.open("https://wa.me/"+num+"?text="+encodeURIComponent(msg),"_blank");
- toast(L("Opening WhatsApp","WhatsApp खुल रहा है"));
+ if(!u){
+  openModal('<h2>'+name+L(" Plan"," प्लान")+'</h2><p class="sub">'+L("Pehle free account banao — signup par 100 credits milte hain, phir plan request bhej sakte ho.","पहले फ़्री अकाउंट बनाओ — साइनअप पर 100 क्रेडिट मिलते हैं, फिर प्लान अनुरोध भेज सकते हो।")+'</p>'
+  +'<button class="btn" style="width:100%" onclick="closeModal();go(\'auto\');setTimeout(function(){scrollToId(\'sec-account\')},150)">'+ic("zap")+L("Signup — 100 free credits","साइनअप — 100 फ़्री क्रेडिट")+'</button>');
+  return;
+ }
+ var code="METO-"+uid().slice(0,6).toUpperCase();
+ var req={id:uid(),code:code,plan:name,price:price,email:u.email,name:u.name,status:"Pending",created:Date.now()};
+ S.payRequests.unshift(req);save();
+ var msg=L("Hello METO team, I want the "+name+" plan ("+price+"/month). My request code is "+code+". Please share payment details privately.",
+           "नमस्ते METO टीम, मैं "+name+" प्लान ("+price+"/माह) लेना चाहता हूं। मेरा अनुरोध कोड "+code+" है। पेमेंट विवरण निजी तौर पर भेज दीजिए।");
+ openModal('<span class="badge ok">'+esc(code)+'</span><h2 style="margin-top:10px">'+name+L(" Plan request ready"," प्लान अनुरोध तैयार")+'</h2>'
+ +'<p class="sub">'+L("Payment details will be shared with you privately. Owner ka phone number/UPI yahan kabhi nahi dikhta. Payment confirm hote hi "+PLAN_CREDITS[name]+" credits mil jayenge.",
+   "पेमेंट विवरण निजी तौर पर मिलेगा। मालिक का फ़ोन नंबर/UPI यहाँ कभी नहीं दिखता। पेमेंट पुष्टि होते ही "+PLAN_CREDITS[name]+" क्रेडिट मिल जाएंगे।")+'</p>'
+ +'<div class="output light">'+esc(msg)+'</div>'
+ +'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn" style="flex:1" onclick="copyText(\''+msg.replace(/'/g,"")+'\')">'+ic("copy")+L("Copy request message","अनुरोध संदेश कॉपी")+'</button>'
+ +'<button class="btn ghost" style="flex:1" onclick="closeModal();go(\'auto\');setTimeout(function(){scrollToId(\'sec-account\')},150)">'+L("Owner activation","मालिक एक्टिवेशन")+'</button></div>');
 }
 /* ============ settings / help ============ */
 function pageSettings(){
@@ -1375,7 +1413,7 @@ function pageSettings(){
  +'<div class="grid c2"><div class="card"><h3 style="margin-top:0">'+L("Profile","प्रोफ़ाइल")+'</h3>'
  +'<div class="field"><label>'+L("Your name","आपका नाम")+'</label><input id="setName" value="'+esc(s.name)+'" placeholder="Sahil"></div>'
  +'<div class="field"><label>Language / भाषा</label><select id="setLang"><option value="en"'+(s.lang==="en"?" selected":"")+'>English</option><option value="hi"'+(s.lang==="hi"?" selected":"")+'>हिंदी</option></select></div>'
- +'<div class="field"><label>'+L("Founder WhatsApp (for plan activation)","संस्थापक WhatsApp (प्लान एक्टिवेशन के लिए)")+'</label><input id="setWA" inputmode="tel" value="'+esc(s.founderWA)+'" placeholder="91XXXXXXXXXX"></div>'
+ +'<div class="field"><label>'+L("Founder WhatsApp (private — customers ko kabhi nahi dikhta)","संस्थापक WhatsApp (निजी — ग्राहकों को कभी नहीं दिखता)")+'</label><input id="setWA" inputmode="tel" value="'+esc(s.founderWA)+'" placeholder="91XXXXXXXXXX"></div>'
  +'<button class="btn" style="width:100%" onclick="saveSettings()">'+ic("check")+L("Save Settings","सेटिंग्स सेव करें")+'</button></div>'
  +'<div class="card"><h3 style="margin-top:0">'+ic("key")+L(" Gemini AI Key"," Gemini AI कुंजी")+'</h3>'
  +'<p>'+(s.geminiKey?'<span class="badge ok">'+L("Connected","कनेक्ट है")+'</span> '+L("Agents are giving real AI answers.","एजेंट्स असली AI जवाब दे रहे हैं."):'<span class="badge grey">'+L("Not connected","कनेक्ट नहीं है")+'</span> '+L("Local mode is running.","लोकल मोड चल रहा है."))+'</p>'
@@ -1446,7 +1484,10 @@ function pageHelp(){
   ["आउटकम सेंटर क्या है?","एक ही जगह 13 मॉड्यूल: कोचिंग/क्लिनिक/दुकान/क्रिएटर पैक, मंज़ूरी इनबॉक्स, Cost Guard, विश्वसनीयता स्कोर, क्लाइंट पोर्टल, फ़ॉलो-अप, UPI लिंक/QR, 30 दिन कैलेंडर, रिव्यू, अपॉइंटमेंट, डॉक्यूमेंट समाप्ति, टीम भूमिकाएं और बैकअप। पैक एक्टिव करने पर ड्राफ़्ट मंज़ूरी इनबॉक्स में आते हैं — आपकी मंज़ूरी के बिना कुछ नहीं भेजा जाता।"],
   ["Instagram पोस्ट खुद होगा?","नहीं। रील टीम पूरा अपलोड पैक तैयार करती है — स्क्रिप्ट, वॉइस, वीडियो योजना, कैप्शन। पोस्ट आप करते हैं। नकली व्यूज़ कभी नहीं दिखते।"],
   ["ग्रोथ सेंटर क्या है?","Ads Studio, Creator Profile, Channels, Smart Clock/Calendar, Video Studio, Agent Rankings, Client Dashboard, Personal AI Account वॉलेट और Connectors हब — बड़े प्लेटफ़ॉर्म के अच्छे आइडिया METO के नए रूप में। सब इसी डिवाइस पर सेव होता है, कोई नकली फ़ॉलोअर/व्यू/पेमेंट नहीं दिखता।"],
-  ["Personal AI Account वॉलेट कैसे चलता है?","Pro/Business प्लान की सुविधा है (Free में डेमो मोड, टेस्ट पैसे साफ़ लिखे आते हैं)। ग्राहक जितने पैसे डाले, बैलेंस में उतना जुड़े — पेमेंट UPI से आपके खाते में, METO पैसे नहीं छूता, आप पुष्टि करके बैलेंस जोड़ते हैं। हर पूरा रन प्रति-रन कीमत से कटता है और बैलेंस खत्म होते ही काम रुक जाता है।"]
+  ["Personal AI Account वॉलेट कैसे चलता है?","Pro/Business प्लान की सुविधा है (Free में डेमो मोड, टेस्ट पैसे साफ़ लिखे आते हैं)। ग्राहक जितने पैसे डाले, बैलेंस में उतना जुड़े — पेमेंट UPI से आपके खाते में, METO पैसे नहीं छूता, आप पुष्टि करके बैलेंस जोड़ते हैं। हर पूरा रन प्रति-रन कीमत से कटता है और बैलेंस खत्म होते ही काम रुक जाता है।"],
+  ["24×7 ऑटो सेंटर क्या है?","लॉगिन/साइनअप पर 100 फ़्री क्रेडिट, ऑटो मोड (बार-बार मंज़ूरी नहीं), एजेंट और वर्कफ़्लो के लिए रोज़/साप्ताहिक शेड्यूल, बोलकर बनाने वाला AI बिल्डर, और फ़्री Cloudflare सर्वर कनेक्ट। पेज खुला रहे तो शेड्यूल ठीक समय पर खुद चलते हैं। फ़्री सर्वर कनेक्ट हो तो पेज बंद और फ़ोन लॉक होने पर भी चलते हैं — ₹0 में असली 24×7।"],
+  ["क्रेडिट, प्लान और मेरे नंबर/UPI की निजता?","साइनअप पर 100 फ़्री क्रेडिट। हर रन 5 क्रेडिट, हर AI बिल्ड 10 क्रेडिट। क्रेडिट खत्म होने पर काम ईमानदारी से रुकता है, जब तक Pro (₹299, 1,000 क्रेडिट) या Business (₹999, 5,000 क्रेडिट) न लो। मालिक का फ़ोन नंबर और UPI ID ग्राहकों को कभी नहीं दिखता — पेमेंट विवरण निजी तौर पर मिलता है, फिर मालिक ऑटो सेंटर में Activate दबाता है।"],
+  ["क्या METO मेरे फ़ोन ऐप्स कंट्रोल करेगा या लॉकस्क्रीन पर चलेगा?","वेब पेज दूसरे फ़ोन ऐप्स कंट्रोल नहीं कर सकता — कोई वेबसाइट नहीं कर सकती। सूचना अनुमति से लॉकस्क्रीन अलर्ट चलता है। WhatsApp ऑटो-भेजना और लॉकस्क्रीन पर चलना METO Android ऐप में असली है। वेब पर पेज-बंद 24×7 के लिए ऑटो सेंटर में फ़्री Cloudflare सर्वर कनेक्ट करो।"]
  ]:[
   ["How do I use Voice Mode?","Tap the Voice button. METO's own voice screen opens — a big blue orb with live text. Say: 'create agent', 'open templates', 'open studio', or ask anything. METO replies in voice. The browser will ask for microphone permission, which is required."],
   ["When do I get real AI answers?","After adding a free Gemini key in Settings. Without a key, Local mode gives a plan and draft — clearly labelled as Local mode."],
@@ -1456,7 +1497,10 @@ function pageHelp(){
   ["What is the Outcome Center?","13 modules in one place: Coaching/Clinic/Dukaan/Creator packs, Approval Inbox, Cost Guard, Reliability Score, Client Portal, Follow-up Engine, UPI link/QR, 30-day calendar, reviews, appointments, document expiry, team roles and backup. Activating a pack puts drafts in the Approval Inbox — nothing sends without your approval."],
   ["Will Instagram posts happen automatically?","No. The Reel Team prepares the full upload pack — script, voice, video plan, caption. You post it. Fake views are never shown."],
   ["What is the Growth Center?","Ads Studio, Creator Profile, Channels, Smart Clock/Calendar, Video Studio, Agent Rankings, Client Dashboard, Personal AI Account wallet and the Connectors hub — good ideas from big platforms, redesigned the METO way. Everything saves on this device; no fake followers, views or payments are ever shown."],
-  ["How does the Personal AI Account wallet work?","It is a Pro/Business feature for your customer. On Free it stays OFF by default with ₹500 demo test money prefilled, and your own testing is never blocked — even in demo mode the balance refills itself. On Pro/Business, whatever the customer adds goes into the balance (payment by UPI to your account, METO never touches the money, you confirm and add it), every completed run deducts the per-run price (₹5 by default), and work stops when the balance reaches zero."]
+  ["How does the Personal AI Account wallet work?","It is a Pro/Business feature for your customer. On Free it stays OFF by default with ₹500 demo test money prefilled, and your own testing is never blocked — even in demo mode the balance refills itself. On Pro/Business, whatever the customer adds goes into the balance (payment by UPI to your account, METO never touches the money, you confirm and add it), every completed run deducts the per-run price (₹5 by default), and work stops when the balance reaches zero."],
+  ["What is the 24×7 Auto Center?","Login/signup with 100 free credits, Auto Mode (no approval again and again), daily/weekly schedules for agents and workflows, a speak-to-build AI builder, and free Cloudflare server connect. While the page is open, schedules run themselves at the exact time. With the free server connected, they run even when the page is closed and the phone is locked — real 24×7 at ₹0."],
+  ["Credits, plans and my number/UPI privacy?","Signup gives 100 free credits. Each run costs 5 credits, each AI build 10. When credits finish, work stops honestly until you take Pro (₹299, 1,000 credits) or Business (₹999, 5,000 credits). The owner's phone number and UPI ID are never shown to customers — payment details are shared privately, then the owner taps Activate in the Auto Center."],
+  ["Can METO control my phone apps or run on lockscreen?","A web page cannot control other phone apps — no website can. Lockscreen alerts work with notification permission. WhatsApp auto-send and lockscreen running are real in the METO Android app. For page-closed 24×7 on web, connect the free Cloudflare server in the Auto Center."]
  ];
  return '<div class="page"><div class="sec-head"><div><h2 style="font-size:26px">'+t("help")+'</h2><p>'+t("helpP")+'</p></div></div>'
  +'<div class="grid">'+items.map(function(i){return '<article class="card"><h3 style="margin-top:0">'+i[0]+'</h3><p>'+i[1]+'</p></article>';}).join("")+'</div></div>';
@@ -1583,8 +1627,23 @@ function voiceTyped(){
 function handleVoiceCommand(text,alreadyShown){
  var low=text.toLowerCase();
  var hi=V.lang==="hi";
+ /* auto mode on/off by voice */
+ if(/(auto mode|ऑटो मोड)/.test(low)){
+  var off=/(off|band|बंद|stop)/.test(low);
+  setAutoMode(off?"approval":"auto");
+  voiceReply(off?(hi?"मंज़ूरी मोड चालू कर दिया। अब हर ड्राफ़्ट आपकी मंज़ूरी मांगेगा।":"Approval Mode on. Every draft will wait for your approval.")
+               :(hi?"ऑटो मोड चालू कर दिया। अब एजेंट खुद काम करेंगे, बार-बार मंज़ूरी नहीं देनी पड़ेगी।":"Auto Mode on. Agents will work on their own, no approval again and again."));
+  return;
+ }
+ /* build automation/agent by voice */
+ if(/(banao|create|make|बनाओ|बना)/.test(low)&&/(automation|workflow|schedule|ऑटोमेशन|वर्कफ़्लो|शेड्यूल)/.test(low)
+    ||/(roz|daily|रोज़|har din|हर दिन)/.test(low)&&/(bhej|send|भेज)/.test(low)){
+  voiceReply(hi?"ठीक है, AI बिल्डर से बना रहा हूं।":"Okay, building it with the AI Builder.");
+  setTimeout(function(){closeVoice();go("auto");setTimeout(function(){scrollToId("sec-builder");var e=document.getElementById("builderText");if(e)e.value=text;buildFromText();},300);},900);
+  return;
+ }
  /* navigation commands */
- var navMap=[["outcome","outcomes"],["आउटकम","outcomes"],["approval","outcomes"],["मंज़ूरी","outcomes"],["compare","compare"],["तुलना","compare"],["tool","tools"],["टूल","tools"],["poster","tools"],["invoice","tools"],["template","templates"],["टेम्पलेट","templates"],["studio","studio"],["स्टूडियो","studio"],["workflow","studio"],["agent page","agents"],["एजेंट खोल","agents"],["agents kholo","agents"],["home","home"],["होम","home"],["team","teams"],["टीम","teams"],["setting","settings"],["सेटिंग","settings"],["analytics","analytics"],["runs","runs"]];
+ var navMap=[["auto center","auto"],["ऑटो सेंटर","auto"],["credits","auto"],["क्रेडिट","auto"],["login","auto"],["लॉगिन","auto"],["schedule","auto"],["शेड्यूल","auto"],["outcome","outcomes"],["आउटकम","outcomes"],["approval","outcomes"],["मंज़ूरी","outcomes"],["compare","compare"],["तुलना","compare"],["tool","tools"],["टूल","tools"],["poster","tools"],["invoice","tools"],["template","templates"],["टेम्पलेट","templates"],["studio","studio"],["स्टूडियो","studio"],["workflow","studio"],["agent page","agents"],["एजेंट खोल","agents"],["agents kholo","agents"],["home","home"],["होम","home"],["team","teams"],["टीम","teams"],["setting","settings"],["सेटिंग","settings"],["analytics","analytics"],["runs","runs"]];
  if(/(open|kholo|खोल|dikhao|दिखा|jao|जाओ)/.test(low)){
   for(var i=0;i<navMap.length;i++){
    if(low.indexOf(navMap[i][0])>-1){
@@ -2547,13 +2606,14 @@ function toolSchedule(){
  +F(L("Daily time","रोज़ का समय"),"schTime","time","","09:00")
  +F(L("Task for agent","एजेंट का काम"),"schTask","text",L("e.g. Aaj ke 3 content ideas do","जैसे: आज के 3 कंटेंट आइडिया दो"))
  +'</div><button class="btn" onclick="addSchedule()">'+ic("clock")+L("Add schedule","शेड्यूल जोड़ें")+'</button>'
- +'<p class="hint">'+L("While METO page stays open, the agent runs itself at the set time and you get a notification. Closed page = no run (browser limit, honestly).","METO पेज खुला रहे तो एजेंट तय समय पर खुद चलता है और सूचना मिलती है। पेज बंद = रन नहीं (ब्राउज़र सीमा, ईमानदारी से)।")+'</p></div>';
+ +'<p class="hint">'+L("While METO page stays open, the agent runs itself at the set time and you get a notification. Daily/weekly, workflow schedule, Auto Mode aur free server ke liye 24×7 Auto Center kholo.","METO पेज खुला रहे तो एजेंट तय समय पर खुद चलता है और सूचना मिलती है। रोज़/साप्ताहिक, वर्कफ़्लो शेड्यूल, ऑटो मोड और फ़्री सर्वर के लिए 24×7 ऑटो सेंटर खोलो।")+'</p>'
+ +'<div class="row"><button class="btn small" onclick="go(\'auto\');setTimeout(function(){scrollToId(\'sec-schedules\')},150)">'+ic("zap")+L("Open 24×7 Auto Center","24×7 ऑटो सेंटर खोलें")+'</button></div></div>';
  h+='<section class="sec"><div class="sec-head"><h2>'+L("Schedules","शेड्यूल")+' ('+S.schedules.length+')</h2></div>';
  if(!S.schedules.length)h+='<div class="empty"><b>'+L("No schedules yet","अभी शेड्यूल नहीं")+'</b>'+L("Set a daily time for an agent above.","ऊपर एजेंट का रोज़ का समय तय करें।")+'</div>';
  else h+='<div class="grid">'+S.schedules.map(function(sc){
   var agent=S.agents.filter(function(a){return a.id===sc.agentId;})[0];
-  return '<div class="listrow"><span class="aicon">'+ic("clock")+'</span><span style="flex:1;min-width:0"><b>'+esc(agent?agent.name:sc.agentName||"Agent")+' · '+esc(sc.time)+'</b><span>'+esc(sc.task||"")+'</span></span>'
-  +'<span class="badge '+(sc.active?"ok":"grey")+'">'+(sc.active?L("Next run ","अगला रन ")+countdownText(sc.time):L("Paused","रुका हुआ"))+'</span>'
+  return '<div class="listrow"><span class="aicon">'+ic("clock")+'</span><span style="flex:1;min-width:0"><b>'+esc(schedTitle(sc))+' · '+esc(schedWhenLabel(sc))+'</b><span>'+esc(sc.task||"")+'</span></span>'
+  +'<span class="badge '+(sc.active?"ok":"grey")+'">'+(sc.active?L("Next: ","अगला: ")+fmtTime(nextSchedRun(sc).getTime()):L("Paused","रुका हुआ"))+'</span>'
   +'<button class="btn small soft" onclick="toggleSchedule(\''+sc.id+'\')">'+(sc.active?L("Pause","रोकें"):L("Start","शुरू करें"))+'</button>'
   +'<button class="btn small danger" onclick="delSchedule(\''+sc.id+'\')">'+ic("trash")+'</button></div>';
  }).join("")+'</div>';
@@ -2580,23 +2640,7 @@ setInterval(function(){
    notify(L("Reminder: ","रिमाइंडर: ")+x.title,x.pri);
   }
  });
- var hhmm=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
- var todayKey=now.toDateString();
- S.schedules.forEach(function(sc){
-  if(sc.active&&sc.time===hhmm&&sc.lastFired!==todayKey){
-   sc.lastFired=todayKey;changed=true;
-   var agent=S.agents.filter(function(a){return a.id===sc.agentId;})[0];
-   if(agent){
-    notify(L("Scheduled agent running: ","शेड्यूल एजेंट चल रहा है: ")+agent.name,sc.task||"");
-    var started=Date.now();
-    runAgentCore(agent,sc.task||"Daily task").then(function(out){
-     agent.runs=(agent.runs||0)+1;agent.lastRun=Date.now();
-     logExec("Agent",agent.name+" (Scheduled)","Completed",sc.task,out,started);save();
-     notify(L("Done: ","हो गया: ")+agent.name,out.slice(0,120));
-    }).catch(function(e){logExec("Agent",agent.name+" (Scheduled)","Failed",sc.task,e.message,started);});
-   }
-  }
- });
+ tickSchedules();
  if(changed)save();
 },20000);
 
@@ -2612,7 +2656,8 @@ function waLink(phone,body){
  return "https://api.whatsapp.com/send?text="+encodeURIComponent(body||"");
 }
 function addApproval(type,title,body,phone){
- var a={id:uid(),type:type,title:title,body:body,phone:phone||"",status:"Pending",created:Date.now()};
+ var auto=autoModeOn();
+ var a={id:uid(),type:type,title:title,body:body,phone:phone||"",status:auto?"Approved":"Pending",autoApproved:auto,created:Date.now()};
  S.approvals.unshift(a);return a;
 }
 function scrollToId(id){setTimeout(function(){var e=document.getElementById(id);if(e)e.scrollIntoView({behavior:"smooth",block:"start"});},80);}
@@ -2707,7 +2752,7 @@ function activatePack(id){
  S.tasks.unshift({id:uid(),title:L("Send weekly report to ","साप्ताहिक रिपोर्ट भेजें: ")+biz,pri:"Medium",when:addDaysStr(todayStr(),7)+"T10:00",done:false,source:"pack"});
  if(S.packsActive.indexOf(id)<0)S.packsActive.push(id);
  save();render();
- toast(p.name()+L(" active — 5 drafts in Approval Inbox"," एक्टिव — मंज़ूरी इनबॉक्स में 5 ड्राफ़्ट"));
+ toast(p.name()+(autoModeOn()?L(" active — 5 drafts auto-approved, ready to send"," एक्टिव — 5 ड्राफ़्ट ऑटो-मंज़ूर, भेजने के लिए तैयार"):L(" active — 5 drafts in Approval Inbox"," एक्टिव — मंज़ूरी इनबॉक्स में 5 ड्राफ़्ट")));
  scrollToId("sec-approvals");
 }
 /* ---- 2. Approval Inbox ---- */
@@ -2716,6 +2761,9 @@ function secApprovals(){
  var pending=S.approvals.filter(function(a){return a.status==="Pending";}).length;
  var h='<section class="sec anchor-sec" id="sec-approvals">'+secHead(2,"inbox",L("Approval Inbox","मंज़ूरी इनबॉक्स"),
   L("Approval-before-send: every draft waits here. Approve, edit or reject — WhatsApp opens only after you approve. ("+pending+" pending)","भेजने से पहले मंज़ूरी: हर ड्राफ़्ट यहाँ इंतज़ार करता है। मंज़ूर करें, बदलें या रद्द करें — WhatsApp आपकी मंज़ूरी के बाद ही खुलता है। ("+pending+" बाकी)"));
+ h+='<div class="card" style="margin-bottom:14px;'+(autoModeOn()?"border:2px solid var(--blue)":"")+'"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="badge '+(autoModeOn()?"ok":"grey")+'">'+(autoModeOn()?L("Auto Mode ON — no approval needed","ऑटो मोड चालू — मंज़ूरी नहीं चाहिए"):L("Approval Mode ON","मंज़ूरी मोड चालू"))+'</span>'
+  +'<span style="flex:1;min-width:180px"><b>'+(autoModeOn()?L("Drafts auto-approved ho rahe hain. Baar-baar approval nahi dena padega.","ड्राफ़्ट ऑटो-मंज़ूर हो रहे हैं। बार-बार मंज़ूरी नहीं देनी पड़ेगी।"):L("Har draft approval mangega. Auto Mode on karne par sab khud hoga.","हर ड्राफ़्ट मंज़ूरी मांगेगा। ऑटो मोड चालू करने पर सब खुद होगा।"))+'</b></span>'
+  +'<button class="btn small '+(autoModeOn()?"ghost":"")+'" onclick="setAutoMode(\''+(autoModeOn()?"approval":"auto")+'\');scrollToId(\'sec-approvals\')">'+ic("zap")+(autoModeOn()?L("Approval Mode karo","मंज़ूरी मोड करो"):L("Auto Mode ON karo","ऑटो मोड चालू करो"))+'</button></div></div>';
  h+='<div class="chips" style="margin:0 0 14px">'+["All","Pending","Approved","Rejected"].map(function(f){
    var lbl={All:L("All","सभी"),Pending:L("Pending","बाकी"),Approved:L("Approved","मंज़ूर"),Rejected:L("Rejected","रद्द")}[f];
    return '<button class="chip'+(apprFilter===f?" on":"")+'" onclick="apprFilter=\''+f+'\';render();scrollToId(\'sec-approvals\')">'+lbl+'</button>';
@@ -2865,15 +2913,14 @@ function addClient(){
 function delClient(id){S.clients=S.clients.filter(function(x){return x.id!==id;});save();render();scrollToId("sec-portal");}
 function clientReminder(id){
  var c=S.clients.filter(function(x){return x.id===id;})[0];if(!c)return;
- var upiTxt=S.upi.id?("\nUPI: "+S.upi.id):"";
+ var upiTxt=L("\nPayment details main aapko privately bhej dunga/dungi.","\nपेमेंट विवरण मैं आपको निजी तौर पर भेज दूंगा/दूंगी।");
  addApproval("Payment",c.name+" — "+L("Payment reminder","पेमेंट रिमाइंडर"),
   L("Namaste ","नमस्ते ")+c.name+L(" ji, polite reminder: "," जी, विनम्र रिमाइंडर: ")+(c.service||"METO service")+L(" ka payment "," का पेमेंट ")+inr(c.due)+L(" pending hai."," बाकी है।")+upiTxt+L("\nPay karke screenshot bhej dijiye. Dhanyavaad!","\nपेमेंट करके स्क्रीनशॉट भेज दीजिए। धन्यवाद!"),c.phone);
  save();render();scrollToId("sec-approvals");toast(L("Reminder draft in Approval Inbox","रिमाइंडर ड्राफ़्ट मंज़ूरी इनबॉक्स में है"));
 }
 function downloadPortal(id){
  var c=S.clients.filter(function(x){return x.id===id;})[0];if(!c)return;
- var upiLink=S.upi.id?("upi://pay?pa="+encodeURIComponent(S.upi.id)+"&pn="+encodeURIComponent(S.upi.name||c.biz||"METO")+(c.due?"&am="+c.due:"")+"&cu=INR"):"";
- var wa=S.settings.founderWA?("https://wa.me/"+String(S.settings.founderWA).replace(/\D/g,"")):"";
+ var upiLink="",wa=""; /* privacy: owner phone/UPI kabhi client portal me nahi */
  var html='<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
   +'<title>'+esc(c.biz||c.name)+' — Client Portal</title>'
   +'<style>body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#F5F9FF;color:#0F1E3D;padding:22px 16px 40px}'
@@ -2886,8 +2933,7 @@ function downloadPortal(id){
   +'<div class="row"><span>Status</span><b>'+esc(c.status)+'</b></div>'
   +(c.note?'<div class="row"><span>Update</span><b>'+esc(c.note)+'</b></div>':"")
   +'<p class="mut" style="margin:16px 0 2px">Amount due</p><div class="amt">'+inr(c.due)+'</div>'
-  +(upiLink?'<a class="btn" href="'+upiLink+'">UPI se Pay Karein — '+inr(c.due)+'</a>':"")
-  +(wa?'<a class="btn ghost" href="'+wa+'">WhatsApp par baat karein</a>':"")
+  +'<p class="mut" style="margin-top:14px">Payment details aapko privately bheje jayenge. Payment ke baad screenshot bhej dijiye — status yahan update ho jayega.</p>'
   +'</div><p class="foot">Generated by METO · '+new Date().toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"})+'<br>Payment ke baad screenshot WhatsApp par bhej dijiye.</p>'
   +'</div></body></html>';
  downloadBlob(html,"meto-portal-"+c.name.replace(/[^a-z0-9]+/gi,"-").toLowerCase()+".html","text/html");
@@ -2960,7 +3006,7 @@ function secUpi(){
   +'<button class="btn ghost" onclick="upiReminder()">'+ic("bell")+L("Reminder draft","रिमाइंडर ड्राफ़्ट")+'</button>'
   +'<button class="btn ghost" onclick="dlUpiQr()">'+ic("dl")+L("Download QR PNG","QR PNG डाउनलोड")+'</button></div>'
   +'<div id="upiOut" style="margin-top:14px"></div>'
-  +'<p class="hint">'+L("Real UPI link — scan the QR with any UPI app to test. Money goes straight to your UPI account; METO never touches it.","असली UPI लिंक — किसी भी UPI ऐप से QR स्कैन करके जांचें। पैसा सीधा आपके UPI खाते में जाता है; METO उसे छूता भी नहीं।")+'</p></div></section>';
+  +'<p class="hint">'+L("Real UPI link — scan the QR with any UPI app to test. Money goes straight to your UPI account; METO never touches it. Privacy: ye link/QR bhejne se aapki UPI ID dikhegi — agar nahi dikhana hai to reminder draft use karo, usme number/UPI nahi jata.","असली UPI लिंक — किसी भी UPI ऐप से QR स्कैन करके जांचें। पैसा सीधा आपके UPI खाते में जाता है; METO उसे छूता भी नहीं। निजता: यह लिंक/QR भेजने से आपकी UPI ID दिखेगी — अगर नहीं दिखाना है तो रिमाइंडर ड्राफ़्ट उपयोग करो, उसमें नंबर/UPI नहीं जाता।")+'</p></div></section>';
  return h;
 }
 function upiLinkNow(){
@@ -2998,7 +3044,7 @@ function upiReminder(){
  var link=upiLinkNow();
  addApproval("Payment",L("UPI payment reminder","UPI पेमेंट रिमाइंडर"),
   L("Namaste! Polite reminder: ","नमस्ते! विनम्र रिमाइंडर: ")+(amt?inr(amt)+" ":"")+L("payment pending hai. UPI se aasani se pay karein:","पेमेंट बाकी है। UPI से आसानी से पेमेंट करें:")
-  +"\n"+link+"\nUPI ID: "+id+L("\nPay karke screenshot bhej dijiye. Dhanyavaad!","\nपेमेंट करके स्क्रीनशॉट भेज दीजिए। धन्यवाद!"),val("upiPhone"));
+  +L("\nPayment details main aapko privately bhej dunga/dungi — yahan number/UPI share nahi hota. Pay karke screenshot bhej dijiye. Dhanyavaad!","\nपेमेंट विवरण मैं आपको निजी तौर पर भेज दूंगा/दूंगी — यहाँ नंबर/UPI साझा नहीं होता। पेमेंट करके स्क्रीनशॉट भेज दीजिए। धन्यवाद!"),val("upiPhone"));
  save();render();scrollToId("sec-approvals");toast(L("Reminder draft in Approval Inbox","रिमाइंडर ड्राफ़्ट मंज़ूरी इनबॉक्स में है"));
 }
 /* ---- 8. 30-day Content Calendar ---- */
@@ -3399,7 +3445,7 @@ function walletAddMoney(){
 }
 function walletUpiDraft(){
  var amt=num("walAmt")||500,w=S.wallet;
- var upiTxt=S.upi.id?("\nUPI: "+S.upi.id+(S.upi.name?" ("+S.upi.name+")":"")):L("\nUPI id: add yours in Outcome Center → UPI section first.","\nUPI आईडी: पहले आउटकम सेंटर → UPI भाग में अपनी आईडी डालें।");
+ var upiTxt=L("\nPayment details main aapko privately bhej dunga/dungi — yahan number/UPI share nahi hota.","\nपेमेंट विवरण मैं आपको निजी तौर पर भेज दूंगा/दूंगी — यहाँ नंबर/UPI साझा नहीं होता।");
  addApproval("Payment",L("AI Account top-up request","AI अकाउंट टॉप-अप अनुरोध"),
   L("Namaste","नमस्ते")+(w.customer?" "+w.customer:"")+L(" ji, your METO Personal AI Account balance is "," जी, आपके METO Personal AI Account का बैलेंस ")+inr(w.balance)+L(". Please add "," है। कृपया ")+inr(amt)+L(" so agent work continues without stopping."," डाल दीजिए ताकि एजेंट का काम बिना रुके चलता रहे।")+upiTxt+L("\nPayment ke baad screenshot bhej dijiye, balance turant add ho jayega. Dhanyavaad!","\nपेमेंट के बाद स्क्रीनशॉट भेज दीजिए, बैलेंस तुरंत जुड़ जाएगा। धन्यवाद!"),"");
  save();go("outcomes");setTimeout(function(){scrollToId("sec-approvals");},200);
@@ -4176,11 +4222,931 @@ setInterval(function(){
  if(changed)save();
 },1000);
 
+
+/* ============ 24x7 AUTO CENTER: account, credits, auto mode, schedules, AI builder, server ============ */
+var PLAN_CREDITS={Free:100,Pro:1000,Business:5000};
+var RUN_COST=5,BUILD_COST=10;
+var authTab="signup",schedDays=[1],lastBuild=null,builderBusy=false;
+function curUser(){
+ if(!S.account||!S.account.session)return null;
+ return S.account.users.filter(function(u){return u.id===S.account.session;})[0]||null;
+}
+function creditBlock(cost){
+ var u=curUser();if(!u)return false;
+ return (Number(u.credits)||0)<(cost||RUN_COST);
+}
+function creditBlockMsg(){
+ var u=curUser();
+ return L("Credits are over ("+(u?u.credits:0)+" left, "+RUN_COST+" needed per run). Take a plan from Billing to continue — work stops here honestly, no hidden charges.",
+          "क्रेडिट खत्म हो गए हैं ("+(u?u.credits:0)+" बाकी, प्रति रन "+RUN_COST+" चाहिए)। आगे बढ़ने के लिए बिलिंग से प्लान लें — काम यहीं ईमानदारी से रुकता है, कोई छिपा चार्ज नहीं।");
+}
+function deductCredits(kind,name){
+ var u=curUser();if(!u)return;
+ var cost=kind==="Builder"?BUILD_COST:RUN_COST;
+ if(["Agent","Team","Workflow","Command","Agent (Voice)","Builder"].indexOf(kind)<0)return;
+ u.credits=Math.max(0,(Number(u.credits)||0)-cost);
+ u.ledger=u.ledger||[];
+ u.ledger.unshift({ts:Date.now(),delta:-cost,note:kind+": "+name,balance:u.credits});
+ u.ledger=u.ledger.slice(0,100);
+ if(u.credits<RUN_COST){
+  notify(L("Credits over — take a plan to continue","क्रेडिट खत्म — आगे बढ़ने के लिए प्लान लें"),
+         L("Your METO credits are finished. Open Billing and choose Pro or Business.","आपके METO क्रेडिट खत्म हो गए हैं। बिलिंग खोलकर Pro या Business चुनें।"));
+ }
+}
+function hashPass(pass,salt){
+ var raw=salt+"::"+pass;
+ if(window.crypto&&crypto.subtle&&window.TextEncoder){
+  return crypto.subtle.digest("SHA-256",new TextEncoder().encode(raw)).then(function(buf){
+   return Array.prototype.map.call(new Uint8Array(buf),function(b){return ("0"+b.toString(16)).slice(-2);}).join("");
+  }).catch(function(){return fallbackHash(raw);});
+ }
+ return Promise.resolve(fallbackHash(raw));
+}
+function fallbackHash(raw){
+ var h1=0x811c9dc5,h2=0x01000193;
+ for(var i=0;i<raw.length;i++){h1^=raw.charCodeAt(i);h1=Math.imul(h1,0x01000193);h2=Math.imul(h2^raw.charCodeAt(i),0x85ebca6b);}
+ return "f"+(h1>>>0).toString(16)+(h2>>>0).toString(16);
+}
+function setAuthTab(tab){authTab=tab;render();scrollToId("sec-account");}
+function signupUser(){
+ var name=val("authName"),email=val("authEmail").toLowerCase(),pass=val("authPass");
+ if(!name){toast(L("Write your name","अपना नाम लिखें"));return;}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){toast(L("Write a correct email","सही ईमेल लिखें"));return;}
+ if(pass.length<6){toast(L("Password must be at least 6 characters","पासवर्ड कम से कम 6 अक्षर का हो"));return;}
+ if(S.account.users.some(function(u){return u.email===email;})){toast(L("This email already has an account — login instead","इस ईमेल का अकाउंट पहले से है — लॉगिन करें"));authTab="login";render();scrollToId("sec-account");return;}
+ var salt=uid()+uid();
+ hashPass(pass,salt).then(function(hash){
+  var u={id:uid(),name:name,email:email,salt:salt,passHash:hash,plan:"Free",credits:PLAN_CREDITS.Free,created:Date.now(),
+   ledger:[{ts:Date.now(),delta:PLAN_CREDITS.Free,note:L("Welcome bonus — free signup credits","वेलकम बोनस — फ़्री साइनअप क्रेडिट"),balance:PLAN_CREDITS.Free}]};
+  S.account.users.push(u);S.account.session=u.id;
+  S.settings.plan="Free";if(!S.settings.name)S.settings.name=name;
+  save();render();scrollToId("sec-account");
+  toast(L("Account created — "+PLAN_CREDITS.Free+" free credits added","अकाउंट बन गया — "+PLAN_CREDITS.Free+" फ़्री क्रेडिट जुड़ गए"));
+ });
+}
+function loginUser(){
+ var email=val("authEmail").toLowerCase(),pass=val("authPass");
+ var u=S.account.users.filter(function(x){return x.email===email;})[0];
+ if(!u){toast(L("No account with this email on this device — signup first","इस डिवाइस पर इस ईमेल का अकाउंट नहीं है — पहले साइनअप करें"));return;}
+ hashPass(pass,u.salt).then(function(hash){
+  if(hash!==u.passHash){toast(L("Wrong password","गलत पासवर्ड"));return;}
+  S.account.session=u.id;S.settings.plan=u.plan||"Free";
+  if(!S.settings.name)S.settings.name=u.name;
+  save();render();scrollToId("sec-account");
+  toast(L("Welcome back, "+u.name+" — "+u.credits+" credits","वापसी पर स्वागत है, "+u.name+" — "+u.credits+" क्रेडिट"));
+ });
+}
+function logoutUser(){
+ S.account.session=null;S.settings.plan="Free";save();render();scrollToId("sec-account");
+ toast(L("Logged out. Your agents and data stay on this device.","लॉगआउट हो गया। आपके एजेंट और डेटा इसी डिवाइस पर रहते हैं।"));
+}
+function activatePlanForUser(u,plan){
+ u.plan=plan;
+ var add=PLAN_CREDITS[plan]||0;
+ u.credits=(Number(u.credits)||0)+add;
+ u.ledger=u.ledger||[];
+ u.ledger.unshift({ts:Date.now(),delta:add,note:plan+L(" plan activated — monthly credits"," प्लान एक्टिव — मासिक क्रेडिट"),balance:u.credits});
+ if(curUser()&&curUser().id===u.id)S.settings.plan=plan;
+}
+function ownerActivate(reqId){
+ var r=S.payRequests.filter(function(x){return x.id===reqId;})[0];if(!r)return;
+ var u=S.account.users.filter(function(x){return x.email===r.email;})[0];
+ if(!u){toast(L("Account not found on this device","इस डिवाइस पर अकाउंट नहीं मिला"));return;}
+ r.status="Approved";r.decided=Date.now();
+ activatePlanForUser(u,r.plan);
+ save();render();scrollToId("sec-account");
+ toast(r.plan+L(" activated for "+u.name+" — "+u.credits+" credits"," एक्टिव हो गया, "+u.name+" — "+u.credits+" क्रेडिट"));
+}
+function ownerReject(reqId){
+ var r=S.payRequests.filter(function(x){return x.id===reqId;})[0];if(!r)return;
+ r.status="Rejected";r.decided=Date.now();save();render();scrollToId("sec-account");
+ toast(L("Request rejected","अनुरोध रद्द कर दिया"));
+}
+/* ---- Auto Mode ---- */
+function autoModeOn(){return !!(S.auto&&S.auto.mode==="auto");}
+function setAutoMode(m){
+ S.auto.mode=m;save();render();
+ toast(m==="auto"
+  ?L("Auto Mode ON — no approval needed, agents work on their own","ऑटो मोड चालू — मंज़ूरी नहीं चाहिए, एजेंट खुद काम करेंगे")
+  :L("Approval Mode ON — every draft waits for your approval","मंज़ूरी मोड चालू — हर ड्राफ़्ट आपकी मंज़ूरी का इंतज़ार करेगा"));
+}
+/* ---- schedules v2 (daily / weekly, agent / workflow) ---- */
+var DAY_NAMES_EN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+var DAY_NAMES_HI=["रवि","सोम","मंगल","बुध","गुरु","शुक्र","शनि"];
+function dayName(d){return S.settings.lang==="hi"?DAY_NAMES_HI[d]:DAY_NAMES_EN[d];}
+function schedMatchesDay(sc,date){
+ if(sc.freq==="weekly")return (sc.days&&sc.days.length?sc.days:[1]).indexOf(date.getDay())>-1;
+ return true;
+}
+function schedAt(sc,date){
+ var p=String(sc.time||"09:00").split(":");
+ var d=new Date(date.getFullYear(),date.getMonth(),date.getDate(),parseInt(p[0])||9,parseInt(p[1])||0,0,0);
+ return d;
+}
+function nextSchedRun(sc){
+ var now=new Date();
+ for(var i=0;i<9;i++){
+  var base=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);
+  if(!schedMatchesDay(sc,base))continue;
+  var d=schedAt(sc,base);
+  if(d>now)return d;
+ }
+ return schedAt(sc,new Date(now.getTime()+86400000));
+}
+function lastSchedRun(sc){
+ var now=new Date();
+ for(var i=0;i<9;i++){
+  var base=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i);
+  if(!schedMatchesDay(sc,base))continue;
+  var d=schedAt(sc,base);
+  if(d<=now)return d;
+ }
+ return null;
+}
+function schedFiredTime(sc){
+ if(!sc.lastFired)return 0;
+ var t=Date.parse(sc.lastFired);
+ if(!isNaN(t))return t;
+ var d=new Date(sc.lastFired);
+ return isNaN(d.getTime())?0:d.getTime();
+}
+function missedSchedules(){
+ return S.schedules.filter(function(sc){
+  if(!sc.active)return false;
+  var last=lastSchedRun(sc);if(!last)return false;
+  return last.getTime()>schedFiredTime(sc)&&Date.now()-last.getTime()>120000;
+ });
+}
+function schedTitle(sc){
+ if(sc.kind==="workflow")return sc.workflowName||L("Workflow","वर्कफ़्लो");
+ var a=findAgent(sc.agentId);
+ return a?a.name:(sc.agentName||"Agent");
+}
+function schedWhenLabel(sc){
+ var when=sc.freq==="weekly"
+  ?L("Weekly","साप्ताहिक")+" · "+(sc.days||[1]).map(dayName).join(", ")
+  :L("Daily","रोज़");
+ return when+" · "+(sc.time||"09:00");
+}
+function toggleSchedDay(d){
+ var i=schedDays.indexOf(d);
+ if(i>-1){if(schedDays.length>1)schedDays.splice(i,1);}
+ else schedDays.push(d);
+ schedDays.sort();render();scrollToId("sec-schedules");
+}
+function schedFormToggle(){
+ var kind=(document.getElementById("schKind")||{}).value||"agent";
+ var freq=(document.getElementById("schFreq")||{}).value||"daily";
+ var aw=document.getElementById("schAgentWrap"),ww=document.getElementById("schWfWrap"),dw=document.getElementById("schDaysWrap"),tw=document.getElementById("schTaskWrap");
+ if(aw)aw.style.display=kind==="agent"?"":"none";
+ if(ww)ww.style.display=kind==="workflow"?"":"none";
+ if(tw)tw.style.display=kind==="agent"?"":"none";
+ if(dw)dw.style.display=freq==="weekly"?"":"none";
+}
+function addAutoSchedule(){
+ var kind=val("schKind")||"agent",freq=val("schFreq")||"daily",time=val("schTime2")||"09:00";
+ var sc={id:uid(),kind:kind,freq:freq,days:freq==="weekly"?schedDays.slice():[],time:time,
+  task:val("schTask2"),phone:val("schPhone"),active:true,lastFired:"",created:Date.now()};
+ if(kind==="agent"){
+  var a=findAgent(val("schAgent2"));
+  if(!a){toast(L("Create or install an agent first","पहले एजेंट बनाएं या इंस्टॉल करें"));return;}
+  sc.agentId=a.id;sc.agentName=a.name;
+  if(!sc.task)sc.task=L("Do your daily work and give a ready result.","अपना रोज़ का काम करो और तैयार परिणाम दो।");
+ }else{
+  var w=S.workflows.filter(function(x){return x.id===val("schWf");})[0];
+  if(!w){toast(L("Save a workflow in Studio first","पहले स्टूडियो में वर्कफ़्लो सेव करें"));return;}
+  sc.workflowId=w.id;sc.workflowName=w.name;
+ }
+ S.schedules.unshift(sc);save();render();scrollToId("sec-schedules");
+ toast(L("Schedule set — next run ","शेड्यूल तय — अगला रन ")+fmtTime(nextSchedRun(sc).getTime()));
+ if(S.auto.serverUrl)syncServer(true);
+}
+function toggleAutoSchedule(id){
+ var sc=S.schedules.filter(function(x){return x.id===id;})[0];
+ if(sc){sc.active=!sc.active;save();render();scrollToId("sec-schedules");}
+}
+function delAutoSchedule(id){
+ S.schedules=S.schedules.filter(function(x){return x.id!==id;});
+ save();render();scrollToId("sec-schedules");toast(L("Schedule deleted","शेड्यूल हट गया"));
+}
+function dismissMissed(){
+ missedSchedules().forEach(function(sc){var last=lastSchedRun(sc);if(last)sc.lastFired=last.toISOString();});
+ save();render();scrollToId("sec-schedules");
+ toast(L("Missed runs dismissed — next runs are set","छूटे रन हटा दिए — अगले रन तय हैं"));
+}
+function runAllMissed(){
+ var list=missedSchedules().slice(0,5);
+ if(!list.length)return;
+ list.forEach(function(sc){fireSchedule(sc,true);});
+ toast(L("Running "+list.length+" missed schedule(s) now","छूटे "+list.length+" शेड्यूल अभी चल रहे हैं"));
+}
+function runScheduleNow(id){
+ var sc=S.schedules.filter(function(x){return x.id===id;})[0];
+ if(sc)fireSchedule(sc,true);
+}
+function runWorkflowHeadless(wf){
+ var logs=[],input="",skipNext=false,finalOut="",waLink="";
+ var chain=Promise.resolve();
+ (wf.nodes||[]).forEach(function(n,i){
+  chain=chain.then(function(){
+   if(skipNext){skipNext=false;logs.push("SKIP "+nodeLabel(n.type));return;}
+   logs.push("RUN "+(i+1)+". "+nodeLabel(n.type));
+   if(n.type==="trigger"){input=n.text||"";return;}
+   if(n.type==="ai"){
+    var prompt=fillTpl(n.text,input);
+    if((S.settings.geminiKey||"").trim()){
+     return gemini(prompt+knowledgeContext()).then(function(txt){input=txt;});
+    }
+    input=localBrain({name:"AI Node",instructions:"Understand input. Give ready output. Give next action."},prompt);
+    return;
+   }
+   if(n.type==="whatsapp"){
+    var msg=fillTpl(n.text,input);
+    waLink="https://wa.me/"+String(n.phone||"").replace(/[^0-9]/g,"")+"?text="+encodeURIComponent(msg);
+    input=msg;finalOut=msg;return;
+   }
+   if(n.type==="http"){
+    return fetch(n.url).then(function(r){return r.text();}).then(function(tx){input=tx.slice(0,2000);})
+     .catch(function(e){input=L("HTTP failed: ","HTTP असफल: ")+e.message;});
+   }
+   if(n.type==="condition"){
+    var ok=input.toLowerCase().indexOf(String(n.text||"").toLowerCase())>-1;
+    if(!ok)skipNext=true;return;
+   }
+   if(n.type==="transform"){
+    if(n.mode==="uppercase")input=input.toUpperCase();
+    else if(n.mode==="lowercase")input=input.toLowerCase();
+    else if(n.mode==="trim")input=input.trim().replace(/\s+/g," ");
+    else if(n.mode==="reverse")input=input.split("").reverse().join("");
+    else if(n.mode==="wordcount")input=input+"\n\nWords: "+input.trim().split(/\s+/).filter(Boolean).length;
+    else if(n.mode==="hashtags")input=input+"\n\n#METO #AIAgents #Automation #SmallBusiness";
+    return;
+   }
+   if(n.type==="delay"){
+    var s=Math.min(5,Math.max(1,parseInt(n.seconds)||1));
+    return new Promise(function(res){setTimeout(res,s*1000);});
+   }
+   if(n.type==="loop"){
+    var times=Math.min(10,Math.max(2,parseInt(n.times)||3));
+    input=Array(times).fill(input).join("\n");return;
+   }
+   if(n.type==="output"){finalOut=input;return;}
+  });
+ });
+ return chain.then(function(){return {result:finalOut||input,logs:logs,waLink:waLink};});
+}
+function fireSchedule(sc,manual){
+ var last=lastSchedRun(sc);
+ sc.lastFired=(manual?new Date():last||new Date()).toISOString();
+ save();
+ var title=schedTitle(sc),started=Date.now();
+ if(creditBlock(RUN_COST)){
+  logExec(sc.kind==="workflow"?"Workflow":"Agent",title+" (Scheduled)","Failed",sc.task||"",creditBlockMsg(),started);
+  notify(L("Schedule stopped — credits over","शेड्यूल रुका — क्रेडिट खत्म"),title);
+  if(page==="auto")render();
+  return Promise.resolve();
+ }
+ notify(L("Scheduled work running: ","शेड्यूल काम चल रहा है: ")+title,sc.task||schedWhenLabel(sc));
+ var done=function(out){
+  logExec(sc.kind==="workflow"?"Workflow":"Agent",title+" (Scheduled)","Completed",sc.task||schedWhenLabel(sc),out,started);
+  addApproval("Scheduled",title+" — "+schedWhenLabel(sc),out,sc.phone||"");
+  save();
+  notify(L("Done: ","हो गया: ")+title,out.slice(0,120));
+  if(S.auto.serverUrl)postServerResult(sc,out);
+  if(page==="auto"||page==="home")render();
+ };
+ var fail=function(e){
+  logExec(sc.kind==="workflow"?"Workflow":"Agent",title+" (Scheduled)","Failed",sc.task||"",e.message,started);
+  notify(L("Schedule failed: ","शेड्यूल असफल: ")+title,e.message);
+  if(page==="auto")render();
+ };
+ if(sc.kind==="workflow"){
+  var wf=S.workflows.filter(function(x){return x.id===sc.workflowId;})[0];
+  if(!wf){fail(new Error(L("Workflow not found — it may have been deleted.","वर्कफ़्लो नहीं मिला — शायद हट गया है।")));return Promise.resolve();}
+  return runWorkflowHeadless(wf).then(function(r){done(r.result);}).catch(fail);
+ }
+ var agent=findAgent(sc.agentId);
+ if(!agent){fail(new Error(L("Agent not found — it may have been deleted.","एजेंट नहीं मिला — शायद हट गया है।")));return Promise.resolve();}
+ return runAgentCore(agent,sc.task||"Daily task").then(function(out){
+  agent.runs=(agent.runs||0)+1;agent.lastRun=Date.now();agent.lastOutput=out;
+  done(out);
+ }).catch(fail);
+}
+function tickSchedules(){
+ var now=Date.now();
+ S.schedules.forEach(function(sc){
+  if(!sc.active)return;
+  var last=lastSchedRun(sc);if(!last)return;
+  if(last.getTime()>schedFiredTime(sc)&&now-last.getTime()<=120000){
+   fireSchedule(sc,false);
+  }
+ });
+}
+function checkMissedOnLoad(){
+ var missed=missedSchedules();
+ if(!missed.length)return;
+ if(autoModeOn()){
+  missed.slice(0,5).forEach(function(sc){fireSchedule(sc,true);});
+  toast(L("Auto Mode: running "+Math.min(5,missed.length)+" missed schedule(s) from while the page was closed",
+          "ऑटो मोड: पेज बंद रहने के दौरान छूटे "+Math.min(5,missed.length)+" शेड्यूल अभी चल रहे हैं"));
+ }else{
+  notify(L(missed.length+" scheduled run(s) were missed while the page was closed",
+           "पेज बंद रहने पर "+missed.length+" शेड्यूल रन छूट गए"),
+         L("Open 24×7 Auto Center to run them now, or turn on Auto Mode.","24×7 ऑटो सेंटर खोलकर अभी चलाएं, या ऑटो मोड चालू करें।"));
+ }
+}
+/* ---- AI builder: bolkar / likhkar agent + automation banao ---- */
+function parseScheduleText(text){
+ var low=" "+text.toLowerCase()+" ";
+ var days=[],freq=null;
+ var dayWords=[[0,["sunday","ravivaar","ravivar","रविवार"]],[1,["monday","somvaar","somvar","सोमवार"]],
+  [2,["tuesday","mangalvaar","mangalvar","मंगलवार"]],[3,["wednesday","budhvaar","budhvar","बुधवार"]],
+  [4,["thursday","guruvaar","guruvar","गुरुवार","veerva","वीरवार"]],[5,["friday","shukravaar","shukravar","शुक्रवार"]],
+  [6,["saturday","shanivaar","shanivar","शनिवार"]]];
+ dayWords.forEach(function(dw){
+  if(dw[1].some(function(w){return low.indexOf(w)>-1;}))days.push(dw[0]);
+ });
+ if(days.length)freq="weekly";
+ else if(/(weekly|har hafte|hafte me|साप्ताहिक|हर हफ़्ते|हफ्ते)/.test(low)){freq="weekly";days=[1];}
+ else if(/(roz|daily|har din|every ?day|रोज़|रोज|हर दिन|प्रतिदिन)/.test(low))freq="daily";
+ var time=null;
+ var m=low.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm|baje|बजे)/)||low.match(/\b(\d{1,2}):(\d{2})\b/);
+ if(m){
+  var hh=parseInt(m[1]),mm=parseInt(m[2]||"0"),ap=m[3]||"";
+  if(ap==="pm"&&hh<12)hh+=12;
+  if(ap==="am"&&hh===12)hh=0;
+  if((ap==="baje"||ap==="बजे")&&hh<12&&/(shaam|sham|evening|raat|night|शाम|रात)/.test(low))hh+=12;
+  if(hh>23)hh=9;
+  time=String(hh).padStart(2,"0")+":"+String(mm).padStart(2,"0");
+ }
+ if(!freq&&time)freq="daily";
+ if(!freq)return null;
+ return {freq:freq,days:days,time:time||"09:00"};
+}
+function extractPhone(text){
+ var m=String(text).match(/(?:\+?91[\s-]?)?[6-9]\d{9}/);
+ return m?m[0].replace(/[^0-9]/g,""):"";
+}
+function localBuildSpec(text){
+ var low=text.toLowerCase();
+ var sched=parseScheduleText(text);
+ var phone=extractPhone(text);
+ var wantsWorkflow=/(workflow|automation|ऑटोमेशन|वर्कफ़्लो)/.test(low)
+  ||(!!sched&&/(bhej|send|भेज|whatsapp)/.test(low));
+ var topic=null;
+ var topics=[
+  {k:/(fees|coaching|tuition|admission|फीस|कोचिंग|एडमिशन)/,name:"Coaching Fees Agent",cat:"Business",
+   desc:"Fees reminder, admission follow-up aur parents ke liye ready messages.",
+   ins:"You help a coaching institute. Write polite fees reminders (never threatening), admission enquiry replies, homework messages and weekly progress notes. Short, WhatsApp-ready, Hindi or English as asked.",
+   subs:[{name:"Reminder Writer",role:"Polite fees reminder"},{name:"Follow-up Writer",role:"Admission follow-up"}]},
+  {k:/(dukaan|shop|kirana|udhaar|offer|दुकान|उधार|ऑफ़र)/,name:"Dukaan Offer Agent",cat:"Sales",
+   desc:"Roz offer message, udhaar reminder aur customer follow-up.",
+   ins:"You help a local shop. Write daily offer messages, polite udhaar reminders, festival campaigns and repeat-customer messages. Friendly Hindi/Hinglish tone, price and call to action always clear.",
+   subs:[{name:"Offer Writer",role:"Daily offer message"},{name:"Reminder Writer",role:"Polite udhaar reminder"}]},
+  {k:/(reel|instagram|youtube|content|poster|video|रील|कंटेंट|पोस्टर)/,name:"Content Creator Agent",cat:"Marketing",
+   desc:"Reel script, caption, hooks aur poster text ready karta hai.",
+   ins:"You help a content creator. Write scroll-stopping hooks, 30-second reel scripts, captions with hashtags and poster text. Match the niche, keep language simple.",
+   subs:[{name:"Hook Writer",role:"Scroll-stopping hooks"},{name:"Script Writer",role:"30-second script"}]},
+  {k:/(research|market|competitor|रिसर्च|बाज़ार)/,name:"Research Agent",cat:"Business",
+   desc:"Market, competitors aur customer needs ki short report.",
+   ins:"Research the topic: market signals, main competitors, customer pain points, entry opportunities. Mark anything uncertain as verify. Short, practical brief.",
+   subs:[{name:"Competitor Scout",role:"Competitors and gaps"},{name:"Insight Writer",role:"Opportunities summary"}]},
+  {k:/(lead|sales|customer|ग्राहक|बिक्री)/,name:"Sales Follow-up Agent",cat:"Sales",
+   desc:"Lead follow-up, objection reply aur closing messages.",
+   ins:"You help with sales. Write first outreach, follow-up messages, calm objection replies and closing questions. Human tone, never spammy.",
+   subs:[{name:"Outreach Writer",role:"First message"},{name:"Objection Handler",role:"Calm clear replies"}]},
+  {k:/(support|reply|complaint|जवाब|शिकायत)/,name:"Customer Support Agent",cat:"Support",
+   desc:"Customer sawalon ke polite, fast replies.",
+   ins:"Write polite support replies: acknowledge, clear answer, next step, polite closing. Also give a one-line WhatsApp version.",
+   subs:[{name:"Reply Writer",role:"Clear support reply"}]},
+  {k:/(study|padhai|exam|notes|पढ़ाई|परीक्षा)/,name:"Study Coach Agent",cat:"Productivity",
+   desc:"Study plan, simple notes aur quiz questions.",
+   ins:"Teach the topic simply: key points, memory tricks, 5 practice questions with answers and a 7-day revision plan.",
+   subs:[{name:"Note Maker",role:"Simple key points"},{name:"Quiz Maker",role:"Practice questions"}]}
+ ];
+ for(var i=0;i<topics.length;i++){if(topics[i].k.test(low)){topic=topics[i];break;}}
+ if(!topic){
+  topic={name:L("My Smart Agent","मेरा स्मार्ट एजेंट"),cat:"General",
+   desc:L("Created from your words: ","आपके शब्दों से बनाया गया: ")+text.slice(0,90),
+   ins:"Help the user with this work: "+text+". Give practical, ready-to-use output step by step. Ask nothing back — produce the best ready result.",
+   subs:[{name:"Planner",role:"Break work into steps"},{name:"Writer",role:"Ready final output"}]};
+ }
+ if(wantsWorkflow){
+  var nodes=[
+   {type:"trigger",text:text},
+   {type:"ai",text:"Is kaam ka best ready-to-use output do, short aur clear: {{input}}"},
+   {type:"whatsapp",text:"{{input}}",phone:phone},
+   {type:"output",text:""}
+  ];
+  return {type:"workflow",name:topic.name.replace(/ Agent$/,"")+" Automation",desc:topic.desc,
+   category:topic.cat,instructions:topic.ins,subAgents:topic.subs,nodes:nodes,schedule:sched,phone:phone};
+ }
+ return {type:"agent",name:topic.name,desc:topic.desc,category:topic.cat,
+  instructions:topic.ins,subAgents:topic.subs,nodes:[],schedule:sched,phone:phone};
+}
+function aiBuildSpec(text){
+ var prompt="You are the METO AI Builder. The user describes work in Hindi, Hinglish or English. "
+  +"Reply with ONLY valid JSON, no markdown, in this exact shape:\n"
+  +'{"type":"agent or workflow","name":"short name","desc":"one line","category":"Business|Productivity|Marketing|Sales|Support|Data|General",'
+  +'"instructions":"full instructions for the agent","subAgents":[{"name":"...","role":"..."}],'
+  +'"nodes":[{"type":"trigger|ai|whatsapp|http|condition|transform|delay|loop|output","text":"...","phone":"","url":""}],'
+  +'"schedule":{"freq":"daily or weekly","days":[1],"time":"09:00"} or null}\n'
+  +"Rules: if the user wants repeated/scheduled sending or says workflow/automation, type=workflow with nodes trigger, ai, whatsapp, output. "
+  +"Otherwise type=agent with 2 subAgents. days: 0=Sunday..6=Saturday. time in 24h HH:MM. "
+  +"If no schedule is mentioned, schedule=null.\n\nUser said: "+text;
+ return gemini(prompt).then(function(txt){
+  var start=txt.indexOf("{"),end=txt.lastIndexOf("}");
+  if(start<0||end<=start)throw new Error("No JSON from AI");
+  var spec=JSON.parse(txt.slice(start,end+1));
+  if(!spec.name)throw new Error("Bad AI spec");
+  spec.phone=extractPhone(text);
+  if(!spec.schedule)spec.schedule=parseScheduleText(text);
+  return spec;
+ });
+}
+function applyBuild(spec,srcText,started){
+ var createdName="",createdKind="",schedNote="";
+ if(spec.type==="workflow"){
+  var nodes=(spec.nodes&&spec.nodes.length?spec.nodes:[
+   {type:"trigger",text:srcText},{type:"ai",text:"Best ready output do: {{input}}"},
+   {type:"whatsapp",text:"{{input}}",phone:spec.phone||""},{type:"output",text:""}
+  ]).slice(0,10).map(function(sn){
+   var n=newNode(NODE_TYPES[sn.type]?sn.type:"ai");
+   if(sn.text!==undefined)n.text=String(sn.text||"");
+   if(sn.phone)n.phone=String(sn.phone).replace(/[^0-9]/g,"");
+   if(sn.url)n.url=String(sn.url);
+   return n;
+  });
+  var wf={id:uid(),name:String(spec.name).slice(0,60),nodes:nodes};
+  S.workflows.unshift(wf);
+  createdName=wf.name;createdKind="workflow";
+  if(spec.schedule){
+   S.schedules.unshift({id:uid(),kind:"workflow",workflowId:wf.id,workflowName:wf.name,
+    freq:spec.schedule.freq==="weekly"?"weekly":"daily",
+    days:spec.schedule.days&&spec.schedule.days.length?spec.schedule.days:[1],
+    time:spec.schedule.time||"09:00",task:srcText,phone:spec.phone||"",active:true,lastFired:"",created:Date.now()});
+   schedNote=schedWhenLabel(S.schedules[0]);
+  }
+  lastBuild={kind:"workflow",id:wf.id,name:wf.name,sched:schedNote};
+ }else{
+  var subs=(spec.subAgents||[]).slice(0,4).map(function(s){return {name:String(s.name||"Helper"),role:String(s.role||"")};});
+  var a=createAgentFrom(String(spec.name).slice(0,60),String(spec.desc||""),
+   String(spec.instructions||("Help the user with: "+srcText)),
+   spec.category||"General",subs);
+  createdName=a.name;createdKind="agent";
+  if(spec.schedule){
+   S.schedules.unshift({id:uid(),kind:"agent",agentId:a.id,agentName:a.name,
+    freq:spec.schedule.freq==="weekly"?"weekly":"daily",
+    days:spec.schedule.days&&spec.schedule.days.length?spec.schedule.days:[1],
+    time:spec.schedule.time||"09:00",task:srcText,phone:spec.phone||"",active:true,lastFired:"",created:Date.now()});
+   schedNote=schedWhenLabel(S.schedules[0]);
+  }
+  lastBuild={kind:"agent",id:a.id,name:a.name,sched:schedNote};
+ }
+ var summary=(createdKind==="workflow"?L("Automation created: ","ऑटोमेशन बन गया: "):L("Agent created: ","एजेंट बन गया: "))+createdName
+  +(schedNote?"\n"+L("Schedule: ","शेड्यूल: ")+schedNote:"")
+  +"\n"+(autoModeOn()
+    ?L("Auto Mode is ON — it will work on its own, no approval needed.","ऑटो मोड चालू है — यह खुद काम करेगा, मंज़ूरी नहीं चाहिए।")
+    :L("Approval Mode is ON — drafts will wait for your approval. Turn on Auto Mode above for zero approval.","मंज़ूरी मोड चालू है — ड्राफ़्ट आपकी मंज़ूरी का इंतज़ार करेंगे। बिना मंज़ूरी के लिए ऊपर ऑटो मोड चालू करें।"));
+ logExec("Builder",createdName,"Completed",srcText,summary,started);
+ save();
+ if(page!=="auto")go("auto");else render();
+ scrollToId("sec-builder");
+ toast(summary.split("\n")[0]);
+ if(S.auto.serverUrl)syncServer(true);
+}
+function buildFromText(){
+ if(builderBusy)return;
+ var text=val("builderText");
+ if(!text){toast(L("Speak or type what to build","बोलकर या लिखकर बताओ क्या बनाना है"));return;}
+ if(creditBlock(BUILD_COST)){toast(creditBlockMsg());go("billing");return;}
+ builderBusy=true;
+ var btn=document.getElementById("builderBtn"),out=document.getElementById("builderOut");
+ if(btn){btn.disabled=true;btn.innerHTML='<span class="spin"></span> '+L("Building...","बन रहा है...");}
+ if(out)out.innerHTML='<div class="output light" style="margin-top:14px"><span class="spin"></span> '+L("METO is building your agent/automation...","METO आपका एजेंट/ऑटोमेशन बना रहा है...")+'</div>';
+ var started=Date.now();
+ var finish=function(spec){builderBusy=false;applyBuild(spec,text,started);};
+ if((S.settings.geminiKey||"").trim()){
+  aiBuildSpec(text).then(finish).catch(function(){
+   finish(localBuildSpec(text));
+  });
+ }else{
+  setTimeout(function(){finish(localBuildSpec(text));},600);
+ }
+}
+function builderExample(txt){
+ var e=document.getElementById("builderText");
+ if(e){e.value=txt;e.focus();}
+}
+function builderMic(){
+ var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){toast(L("Voice typing is not available in this browser — type instead, or use Voice Mode. Chrome supports it.","इस ब्राउज़र में वॉइस टाइपिंग नहीं है — लिखकर बताएं, या वॉइस मोड उपयोग करें। Chrome में चलती है।"));return;}
+ var rec=new SR();
+ rec.lang=S.settings.lang==="hi"?"hi-IN":"en-IN";
+ rec.interimResults=false;
+ var btn=document.getElementById("builderMicBtn");
+ if(btn){btn.disabled=true;btn.innerHTML='<span class="spin"></span> '+L("Listening... speak now","सुन रहा हूं... बोलिए");}
+ rec.onresult=function(ev){
+  var txt=ev.results[0][0].transcript;
+  var e=document.getElementById("builderText");
+  if(e)e.value=(e.value?e.value+" ":"")+txt;
+  toast(L("Heard: ","सुना: ")+txt.slice(0,60));
+ };
+ rec.onerror=function(){toast(L("Could not hear — check mic permission","सुन नहीं पाया — माइक अनुमति जांचें"));};
+ rec.onend=function(){
+  if(btn){btn.disabled=false;btn.innerHTML=ic("mic")+L("Speak","बोलिए");}
+ };
+ try{rec.start();}catch(e){toast(L("Mic could not start","माइक शुरू नहीं हुआ"));}
+}
+function openBuilt(){
+ if(!lastBuild)return;
+ if(lastBuild.kind==="agent"){go("agents");setTimeout(function(){openRunAgent(lastBuild.id);},150);}
+ else{loadWorkflow(lastBuild.id);go("studio");}
+}
+/* ---- free server connect (Cloudflare Worker) ---- */
+function serverBase(){
+ return String(S.auto.serverUrl||"").trim().replace(/\/+$/,"");
+}
+function saveServer(){
+ var url=val("srvUrl"),key=val("srvKey");
+ if(url&&!/^https:\/\//.test(url)){toast(L("Server URL must start with https://","सर्वर URL https:// से शुरू होना चाहिए"));return;}
+ S.auto.serverUrl=url;S.auto.serverKey=key;
+ if(!url)S.auto.serverStatus="";
+ save();render();scrollToId("sec-server");
+ toast(url?L("Server saved — now tap Test connection","सर्वर सेव हो गया — अब कनेक्शन टेस्ट दबाएं"):L("Server removed","सर्वर हट गया"));
+}
+function serverHeaders(){
+ var h={"Content-Type":"application/json"};
+ if(S.auto.serverKey)h["Authorization"]="Bearer "+S.auto.serverKey;
+ return h;
+}
+function testServer(){
+ var base=serverBase();
+ if(!base){toast(L("Paste your server URL first","पहले सर्वर URL डालें"));return;}
+ var out=document.getElementById("srvOut");
+ if(out)out.innerHTML='<div class="output light" style="margin-top:14px"><span class="spin"></span> '+L("Testing connection...","कनेक्शन टेस्ट हो रहा है...")+'</div>';
+ fetch(base+"/health",{headers:serverHeaders()}).then(function(r){
+  return r.text().then(function(tx){
+   if(!r.ok)throw new Error("HTTP "+r.status+" "+tx.slice(0,120));
+   S.auto.serverStatus="ok";save();
+   if(out)out.innerHTML='<div class="output light" style="margin-top:14px">'+esc(L("Server is live. Response: ","सर्वर चालू है। जवाब: ")+tx.slice(0,300))+'</div>';
+   toast(L("Server connected","सर्वर कनेक्ट हो गया"));
+   setTimeout(function(){render();scrollToId("sec-server");},900);
+  });
+ }).catch(function(e){
+  S.auto.serverStatus="error";save();
+  if(out)out.innerHTML='<div class="output light" style="margin-top:14px">'+esc(L("Connection failed: ","कनेक्शन असफल: ")+e.message
+   +L("\n\nCheck: Is the URL correct? Is the Worker deployed? Is CORS on in the Worker code (use the METO code)?",
+       "\n\nजांचें: URL सही है? Worker डिप्लॉय हुआ? Worker कोड में CORS चालू है (METO वाला कोड उपयोग करें)?"))+'</div>';
+ });
+}
+function syncPayload(){
+ var u=curUser();
+ return {
+  source:"METO Web",time:new Date().toISOString(),autoMode:autoModeOn(),
+  account:u?{name:u.name,email:u.email,plan:u.plan,credits:u.credits}:null,
+  agents:S.agents.map(function(a){return {id:a.id,name:a.name,desc:a.desc,category:a.category,instructions:a.instructions,subAgents:a.subAgents,active:a.active};}),
+  workflows:S.workflows,
+  schedules:S.schedules.filter(function(sc){return sc.active;}).map(function(sc){
+   return {id:sc.id,kind:sc.kind||"agent",agentId:sc.agentId||"",agentName:sc.agentName||"",
+    workflowId:sc.workflowId||"",workflowName:sc.workflowName||"",freq:sc.freq||"daily",
+    days:sc.days||[],time:sc.time,task:sc.task||"",phone:sc.phone||""};
+  })
+ };
+}
+function syncServer(silent){
+ var base=serverBase();if(!base)return Promise.resolve(false);
+ return fetch(base+"/sync",{method:"POST",headers:serverHeaders(),body:JSON.stringify(syncPayload())})
+  .then(function(r){return r.text().then(function(tx){
+   if(!r.ok)throw new Error("HTTP "+r.status+" "+tx.slice(0,120));
+   S.auto.serverStatus="ok";S.auto.lastSync=Date.now();save();
+   if(!silent){
+    toast(L("Synced to server — schedules now live on the server too","सर्वर से सिंक हो गया — शेड्यूल अब सर्वर पर भी हैं"));
+    if(page==="auto"){render();scrollToId("sec-server");}
+   }
+   return true;
+  });})
+  .catch(function(e){
+   S.auto.serverStatus="error";save();
+   if(!silent)toast(L("Sync failed: ","सिंक असफल: ")+e.message);
+   return false;
+  });
+}
+function postServerResult(sc,out){
+ var base=serverBase();if(!base)return;
+ fetch(base+"/result",{method:"POST",headers:serverHeaders(),
+  body:JSON.stringify({scheduleId:sc.id,title:schedTitle(sc),result:String(out).slice(0,4000),time:new Date().toISOString(),autoMode:autoModeOn()})})
+  .catch(function(){});
+}
+var WORKER_CODE=[
+"// METO 24x7 free server - Cloudflare Worker",
+"// 1) Paste this code in your Worker and Deploy.",
+"// 2) Settings > Triggers > Cron Trigger: * * * * *  (every minute)",
+"// 3) Optional KV binding named METO_KV (stores schedules).",
+"// 4) Optional secrets: GEMINI_KEY, WHATSAPP_TOKEN, WHATSAPP_PHONE_ID.",
+"const CORS={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'Content-Type,Authorization','Access-Control-Allow-Methods':'GET,POST,OPTIONS'};",
+"function json(obj,status){return new Response(JSON.stringify(obj),{status:status||200,headers:Object.assign({'Content-Type':'application/json'},CORS)});}",
+"async function saveState(env,data){if(env.METO_KV)await env.METO_KV.put('meto_state',JSON.stringify(data));}",
+"async function loadState(env){if(!env.METO_KV)return null;const raw=await env.METO_KV.get('meto_state');return raw?JSON.parse(raw):null;}",
+"export default {",
+"  async fetch(req,env){",
+"    if(req.method==='OPTIONS')return new Response(null,{headers:CORS});",
+"    const url=new URL(req.url);",
+"    if(url.pathname==='/health')return json({ok:true,service:'METO 24x7',time:new Date().toISOString(),kv:!!env.METO_KV});",
+"    if(url.pathname==='/sync'&&req.method==='POST'){",
+"      const data=await req.json().catch(()=>null);",
+"      if(!data)return json({ok:false,error:'bad json'},400);",
+"      await saveState(env,data);",
+"      return json({ok:true,stored:!!env.METO_KV,schedules:(data.schedules||[]).length,note:env.METO_KV?'Schedules saved. Cron will run them 24x7.':'No KV binding: add METO_KV so schedules survive.'});",
+"    }",
+"    if(url.pathname==='/result'&&req.method==='POST'){",
+"      const data=await req.json().catch(()=>null);",
+"      if(env.METO_KV&&data)await env.METO_KV.put('meto_last_result',JSON.stringify(data));",
+"      return json({ok:true});",
+"    }",
+"    if(url.pathname==='/state'){const s=await loadState(env);return json({ok:true,state:s});}",
+"    return json({ok:true,service:'METO 24x7',endpoints:['/health','/sync','/result','/state']});",
+"  },",
+"  async scheduled(event,env,ctx){",
+"    const state=await loadState(env);",
+"    if(!state||!state.schedules)return;",
+"    const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));",
+"    const hhmm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');",
+"    for(const sc of state.schedules){",
+"      const weekly=sc.freq==='weekly';",
+"      if(weekly&&!(sc.days||[1]).includes(now.getDay()))continue;",
+"      if(sc.time!==hhmm)continue;",
+"      let result='Scheduled task: '+(sc.task||sc.agentName||sc.workflowName||'METO work');",
+"      if(env.GEMINI_KEY){",
+"        try{",
+"          const agent=(state.agents||[]).find(a=>a.id===sc.agentId);",
+"          const prompt='You are '+(agent?agent.name:'METO agent')+'. '+(agent?agent.instructions:'')+' Task: '+(sc.task||'Do the daily work and give a ready result.');",
+"          const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':env.GEMINI_KEY},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});",
+"          const j=await r.json();",
+"          const txt=j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts.map(p=>p.text||'').join('');",
+"          if(txt)result=txt;",
+"        }catch(e){result=result+' (AI error: '+e.message+')';}",
+"      }",
+"      if(env.WHATSAPP_TOKEN&&env.WHATSAPP_PHONE_ID&&sc.phone){",
+"        try{",
+"          await fetch('https://graph.facebook.com/v21.0/'+env.WHATSAPP_PHONE_ID+'/messages',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+env.WHATSAPP_TOKEN},body:JSON.stringify({messaging_product:'whatsapp',to:String(sc.phone).replace(/[^0-9]/g,''),type:'text',text:{body:result.slice(0,3500)}})});",
+"        }catch(e){}",
+"      }",
+"      if(env.METO_KV)await env.METO_KV.put('meto_last_run',JSON.stringify({schedule:sc.id,title:sc.agentName||sc.workflowName,result:result,time:new Date().toISOString()}));",
+"    }",
+"  }",
+"};"
+].join("\n");
+function copyWorkerCode(btn){copyText(WORKER_CODE,L("Worker code copied — paste it in Cloudflare","Worker कोड कॉपी हो गया — Cloudflare में पेस्ट करें"));flashCopied(btn);}
+/* ---- Auto Center page sections ---- */
+function secAccount(){
+ var u=curUser();
+ var h='<section class="sec anchor-sec" id="sec-account">'+secHead(1,"lock",
+  L("Account, Credits & Plans","अकाउंट, क्रेडिट और प्लान"),
+  L("Create an account with login/signup — signup gives 100 free credits. When credits finish, take a plan. The owner's phone number and UPI ID are never shown to any customer.",
+    "लॉगिन/साइनअप से अकाउंट बनता है, साइनअप पर 100 फ़्री क्रेडिट मिलते हैं। क्रेडिट खत्म = प्लान लेना पड़ेगा। मालिक का फ़ोन नंबर और UPI ID किसी ग्राहक को कभी नहीं दिखता।"));
+ if(!u){
+  h+='<div class="card" style="border:2px solid var(--blue)"><div class="chips" style="margin:0 0 16px">'
+   +'<button class="chip'+(authTab==="signup"?" on":"")+'" onclick="setAuthTab(\'signup\')">'+L("Sign up — 100 free credits","साइनअप — 100 फ़्री क्रेडिट")+'</button>'
+   +'<button class="chip'+(authTab==="login"?" on":"")+'" onclick="setAuthTab(\'login\')">'+L("Login","लॉगिन")+'</button></div>';
+  if(authTab==="signup"){
+   h+='<div class="frow c2">'+F(L("Your name","आपका नाम"),"authName","text",L("e.g. Ramesh Gupta","जैसे: रमेश गुप्ता"))
+    +F(L("Email","ईमेल"),"authEmail","email","you@example.com")+'</div>'
+    +F(L("Password (6+ characters)","पासवर्ड (6+ अक्षर)"),"authPass","password","••••••••")
+    +'<button class="btn" style="width:100%" onclick="signupUser()">'+ic("zap")+L("Create account + get 100 credits","अकाउंट बनाएं + 100 क्रेडिट पाएं")+'</button>';
+  }else{
+   h+='<div class="frow c2">'+F(L("Email","ईमेल"),"authEmail","email","you@example.com")
+    +F(L("Password","पासवर्ड"),"authPass","password","••••••••")+'</div>'
+    +'<button class="btn" style="width:100%" onclick="loginUser()">'+ic("check")+L("Login","लॉगिन करें")+'</button>';
+  }
+  h+='<p class="hint">'+L("Honest: without the free server connected (section 5), accounts and credits live on this device only. Connect the server and sync — then the same account data lives on your server too. Password is stored only as a secure hash, never plain text.",
+    "ईमानदारी से: फ़्री सर्वर कनेक्ट किए बिना (भाग 5) अकाउंट और क्रेडिट सिर्फ़ इसी डिवाइस पर रहते हैं। सर्वर कनेक्ट करके सिंक करें — फिर वही अकाउंट डेटा आपके सर्वर पर भी रहेगा। पासवर्ड सिर्फ़ सुरक्षित हैश में सेव होता है, कभी सादा टेक्स्ट में नहीं।")+'</p></div>';
+ }else{
+  var planMax=PLAN_CREDITS[u.plan]||100;
+  var pct=Math.min(100,Math.round((Number(u.credits)||0)/planMax*100));
+  h+='<div class="walletcard"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start">'
+   +'<div><p style="font-weight:800;font-size:13px">'+L("METO CREDITS","METO क्रेडिट")+' · '+esc(u.plan)+' '+L("plan","प्लान")+'</p>'
+   +'<div class="bal">'+(Number(u.credits)||0)+'</div>'
+   +'<p>'+esc(u.name)+' · '+esc(u.email)+'</p>'
+   +'<p>'+Math.floor((Number(u.credits)||0)/RUN_COST)+' '+L("runs left ("+RUN_COST+" credits per run, "+BUILD_COST+" per AI build)","रन बाकी (प्रति रन "+RUN_COST+" क्रेडिट, प्रति AI बिल्ड "+BUILD_COST+")")+'</p></div>'
+   +'<span class="badge '+(u.credits>=RUN_COST?"ok":"bad")+'">'+(u.credits>=RUN_COST?L("Active","एक्टिव"):L("Credits over — take a plan","क्रेडिट खत्म — प्लान लें"))+'</span></div>'
+   +'<div class="progress" style="margin-top:16px;background:rgba(255,255,255,.18)"><i style="width:'+pct+'%"></i></div>'
+   +'<div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">'
+   +'<button class="btn small" onclick="go(\'billing\')">'+ic("card")+L("Plans — Pro ₹299 · Business ₹999","प्लान — Pro ₹299 · Business ₹999")+'</button>'
+   +'<button class="btn small ghost" onclick="logoutUser()">'+L("Logout","लॉगआउट")+'</button></div></div>';
+  if(u.ledger&&u.ledger.length){
+   h+='<div class="card" style="margin-top:14px"><h3 style="margin-top:0">'+L("Credit history","क्रेडिट इतिहास")+'</h3><div class="grid">'
+    +u.ledger.slice(0,8).map(function(e){
+      return '<div class="listrow"><span class="aicon">'+ic(e.delta>0?"plus":"zap")+'</span><span><b>'+(e.delta>0?"+":"")+e.delta+' · '+esc(e.note||"")+'</b><span>'+fmtTime(e.ts)+' · '+L("Balance","बैलेंस")+' '+e.balance+'</span></span></div>';
+     }).join("")+'</div></div>';
+  }
+ }
+ var pending=S.payRequests.filter(function(r){return r.status==="Pending";});
+ h+='<div class="card" style="margin-top:14px"><h3 style="margin-top:0">'+ic("shield")+' '+L("Owner activation (after payment)","मालिक एक्टिवेशन (पेमेंट के बाद)")+'</h3>'
+  +'<p>'+L("When a customer chooses a plan, the request appears here. Confirm payment privately and tap Activate — plan and credits apply instantly. The customer never sees your number/UPI; you share payment details privately.",
+    "ग्राहक प्लान चुनता है तो यहाँ अनुरोध आता है। पेमेंट निजी तौर पर पुष्टि करके Activate दबाओ — प्लान और क्रेडिट तुरंत मिल जाएंगे। ग्राहक को तुम्हारा नंबर/UPI कभी नहीं दिखता; पेमेंट विवरण तुम निजी तौर पर भेजते हो।")+'</p>';
+ if(!pending.length)h+='<p class="hint">'+L("No pending plan requests right now.","अभी कोई बाकी प्लान अनुरोध नहीं है।")+'</p>';
+ else h+='<div class="grid" style="margin-top:12px">'+pending.map(function(r){
+   return '<div class="listrow"><span class="aicon">'+ic("card")+'</span><span><b>'+esc(r.plan)+' · '+esc(r.price)+' · '+esc(r.code)+'</b><span>'+esc(r.name||"")+' · '+esc(r.email)+' · '+fmtTime(r.created)+'</span></span>'
+    +'<button class="btn small" onclick="ownerActivate(\''+r.id+'\')">'+ic("check")+L("Payment received — Activate","पेमेंट मिला — एक्टिव करें")+'</button>'
+    +'<button class="btn small danger" onclick="ownerReject(\''+r.id+'\')">'+L("Reject","रद्द")+'</button></div>';
+  }).join("")+'</div>';
+ h+='</div></section>';
+ return h;
+}
+function secAutoMode(){
+ var on=autoModeOn();
+ var pending=S.approvals.filter(function(a){return a.status==="Pending";}).length;
+ var h='<section class="sec anchor-sec" id="sec-automode">'+secHead(2,"zap",
+  L("Auto Mode — no approval again and again","ऑटो मोड — बार-बार मंज़ूरी नहीं"),
+  L("Turn Auto Mode on once — agents and automations then work on their own. No approval for every message.",
+    "एक बार ऑटो मोड चालू करो, फिर एजेंट और ऑटोमेशन खुद काम करते हैं — हर संदेश पर मंज़ूरी नहीं देनी पड़ेगी।"));
+ h+='<div class="grid c2">'
+  +'<article class="card" style="'+(!on?"border:2px solid var(--blue)":"")+'"><span class="badge '+(!on?"ok":"grey")+'">'+(!on?L("ON now","अभी चालू"):L("Off","बंद"))+'</span>'
+  +'<h3>'+L("Approval Mode (safe)","मंज़ूरी मोड (सुरक्षित)")+'</h3><p>'+L("Every draft waits in the Approval Inbox. You approve, then send. Best when you want full control. ("+pending+" pending now)",
+    "हर ड्राफ़्ट मंज़ूरी इनबॉक्स में इंतज़ार करता है। आप मंज़ूर करें, फिर भेजें। पूरा नियंत्रण चाहिए तो यह सबसे अच्छा है। (अभी "+pending+" बाकी)")+'</p>'
+  +'<div class="row"><button class="btn small '+(!on?"soft":"")+'" onclick="setAutoMode(\'approval\')">'+L("Use Approval Mode","मंज़ूरी मोड उपयोग करें")+'</button>'
+  +'<button class="btn small ghost" onclick="go(\'outcomes\');setTimeout(function(){scrollToId(\'sec-approvals\')},150)">'+ic("inbox")+L("Approval Inbox","मंज़ूरी इनबॉक्स")+'</button></div></article>'
+  +'<article class="card" style="'+(on?"border:2px solid var(--blue)":"")+'"><span class="badge '+(on?"ok":"grey")+'">'+(on?L("ON now","अभी चालू"):L("Off","बंद"))+'</span>'
+  +'<h3>'+L("Auto Mode (24×7 self-working)","ऑटो मोड (24×7 खुद काम)")+'</h3><p>'+L("No approval, ever. Scheduled agents/workflows run themselves, results save in Runs and auto-approved drafts get ready. Missed runs auto-run when you open METO again.",
+    "कभी मंज़ूरी नहीं। शेड्यूल एजेंट/वर्कफ़्लो खुद चलते हैं, परिणाम रन्स में सेव होते हैं और ऑटो-मंज़ूर ड्राफ़्ट तैयार मिलते हैं। छूटे रन METO फिर खोलने पर खुद चल जाते हैं।")+'</p>'
+  +'<div class="row"><button class="btn small '+(on?"soft":"")+'" onclick="setAutoMode(\'auto\')">'+ic("zap")+L("Turn ON Auto Mode","ऑटो मोड चालू करें")+'</button></div></article></div>'
+  +'<p class="hint" style="margin-top:10px">'+L("Honest limit: a web page cannot send WhatsApp messages by itself (browser rule) — in Auto Mode the draft is auto-approved and ready, one tap to send. With the server connected (section 5) the server can send itself, and auto-send is already real in the METO Android app.",
+    "ईमानदार सीमा: वेब पेज से WhatsApp संदेश खुद नहीं जाता (ब्राउज़र नियम) — ऑटो मोड में ड्राफ़्ट ऑटो-मंज़ूर तैयार मिलता है, एक टैप में भेजें। सर्वर कनेक्ट करने पर (भाग 5) सर्वर खुद भेज सकता है, और METO Android ऐप में ऑटो-भेजना पहले से असली है।")+'</p></section>';
+ return h;
+}
+function secBuilder(){
+ var examples=S.settings.lang==="hi"
+  ?["रोज़ सुबह 9 बजे मेरी दुकान का ऑफ़र WhatsApp संदेश बनाकर भेजो","कोचिंग के लिए फीस रिमाइंडर एजेंट बनाओ, हर सोमवार सुबह 10 बजे चलाओ","Instagram reel ke liye content agent banao","Har hafte Friday shaam 7 baje research report automation banao"]
+  :["Roz subah 9 baje meri dukaan ka offer WhatsApp message banakar bhejo","Coaching ke liye fees reminder agent banao, har Monday subah 10 baje chalao","Instagram reel ke liye content agent banao","Har hafte Friday shaam 7 baje research report automation banao"];
+ var h='<section class="sec anchor-sec" id="sec-builder">'+secHead(3,"spark",
+  L("AI Builder — speak and build agents/automations","AI बिल्डर — बोलकर एजेंट/ऑटोमेशन बनाओ"),
+  L("Just speak or type what work you want and when — METO builds a real agent or automation, with schedule. With a Gemini key the AI understands you; without a key the smart local builder still works.",
+    "बस बोलो या लिखो क्या काम चाहिए, कब चाहिए — METO असली एजेंट या ऑटोमेशन बना देगा, शेड्यूल के साथ। Gemini कुंजी है तो AI समझेगा, बिना कुंजी भी स्मार्ट लोकल बिल्डर काम करेगा।"));
+ h+='<div class="card" style="border:2px solid var(--blue)">'
+  +TA(L("What should METO build? (speak or type)","क्या बनाना है? (बोलकर या लिखकर)"),"builderText",
+     L("e.g. Roz subah 9 baje coaching fees reminder WhatsApp par bhejo","जैसे: रोज़ सुबह 9 बजे कोचिंग फीस रिमाइंडर WhatsApp पर भेजो"))
+  +'<div class="chips" style="margin:0 0 14px">'+examples.map(function(x){
+     return '<button class="chip" onclick="builderExample(this.textContent)">'+esc(x)+'</button>';
+    }).join("")+'</div>'
+  +'<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" style="flex:2;min-width:180px" id="builderBtn" onclick="buildFromText()">'+ic("spark")+L("Build it for me","मेरे लिए बनाओ")+'</button>'
+  +'<button class="btn ghost" style="flex:1;min-width:140px" id="builderMicBtn" onclick="builderMic()">'+ic("mic")+L("Speak","बोलिए")+'</button></div>'
+  +'<p class="hint">'+(curUser()
+     ?L("AI build cost: "+BUILD_COST+" credits. Balance: "+curUser().credits+" credits.","AI बिल्ड लागत: "+BUILD_COST+" क्रेडिट। बैलेंस: "+curUser().credits+" क्रेडिट।")
+     :L("Guest mode: building is free. Login to use the credits system.","गेस्ट मोड: बनाना फ़्री है। लॉगिन करने पर क्रेडिट सिस्टम चलेगा।"))
+  +' '+(S.settings.geminiKey?L("Gemini AI connected — the builder will understand with AI.","Gemini AI कनेक्ट है — बिल्डर AI से समझेगा।"):L("Local builder mode — add a free Gemini key in Settings to make it smarter.","लोकल बिल्डर मोड — सेटिंग्स में मुफ़्त Gemini कुंजी डालने पर और स्मार्ट होगा।"))+'</p>'
+  +'<div id="builderOut"></div>';
+ if(lastBuild){
+  h+='<div class="output light" style="margin-top:14px"><b>'+esc(lastBuild.name)+'</b> · '
+   +(lastBuild.kind==="workflow"?L("Automation","ऑटोमेशन"):L("Agent","एजेंट"))
+   +(lastBuild.sched?"<br>"+L("Schedule: ","शेड्यूल: ")+esc(lastBuild.sched):"")
+   +'<div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn small" onclick="openBuilt()">'+ic("play")+(lastBuild.kind==="workflow"?L("Open in Studio","स्टूडियो में खोलें"):L("Run this agent","यह एजेंट चलाएं"))+'</button>'
+   +'<button class="btn small ghost" onclick="scrollToId(\'sec-schedules\')">'+ic("clock")+L("See schedules","शेड्यूल देखें")+'</button></div></div>';
+ }
+ h+='</div></section>';
+ return h;
+}
+function secSchedules(){
+ var missed=missedSchedules();
+ var agentOpts=S.agents.length?S.agents.map(function(a){return [a.id,a.name];}):[["",L("No agents yet — build one above","अभी एजेंट नहीं — ऊपर बनाओ")]];
+ var wfOpts=S.workflows.length?S.workflows.map(function(w){return [w.id,w.name];}):[["",L("No workflows yet — save one in Studio","अभी वर्कफ़्लो नहीं — स्टूडियो में सेव करो")]];
+ var h='<section class="sec anchor-sec" id="sec-schedules">'+secHead(4,"clock",
+  L("Schedule — daily / weekly, runs itself","शेड्यूल — रोज़ / साप्ताहिक, खुद चलेगा"),
+  L("Give an agent or workflow a time — daily or weekly. While the page is open it runs itself at the exact time with a notification. With the server connected, the server runs it even when the page is closed.",
+    "एजेंट या वर्कफ़्लो को समय दो — रोज़ या साप्ताहिक। पेज खुला है तो ठीक समय पर खुद चलेगा, सूचना मिलेगी। सर्वर कनेक्ट है तो पेज बंद होने पर भी सर्वर चलाएगा।"));
+ if(missed.length){
+  h+='<div class="card" style="border:2px solid var(--blue);margin-bottom:14px"><span class="badge bad">'+missed.length+' '+L("missed while page was closed","पेज बंद रहने पर छूट गए")+'</span>'
+   +'<h3>'+L("Missed runs are waiting","छूटे रन इंतज़ार कर रहे हैं")+'</h3><p>'+missed.map(function(sc){return esc(schedTitle(sc))+" ("+esc(schedWhenLabel(sc))+")";}).join(" · ")+'</p>'
+   +'<div class="row"><button class="btn small" onclick="runAllMissed()">'+ic("play")+L("Run all now","सब अभी चलाओ")+'</button>'
+   +'<button class="btn small ghost" onclick="dismissMissed()">'+L("Dismiss","हटाओ")+'</button>'
+   +(autoModeOn()?"":'<button class="btn small soft" onclick="setAutoMode(\'auto\')">'+ic("zap")+L("Turn on Auto Mode — then it runs itself","ऑटो मोड चालू करो — फिर खुद चलेगा")+'</button>')
+   +'</div></div>';
+ }
+ h+='<div class="card"><div class="frow c3">'
+  +'<div class="field"><label>'+L("What will run?","क्या चलेगा?")+'</label><select id="schKind" onchange="schedFormToggle()"><option value="agent">'+L("Agent","एजेंट")+'</option><option value="workflow">'+L("Workflow / Automation","वर्कफ़्लो / ऑटोमेशन")+'</option></select></div>'
+  +'<div id="schAgentWrap">'+SEL(L("Agent","एजेंट"),"schAgent2",agentOpts,agentOpts[0][0])+'</div>'
+  +'<div id="schWfWrap" style="display:none">'+SEL(L("Workflow","वर्कफ़्लो"),"schWf",wfOpts,wfOpts[0][0])+'</div>'
+  +'<div class="field"><label>'+L("When will it run?","कब चलेगा?")+'</label><select id="schFreq" onchange="schedFormToggle()"><option value="daily">'+L("Daily","रोज़")+'</option><option value="weekly">'+L("Weekly","साप्ताहिक")+'</option></select></div>'
+  +F(L("Time","समय"),"schTime2","time","","09:00")
+  +F(L("WhatsApp number (for draft, optional)","WhatsApp नंबर (ड्राफ़्ट के लिए, वैकल्पिक)"),"schPhone","tel","98XXXXXXXX")
+  +'</div>'
+  +'<div id="schDaysWrap" style="display:none"><div class="field"><label>'+L("Which days?","कौन से दिन?")+'</label><div class="chips" style="margin:0">'
+  +[1,2,3,4,5,6,0].map(function(d){
+     return '<button class="chip'+(schedDays.indexOf(d)>-1?" on":"")+'" onclick="toggleSchedDay('+d+')">'+dayName(d)+'</button>';
+    }).join("")+'</div></div></div>'
+  +'<div id="schTaskWrap">'+TA(L("Agent task","एजेंट का काम"),"schTask2",L("e.g. Aaj ka offer message banao, price ke saath","जैसे: आज का ऑफ़र संदेश बनाओ, कीमत के साथ"))+'</div>'
+  +'<button class="btn" onclick="addAutoSchedule()">'+ic("clock")+L("Set schedule","शेड्यूल तय करो")+'</button>'
+  +'<button class="btn ghost" style="margin-left:8px" onclick="askNotify()">'+ic("bell")+L("Turn on notifications","सूचनाएं चालू करो")+'</button>'
+  +'<p class="hint">'+L("Allow notifications and you will get a lockscreen alert when work runs (Android Chrome). Page fully closed = browser stops runs; for that, use the server (section 5) or the METO Android app.",
+    "सूचना अनुमति दोगे तो लॉकस्क्रीन पर भी अलर्ट आएगा जब काम चलेगा (Android Chrome)। पेज बंद = ब्राउज़र रन रोक देता है; उसके लिए सर्वर (भाग 5) या METO Android ऐप है।")+'</p></div>';
+ h+='<div style="margin-top:16px"><div class="sec-head"><h2>'+L("Your schedules","आपके शेड्यूल")+' ('+S.schedules.length+')</h2></div>';
+ if(!S.schedules.length){
+  h+='<div class="empty"><b>'+L("No schedules yet","अभी शेड्यूल नहीं")+'</b>'+L("Tell the AI Builder above: \"Roz subah 9 baje offer bhejo\" — the schedule builds itself. Or set it manually here.",
+    "ऊपर AI बिल्डर को बोलो: \"रोज़ सुबह 9 बजे ऑफ़र भेजो\" — शेड्यूल खुद बन जाएगा। या यहाँ मैन्युअल तय करो।")+'</div>';
+ }else{
+  h+='<div class="grid">'+S.schedules.map(function(sc){
+   var next=nextSchedRun(sc);
+   return '<div class="listrow"><span class="aicon">'+ic(sc.kind==="workflow"?"flow":"bot")+'</span>'
+    +'<span style="flex:1;min-width:170px"><b>'+esc(schedTitle(sc))+'</b><span>'+esc(schedWhenLabel(sc))+(sc.task?" · "+esc(String(sc.task).slice(0,70)):"")+'</span>'
+    +'<span>'+(sc.active?L("Next run: ","अगला रन: ")+fmtTime(next.getTime()):L("Paused","रुका हुआ"))+'</span></span>'
+    +'<span class="badge '+(sc.active?"ok":"grey")+'">'+(sc.active?L("Active","एक्टिव"):L("Paused","रुका"))+'</span>'
+    +'<button class="btn small" onclick="runScheduleNow(\''+sc.id+'\')">'+ic("play")+L("Run now","अभी चलाओ")+'</button>'
+    +'<button class="btn small soft" onclick="toggleAutoSchedule(\''+sc.id+'\')">'+(sc.active?L("Pause","रोकें"):L("Start","शुरू"))+'</button>'
+    +'<button class="btn small danger" aria-label="Delete" onclick="delAutoSchedule(\''+sc.id+'\')">'+ic("trash")+'</button></div>';
+  }).join("")+'</div>';
+ }
+ h+='</div></section>';
+ return h;
+}
+function secServer(){
+ var base=serverBase();
+ var status=S.auto.serverStatus;
+ var h='<section class="sec anchor-sec" id="sec-server">'+secHead(5,"globe",
+  L("Free 24×7 Server — Cloudflare connect","फ़्री 24×7 सर्वर — Cloudflare कनेक्ट"),
+  L("For real 24×7, connect a free Cloudflare Worker server (₹0). Page closed, phone locked — the server still works on schedule. Paste the URL here, tap Test, tap Sync. Done.",
+    "असली 24×7 के लिए फ़्री Cloudflare Worker सर्वर लगाओ (₹0)। पेज बंद, फ़ोन लॉक — सर्वर शेड्यूल पर खुद काम करेगा। URL यहाँ पेस्ट करो, टेस्ट दबाओ, सिंक दबाओ। बस।"));
+ h+='<div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px">'
+  +'<span class="badge '+(base?(status==="ok"?"ok":status==="error"?"bad":"grey"):"grey")+'">'
+  +(base?(status==="ok"?L("Server connected","सर्वर कनेक्ट है"):status==="error"?L("Connection error — test again","कनेक्शन त्रुटि — फिर टेस्ट करें"):L("URL saved — test pending","URL सेव — टेस्ट बाकी")):L("Server not connected yet","सर्वर अभी कनेक्ट नहीं"))
+  +'</span>'
+  +(S.auto.lastSync?'<span class="hint" style="margin:0">'+L("Last sync: ","आखिरी सिंक: ")+fmtTime(S.auto.lastSync)+'</span>':"")
+  +'</div><div class="frow c2">'
+  +F(L("Server URL (Cloudflare Worker)","सर्वर URL (Cloudflare Worker)"),"srvUrl","url","https://meto.yourname.workers.dev",S.auto.serverUrl)
+  +F(L("Server key (optional, if you set one)","सर्वर कुंजी (वैकल्पिक, अगर सेट की हो)"),"srvKey","password","",S.auto.serverKey)
+  +'</div><div style="display:flex;gap:8px;flex-wrap:wrap">'
+  +'<button class="btn" onclick="saveServer()">'+ic("check")+L("Save server","सर्वर सेव करो")+'</button>'
+  +'<button class="btn ghost" onclick="testServer()">'+ic("zap")+L("Test connection","कनेक्शन टेस्ट")+'</button>'
+  +'<button class="btn ghost" onclick="syncServer(false)">'+ic("repeat")+L("Sync agents + schedules","एजेंट + शेड्यूल सिंक")+'</button>'
+  +'<button class="btn soft" onclick="copyWorkerCode(this)">'+ic("copy")+L("Copy free Worker code","फ़्री Worker कोड कॉपी")+'</button></div>'
+  +'<div id="srvOut"></div>'
+  +'<div class="output light" style="margin-top:14px">'+esc(L(
+   "Free server steps (5 minutes, ₹0):\n1. Create a free account at dash.cloudflare.com\n2. Workers & Pages → Create Worker → name it (meto) → Deploy\n3. Edit code → remove old code → paste the METO Worker code above → Deploy\n4. Worker Settings → Triggers → add Cron Trigger: * * * * * (checks every minute)\n5. Optional: create a KV namespace, binding name METO_KV (schedules stay saved)\n6. Optional secret: GEMINI_KEY (for AI answers)\n7. Copy the Worker URL, paste above → Save → Test → Sync\n\nThen, page closed or phone locked, the server works on time. Sending WhatsApp itself needs a WhatsApp Cloud API token secret — without it, results save on the server and show when you open METO.",
+   "फ़्री सर्वर बनाने के चरण (5 मिनट, ₹0):\n1. dash.cloudflare.com पर फ़्री अकाउंट बनाओ\n2. Workers & Pages → Create Worker → नाम दो (meto) → Deploy\n3. Edit code → पुराना कोड हटाओ → ऊपर वाला METO Worker कोड पेस्ट करो → Deploy\n4. Worker Settings → Triggers → Cron Trigger जोड़ो: * * * * * (हर मिनट जांच)\n5. वैकल्पिक: KV namespace बनाओ, बाइंडिंग नाम METO_KV दो (शेड्यूल सेव रहेंगे)\n6. वैकल्पिक सीक्रेट: GEMINI_KEY (AI जवाब के लिए)\n7. Worker का URL कॉपी करके ऊपर पेस्ट करो → Save → Test → Sync\n\nफिर पेज बंद हो या फ़ोन लॉक, सर्वर समय पर काम करेगा। WhatsApp खुद भेजने के लिए WhatsApp Cloud API टोकन सीक्रेट में लगेगा — बिना उसके परिणाम सर्वर पर सेव होगा और METO खोलने पर दिखेगा।"))
+  +'</div></div></section>';
+ return h;
+}
+function secPhone(){
+ var notif=("Notification" in window)?Notification.permission:"unsupported";
+ var h='<section class="sec anchor-sec" id="sec-phone">'+secHead(6,"bell",
+  L("Phone, lockscreen & apps — the honest truth","फ़ोन, लॉकस्क्रीन और ऐप्स — सच क्या है"),
+  L("No lies: a web page cannot control other apps on your phone. What is real, and what needs the app/server — clearly.",
+    "कोई झूठ नहीं: वेब पेज फ़ोन के दूसरे ऐप्स को कंट्रोल नहीं कर सकता। क्या असली है, क्या ऐप/सर्वर से होगा — साफ़-साफ़।"));
+ h+='<div class="grid c2">'
+  +'<article class="card"><span class="aicon">'+ic("check")+'</span><h3>'+L("Page open = everything runs itself","पेज खुला = सब खुद चलेगा")+'</h3><p>'
+  +L("At schedule time the agent/workflow runs itself, the result saves, and a notification arrives. In Auto Mode, no approval either. It works even in another open tab.",
+     "शेड्यूल समय पर एजेंट/वर्कफ़्लो खुद चलेगा, परिणाम सेव होगा, सूचना आएगी। ऑटो मोड में मंज़ूरी भी नहीं लगेगी। दूसरा टैब खुला हो तब भी चलेगा।")+'</p></article>'
+  +'<article class="card"><span class="aicon">'+ic("bell")+'</span><h3>'+L("Lockscreen notification","लॉकस्क्रीन सूचना")+'</h3><p>'
+  +L("Notification permission: ","सूचना अनुमति: ")+'<b>'+esc(notif)+'</b>. '
+  +L("Allow it and a lockscreen alert arrives when work completes (Android Chrome). Fully closing the page stops browser work — this is every website's limit.",
+     "अनुमति दोगे तो काम पूरा होने पर लॉकस्क्रीन पर अलर्ट आएगा (Android Chrome)। पेज पूरी तरह बंद करने पर ब्राउज़र काम रोक देता है — यह हर वेबसाइट की सीमा है।")
+  +'</p><div class="row"><button class="btn small" onclick="askNotify()">'+ic("bell")+L("Turn on notifications","सूचनाएं चालू करो")+'</button></div></article>'
+  +'<article class="card"><span class="aicon">'+ic("home")+'</span><h3>'+L("METO like an app on your home screen","होम स्क्रीन पर METO ऐप जैसा")+'</h3><p>'
+  +L("Chrome menu (⋮) → Add to Home screen. The METO icon lands on your phone and opens in one tap — app-like feel, no install.",
+     "Chrome मेनू (⋮) → Add to Home screen। METO आइकन फ़ोन पर आ जाएगा, एक टैप में खुलेगा — ऐप जैसा अनुभव, बिना इंस्टॉल के।")+'</p></article>'
+  +'<article class="card"><span class="aicon">'+ic("msg")+'</span><h3>'+L("Phone app control + auto-send = METO Android app","फ़ोन ऐप्स कंट्रोल + ऑटो-भेजना = METO Android ऐप")+'</h3><p>'
+  +L("Sending WhatsApp itself, running on lockscreen, working inside phone apps — the web cannot do this; the METO Android app can (auto-send is already really tested on your phone). Web = build + schedule + credits; App = real sending on the phone.",
+     "WhatsApp खुद भेजना, लॉकस्क्रीन पर चलना, फ़ोन ऐप्स में काम — यह वेब से नहीं होता, METO Android ऐप से होता है (तुम्हारे फ़ोन पर ऑटो-भेजना असली टेस्ट हो चुका है)। वेब = बनाना + शेड्यूल + क्रेडिट; ऐप = फ़ोन पर असली भेजना।")+'</p></article>'
+  +'<article class="card"><span class="aicon">'+ic("globe")+'</span><h3>'+L("Page closed + phone locked = free server","पेज बंद + फ़ोन लॉक = फ़्री सर्वर")+'</h3><p>'
+  +L("Connect the free Cloudflare server (section 5) and schedules run on the server — page closed or phone locked makes no difference. This is real 24×7, at ₹0.",
+     "Cloudflare फ़्री सर्वर (भाग 5) कनेक्ट करने पर शेड्यूल सर्वर पर चलेगा — पेज बंद हो, फ़ोन लॉक हो, फ़र्क नहीं पड़ेगा। यही असली 24×7 है, ₹0 में।")
+  +'</p><div class="row"><button class="btn small" onclick="scrollToId(\'sec-server\')">'+ic("globe")+L("Connect the server","सर्वर कनेक्ट करो")+'</button></div></article>'
+  +'<article class="card"><span class="aicon">'+ic("shield")+'</span><h3>'+L("Your number/UPI stays private","तुम्हारा नंबर/UPI निजी")+'</h3><p>'
+  +L("Plan requests, wallet drafts, client portal — nowhere does the customer see the owner's phone number or UPI ID. You share payment details privately, then tap Activate here.",
+     "प्लान अनुरोध, वॉलेट ड्राफ़्ट, क्लाइंट पोर्टल — कहीं भी मालिक का फ़ोन नंबर या UPI ID ग्राहक को नहीं दिखता। पेमेंट विवरण तुम निजी तौर पर भेजते हो, फिर यहाँ Activate दबाते हो।")+'</p></article>'
+  +'</div></section>';
+ return h;
+}
+function pageAuto(){
+ var u=curUser();
+ var activeSched=S.schedules.filter(function(sc){return sc.active;}).length;
+ var h='<div class="page"><section class="hero"><span class="badge">'+ic("zap")+' '+L("24×7 Auto Center","24×7 ऑटो सेंटर")+'</span>'
+  +'<h1 style="margin-top:12px">'+L("Agents work on their own. <span>You just see results.</span>","एजेंट खुद काम करें। <span>तुम सिर्फ़ परिणाम देखो।</span>")+'</h1>'
+  +'<p>'+L("Login + credits, Auto Mode (no approval), daily/weekly schedules, speak-to-build AI builder, and free Cloudflare server connect — a real n8n-like system, in Hindi and English, starting at ₹0.",
+    "लॉगिन + क्रेडिट, ऑटो मोड (बिना मंज़ूरी), रोज़/साप्ताहिक शेड्यूल, बोलकर AI बिल्डर, और फ़्री Cloudflare सर्वर कनेक्ट — n8n जैसा असली सिस्टम, हिंदी में, ₹0 से शुरू।")+'</p>'
+  +'<div class="chips">'
+  +[["sec-account",L("1 Account + Credits","1 अकाउंट + क्रेडिट")],["sec-automode",L("2 Auto Mode","2 ऑटो मोड")],
+    ["sec-builder",L("3 AI Builder","3 AI बिल्डर")],["sec-schedules",L("4 Schedule","4 शेड्यूल")],
+    ["sec-server",L("5 Free Server","5 फ़्री सर्वर")],["sec-phone",L("6 Phone/Lockscreen","6 फ़ोन/लॉकस्क्रीन")]]
+   .map(function(c){return '<button class="chip" onclick="scrollToId(\''+c[0]+'\')">'+c[1]+'</button>';}).join("")
+  +'</div></section>';
+ h+='<div class="stats">'
+  +[[u?u.credits:L("Guest","गेस्ट"),u?L("Credits · "+u.plan,"क्रेडिट · "+u.plan):L("Login = 100 free credits","लॉगिन = 100 फ़्री क्रेडिट"),"zap"],
+    [autoModeOn()?L("AUTO ON","ऑटो चालू"):L("Approval","मंज़ूरी"),L("Approval mode","मंज़ूरी मोड"),"check"],
+    [activeSched,L("Active schedules","एक्टिव शेड्यूल"),"clock"],
+    [serverBase()?(S.auto.serverStatus==="ok"?L("Connected","कनेक्ट"):L("Saved","सेव")):L("Not yet","अभी नहीं"),L("Free 24×7 server","फ़्री 24×7 सर्वर"),"globe"]]
+   .map(function(s){return '<div class="stat"><span class="ic">'+ic(s[2])+'</span><b>'+s[0]+'</b><span>'+s[1]+'</span></div>';}).join("")
+  +'</div>';
+ h+=secAccount()+secAutoMode()+secBuilder()+secSchedules()+secServer()+secPhone();
+ return h+'</div>';
+}
+setTimeout(function(){try{checkMissedOnLoad();}catch(e){}},1800);
+
+
 /* ============ render ============ */
 function render(){
  document.documentElement.lang=S.settings.lang==="hi"?"hi":"en";document.body.classList.toggle("dark",!!S.settings.dark);
  renderChrome();
- var pages={home:pageHome,outcomes:pageOutcomes,growth:pageGrowth,compare:pageCompare,agents:pageAgents,create:pageCreate,templates:pageTemplates,teams:pageTeams,studio:pageStudio,runs:pageRuns,integrations:pageIntegrations,knowledge:pageKnowledge,analytics:pageAnalytics,usage:pageUsage,billing:pageBilling,settings:pageSettings,help:pageHelp,tools:pageTools};
+ var pages={home:pageHome,auto:pageAuto,outcomes:pageOutcomes,growth:pageGrowth,compare:pageCompare,agents:pageAgents,create:pageCreate,templates:pageTemplates,teams:pageTeams,studio:pageStudio,runs:pageRuns,integrations:pageIntegrations,knowledge:pageKnowledge,analytics:pageAnalytics,usage:pageUsage,billing:pageBilling,settings:pageSettings,help:pageHelp,tools:pageTools};
  var fn=pages[page]||pageHome;
  document.getElementById("view").innerHTML=fn();
 }
