@@ -305,6 +305,133 @@ body.dark .clockcell{background:#0D1E38}
 .creditbtn svg{width:18px;height:18px}
 @media(max-width:640px){.topbar{gap:6px}.logo small{display:none}.logo b{font-size:17px}.logo svg{width:34px;height:34px}.iconbtn{width:38px;height:38px;border-radius:12px}.langbtn{height:38px;padding:0 9px}.creditbtn{height:38px;padding:0 9px;font-size:13px}.voicebtn{height:38px;padding:0 11px;font-size:0;gap:0}}
 @media(max-width:480px){.logo b{display:none}.logo{gap:0}}
+
+/* ===== METO Premium motion layer (solid blue/white, no gradients) ===== */
+:root{--blue2:#0B4FD6;--sky:#DBEAFE;--ease:cubic-bezier(.22,1,.36,1)}
+::selection{background:var(--blue);color:#fff}
+html{scroll-padding-top:18px}
+body{background:var(--light2)}
+#view{animation:viewIn .45s var(--ease) both}
+@keyframes viewIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* scroll reveal */
+.rv.in{animation:rvIn .5s var(--ease) both}
+@keyframes rvIn{from{opacity:0;transform:translateY(28px) scale(.99)}to{opacity:1;transform:none}}
+html,body{overflow-x:clip}
+.ticker{max-width:100%}
+/* cards & buttons */
+.card,.stat,.toolcard,.listrow{transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s}
+.card:hover,.stat:hover,.toolcard:hover{transform:translateY(-5px);box-shadow:var(--sh2);border-color:#93C5FD}
+.btn{transition:transform .22s var(--ease),box-shadow .22s,background .22s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(37,99,235,.28)}
+.btn:active{transform:scale(.96)}
+.btn svg,.chip svg,.navitem svg,.tab svg,.iconbtn svg{transition:transform .3s var(--ease)}
+.btn:hover svg{transform:translateX(2px) scale(1.08)}
+.chip{transition:transform .25s var(--ease),border-color .25s,background .25s,color .25s}
+.chip:hover{transform:translateY(-2px);border-color:var(--blue);color:var(--blue);background:var(--light)}
+/* animated icons */
+.aicon{transition:transform .35s var(--ease),background .35s,color .35s}
+.card:hover .aicon,.toolcard:hover .aicon,.listrow:hover .aicon{transform:rotate(-6deg) scale(1.1);background:var(--blue);color:#fff}
+.aicon svg{animation:iconBob 3.2s ease-in-out infinite}
+@keyframes iconBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+.navitem{transition:transform .25s var(--ease),background .25s,color .25s}
+.navitem:hover{transform:translateX(4px)}
+.navitem:hover svg,.tab:hover svg{transform:scale(1.18) rotate(-5deg)}
+.tab{position:relative}
+.tab.on svg{animation:tabPop .45s var(--ease)}
+@keyframes tabPop{0%{transform:scale(.7)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+.bottomtabs{backdrop-filter:blur(14px);background:rgba(255,255,255,.88);box-shadow:0 -10px 34px rgba(15,30,61,.12)}
+body.dark .bottomtabs{background:rgba(16,35,63,.9)}
+.iconbtn:hover svg{animation:bellSwing .6s ease}
+@keyframes bellSwing{0%,100%{transform:rotate(0)}25%{transform:rotate(14deg)}55%{transform:rotate(-11deg)}80%{transform:rotate(6deg)}}
+.logo svg,.side-logo svg{transition:transform .5s var(--ease)}
+.logo:hover svg,.side-logo:hover svg{transform:rotate(-8deg) scale(1.07)}
+/* hero orbit decoration */
+.hero{box-shadow:var(--sh)}
+.hero:before{content:"";position:absolute;right:-46px;bottom:-86px;width:190px;height:190px;border:2px dashed #BFDBFE;border-radius:50%;animation:spinSlow 26s linear infinite;pointer-events:none}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.hero h1 span{color:var(--blue)}
+.badge svg{animation:zapPulse 1.8s ease-in-out infinite}
+@keyframes zapPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}
+/* live dot + ticker */
+.livedot{width:9px;height:9px;border-radius:50%;background:#16A34A;display:inline-block;flex:none;animation:livePulse 1.6s ease-out infinite}
+.livedot.off{background:#94A3B8;animation:none}
+@keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(22,163,74,.45)}100%{box-shadow:0 0 0 9px rgba(22,163,74,0)}}
+.ticker{overflow:hidden;background:var(--blue);color:#fff;border-radius:16px;margin-top:16px;box-shadow:var(--sh)}
+.ticker-track{display:flex;gap:0;width:max-content;animation:tickerMove 26s linear infinite;padding:11px 0}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-track span{display:inline-flex;align-items:center;gap:8px;padding:0 22px;font-weight:800;font-size:13.5px;white-space:nowrap}
+.ticker-track svg{width:16px;height:16px}
+@keyframes tickerMove{to{transform:translateX(-50%)}}
+/* pipeline */
+.pipe{display:flex;align-items:stretch;gap:0;margin-top:20px;flex-wrap:wrap}
+.pipe-node{flex:1;min-width:118px;background:var(--white);border:1.5px solid var(--line);border-radius:18px;padding:16px 12px;text-align:center;position:relative;z-index:1;transition:transform .3s var(--ease),border-color .3s}
+.pipe-node:hover{transform:translateY(-5px);border-color:var(--blue)}
+.pipe-node .aicon{margin:0 auto 9px}
+.pipe-node b{display:block;font-size:14px}
+.pipe-node small{color:var(--mut);font-size:12px;line-height:1.45;display:block;margin-top:3px}
+.pipe-link{align-self:center;width:34px;flex:none;display:grid;place-items:center;color:var(--blue)}
+.pipe-link svg{width:34px;height:14px}
+.pipe-link path{stroke-dasharray:5 5;animation:dashMove 1s linear infinite}
+@keyframes dashMove{to{stroke-dashoffset:-10}}
+@media(max-width:640px){.pipe{flex-direction:column}.pipe-link{transform:rotate(90deg);margin:2px auto}}
+/* channel cards */
+.chan{position:relative;overflow:hidden}
+.chan:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--blue);transform:scaleY(0);transform-origin:top;transition:transform .45s var(--ease)}
+.chan:hover:before{transform:scaleY(1)}
+.chan .chan-top{display:flex;gap:12px;align-items:flex-start}
+.chan .chan-top h3{margin:2px 0 4px}
+.chan .spacer{flex:1}
+.rsteps{margin:12px 0 0;padding-left:20px;color:var(--mut);font-size:13.5px;line-height:1.75}
+.rsteps b{color:var(--ink)}
+.kv{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;word-break:break-all}
+.notice{background:var(--light);border:1px solid var(--line);border-radius:14px;padding:13px 15px;font-size:13.5px;line-height:1.65;margin-top:12px}
+.notice.warn{background:#FFF7ED;border-color:#FED7AA;color:#7C2D12}
+body.dark .notice.warn{background:#3A2410;color:#FED7AA;border-color:#7C4A1E}
+.qrwrap{display:grid;place-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px}
+.qrwrap img,.qrwrap canvas{max-width:210px;width:100%;height:auto}
+/* always-on chat */
+.chatfab{position:fixed;right:16px;bottom:calc(106px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:90;width:60px;height:60px;border-radius:20px;border:none;background:var(--blue);color:#fff;display:grid;place-items:center;box-shadow:0 16px 36px rgba(37,99,235,.4);transition:transform .3s var(--ease)}
+.chatfab:hover{transform:translateY(-4px) rotate(-4deg)}
+.chatfab:active{transform:scale(.92)}
+.chatfab svg{width:27px;height:27px;animation:iconBob 2.6s ease-in-out infinite}
+.chatfab:after{content:"";position:absolute;inset:-5px;border-radius:24px;border:2px solid rgba(37,99,235,.5);animation:fabRing 2s ease-out infinite;pointer-events:none}
+@keyframes fabRing{0%{transform:scale(.92);opacity:1}100%{transform:scale(1.18);opacity:0}}
+.chatfab .livedot{position:absolute;top:8px;right:8px;border:2px solid #fff}
+@media(min-width:1100px){.chatfab{bottom:28px;right:28px}}
+.chatpanel{position:fixed;right:14px;left:14px;bottom:calc(176px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:91;background:var(--white);border:1px solid var(--line);border-radius:24px;box-shadow:var(--sh2);display:none;flex-direction:column;max-height:min(620px,72vh);overflow:hidden}
+.chatpanel.open{display:flex;animation:panelIn .4s var(--ease) both}
+@keyframes panelIn{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+@media(min-width:700px){.chatpanel{left:auto;width:420px;right:28px}}
+@media(min-width:1100px){.chatpanel{bottom:100px}}
+.chathead{display:flex;align-items:center;gap:11px;padding:15px 16px;border-bottom:1px solid var(--line);background:var(--light2)}
+.chathead b{font-family:Sora,system-ui,sans-serif}
+.chathead small{color:var(--mut);display:flex;gap:6px;align-items:center;font-size:12px}
+.chatbody{padding:14px;overflow:auto;display:flex;flex-direction:column;gap:9px;flex:1;min-height:180px}
+.bubble{max-width:86%;padding:11px 14px;border-radius:17px;font-size:14px;line-height:1.6;white-space:pre-wrap;word-break:break-word;animation:bubbleIn .35s var(--ease) both}
+@keyframes bubbleIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.bubble.me{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:6px}
+.bubble.bot{align-self:flex-start;background:var(--light);color:var(--ink);border-bottom-left-radius:6px}
+.bubble a{color:inherit;font-weight:800}
+.typing{display:inline-flex;gap:5px;align-items:center}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--blue);animation:typeDot 1s ease-in-out infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes typeDot{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-5px);opacity:1}}
+.chatquick{display:flex;gap:7px;flex-wrap:wrap;padding:0 14px 10px}
+.chatquick .chip{margin:0}
+.chatfoot{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.chatfoot input{flex:1;border:1.5px solid var(--line);border-radius:14px;padding:12px 13px;font-size:15px;background:var(--white);color:var(--ink);min-width:0}
+.chatfoot input:focus{outline:none;border-color:var(--blue)}
+/* modal + toast motion */
+.modal-bg.open .modal{animation:panelIn .38s var(--ease) both}
+.toast{transition:transform .35s var(--ease),opacity .35s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(37,99,235,.14);outline:none;transition:box-shadow .25s,border-color .25s}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+ .rv{opacity:1;transform:none}
+ html{scroll-behavior:auto}
+}
+
 </style>
 </head>
 <body>
@@ -388,12 +515,12 @@ function ic(n){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor
 function logoSVG(s){s=s||42;return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,3 91,26.5 91,73.5 50,97 9,73.5 9,26.5" fill="#2563EB"/><path d="M28 70V32l22 20 22-20v38" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="76" r="4" fill="#fff"/></svg>';}
 /* ============ i18n ============ */
 var STR={
-en:{auto:"24×7 Auto Center",autoP:"Server login, credits, plans, Auto Mode, schedules, AI builder, secure server and scheduled results.",growth:"Growth Center",tools:"Power Tools",studioShort:"Studio",home:"Home",outcomes:"Outcome Center",outcomesShort:"Outcomes",compare:"METO vs Others",agents:"Agents",create:"Create Agent",templates:"Templates",teams:"Agent Teams",studio:"Automation Studio",workflows:"Workflows",runs:"Runs",integrations:"Integrations",knowledge:"Knowledge",analytics:"Analytics",usage:"Usage & Credits",billing:"Billing & Plans",settings:"Settings",help:"Help",more:"More",voice:"Voice",workspace:"WORKSPACE",automation:"AUTOMATION",resources:"RESOURCES",account:"ACCOUNT",
+en:{real:"Real Agents",auto:"24×7 Auto Center",autoP:"Server login, credits, plans, Auto Mode, schedules, AI builder, secure server and scheduled results.",growth:"Growth Center",tools:"Power Tools",studioShort:"Studio",home:"Home",outcomes:"Outcome Center",outcomesShort:"Outcomes",compare:"METO vs Others",agents:"Agents",create:"Create Agent",templates:"Templates",teams:"Agent Teams",studio:"Automation Studio",workflows:"Workflows",runs:"Runs",integrations:"Integrations",knowledge:"Knowledge",analytics:"Analytics",usage:"Usage & Credits",billing:"Billing & Plans",settings:"Settings",help:"Help",more:"More",voice:"Voice",workspace:"WORKSPACE",automation:"AUTOMATION",resources:"RESOURCES",account:"ACCOUNT",
 heroT:'Your AI workforce is <span>ready.</span>',heroP:"Build intelligent agents. Automate repetitive work. Focus on growth. Everything you create is saved on this device and can be exported anytime.",
 cmdPh:"What should METO do?",run:"Run",totalAgents:"Total Agents",activeAgents:"Active Agents",completed:"Completed Runs",workflowsN:"Workflows",success:"Success Rate",quick:"Quick actions",recent:"Recent activity",noRuns:"No runs yet",noRunsP:"Run an agent or a workflow and its real result will appear here with full logs.",
 myAgents:"My Agents",myAgentsP:"Your agents and their sub-agent teams. Run them anytime.",searchAgents:"Search agents...",noAgents:"No agents yet",noAgentsP:"Install a ready template below or create your own agent in one minute.",install:"Install",installed:"Installed",templatesP:"24 ready agents. Install creates a real, editable agent in your workspace.",all:"All",
 teamsP:"Specialist agents working one after another on the same task, sharing context.",studioP:"Build a real workflow: trigger, AI, WhatsApp draft, HTTP, logic and output — then run it with live logs.",runsP:"Every agent, team and workflow execution, with status, duration and result.",intP:"Honest status for every connection. Nothing here pretends to be connected when it is not.",knowP:"Save notes and business facts. Agents can use them as context when they run.",analyticsP:"Charts built only from your real executions on this device.",usageP:"Server plan and credits, plus real workspace usage. No fake numbers.",billingP:"Start free. Upgrade with UPI and WhatsApp activation — no card needed.",settingsP:"Profile, AI key, language and your data.",helpP:"How METO web works, honestly."},
-hi:{auto:"24×7 ऑटो सेंटर",autoP:"सर्वर लॉगिन, क्रेडिट, प्लान, ऑटो मोड, शेड्यूल, AI बिल्डर, सुरक्षित सर्वर और शेड्यूल परिणाम।",growth:"ग्रोथ सेंटर",tools:"पावर टूल्स",studioShort:"स्टूडियो",home:"होम",outcomes:"आउटकम सेंटर",outcomesShort:"आउटकम",compare:"METO बनाम अन्य",agents:"एजेंट्स",create:"एजेंट बनाएँ",templates:"टेम्पलेट्स",teams:"एजेंट टीम्स",studio:"ऑटोमेशन स्टूडियो",workflows:"वर्कफ़्लो",runs:"रन्स",integrations:"इंटीग्रेशन",knowledge:"नॉलेज",analytics:"एनालिटिक्स",usage:"उपयोग",billing:"प्लान और बिलिंग",settings:"सेटिंग्स",help:"मदद",more:"और",voice:"वॉइस",workspace:"वर्कस्पेस",automation:"ऑटोमेशन",resources:"संसाधन",account:"अकाउंट",
+hi:{real:"रियल एजेंट्स",auto:"24×7 ऑटो सेंटर",autoP:"सर्वर लॉगिन, क्रेडिट, प्लान, ऑटो मोड, शेड्यूल, AI बिल्डर, सुरक्षित सर्वर और शेड्यूल परिणाम।",growth:"ग्रोथ सेंटर",tools:"पावर टूल्स",studioShort:"स्टूडियो",home:"होम",outcomes:"आउटकम सेंटर",outcomesShort:"आउटकम",compare:"METO बनाम अन्य",agents:"एजेंट्स",create:"एजेंट बनाएँ",templates:"टेम्पलेट्स",teams:"एजेंट टीम्स",studio:"ऑटोमेशन स्टूडियो",workflows:"वर्कफ़्लो",runs:"रन्स",integrations:"इंटीग्रेशन",knowledge:"नॉलेज",analytics:"एनालिटिक्स",usage:"उपयोग",billing:"प्लान और बिलिंग",settings:"सेटिंग्स",help:"मदद",more:"और",voice:"वॉइस",workspace:"वर्कस्पेस",automation:"ऑटोमेशन",resources:"संसाधन",account:"अकाउंट",
 heroT:'आपकी AI वर्कफ़ोर्स <span>तैयार है।</span>',heroP:"स्मार्ट एजेंट बनाएँ। दोहराया काम ऑटोमेट करें। ग्रोथ पर ध्यान दें। आपका डेटा इसी डिवाइस पर सेव होता है और कभी भी एक्सपोर्ट कर सकते हैं।",
 cmdPh:"METO से क्या करवाना है?",run:"चलाएँ",totalAgents:"कुल एजेंट्स",activeAgents:"एक्टिव एजेंट्स",completed:"पूरे हुए रन्स",workflowsN:"वर्कफ़्लो",success:"सफलता दर",quick:"क्विक एक्शन",recent:"हाल की गतिविधि",noRuns:"अभी कोई रन नहीं",noRunsP:"कोई एजेंट या वर्कफ़्लो चलाएँ, उसका असली रिज़ल्ट यहाँ पूरे लॉग के साथ दिखेगा।",
 myAgents:"मेरे एजेंट्स",myAgentsP:"आपके एजेंट्स और उनकी सब-एजेंट टीमें। कभी भी चलाएँ।",searchAgents:"एजेंट खोजें...",noAgents:"अभी कोई एजेंट नहीं",noAgentsP:"नीचे से तैयार टेम्पलेट इंस्टॉल करें या एक मिनट में अपना एजेंट बनाएँ।",install:"इंस्टॉल",installed:"इंस्टॉल है",templatesP:"24 तैयार एजेंट्स। इंस्टॉल करने से आपके वर्कस्पेस में असली, एडिट होने वाला एजेंट बनता है।",all:"सभी",
@@ -680,7 +807,7 @@ function logExec(kind,name,status,input,output,started){
 /* ============ navigation ============ */
 var NAV=[
  {sec:"workspace",items:[["home","home"],["outcomes","target","outcomesShort"],["growth","mega"],["agents","bot"],["create","plus"],["templates","grid"],["teams","users"]]},
- {sec:"automation",items:[["auto","zap"],["studio","flow"],["runs","runs"]]},
+ {sec:"automation",items:[["real","radio"],["auto","zap"],["studio","flow"],["runs","runs"]]},
  {sec:"resources",items:[["tools","zap"],["compare","shield"],["integrations","plug"],["knowledge","book"],["analytics","chart"]]},
  {sec:"account",items:[["usage","gauge"],["billing","card"],["settings","gear"],["help","help"]]}
 ];
@@ -700,15 +827,15 @@ function renderChrome(){
   +'<button class="langbtn" onclick="toggleLang()">'+(S.settings.lang==="hi"?"EN":"हिं")+'</button>'
   +'<button class="creditbtn" aria-label="'+L("Account and credits","अकाउंट और क्रेडिट")+'" onclick="go(\'auto\');setTimeout(function(){scrollToId(\'sec-account\')},150)">'+ic("zap")+(curUser()?curUser().credits:L("Login","लॉगिन"))+'</button>'
   +'<button class="voicebtn" onclick="openVoice()">'+ic("mic")+t("voice")+'</button>';
- var tabs=[["home","home"],["outcomes","target"],["agents","bot"],["studio","flow","studioShort"],["more","more"]];
+ var tabs=[["home","home"],["real","radio"],["agents","bot"],["auto","zap"],["more","more"]];
  document.getElementById("bottomtabs").innerHTML=tabs.map(function(x){
-  var on=(page===x[0])||(x[0]==="more"&&["templates","teams","tools","compare","runs","integrations","knowledge","analytics","usage","billing","settings","help","create","growth","auto"].indexOf(page)>-1);
+  var on=(page===x[0])||(x[0]==="more"&&["templates","teams","tools","compare","runs","integrations","knowledge","analytics","usage","billing","settings","help","create","growth","outcomes","studio"].indexOf(page)>-1);
   return '<button class="tab'+(on?" on":"")+'" onclick="'+(x[0]==="more"?"openMore()":"go('"+x[0]+"')")+'">'+ic(x[1])+t(x[2]||x[0])+'</button>';
  }).join("");
 }
 function toggleLang(){S.settings.lang=S.settings.lang==="hi"?"en":"hi";save();render();toast(S.settings.lang==="hi"?"भाषा: हिंदी":"Language: English");}
 function openMore(){
- var items=[["auto","zap"],["outcomes","target"],["growth","mega"],["compare","shield"],["runs","runs"],["tools","zap"],["create","plus"],["templates","grid"],["teams","users"],["integrations","plug"],["knowledge","book"],["analytics","chart"],["usage","gauge"],["billing","card"],["settings","gear"],["help","help"]];
+ var items=[["real","radio"],["auto","zap"],["outcomes","target"],["growth","mega"],["compare","shield"],["runs","runs"],["tools","zap"],["create","plus"],["templates","grid"],["teams","users"],["integrations","plug"],["knowledge","book"],["analytics","chart"],["usage","gauge"],["billing","card"],["settings","gear"],["help","help"]];
  openModal('<h2>METO</h2><p class="sub">Your AI Workforce. One Platform.</p><div class="menu-grid">'
   +items.map(function(i){return '<button class="menu-item" onclick="closeModal();go(\''+i[0]+'\')">'+ic(i[1])+t(i[0])+'</button>';}).join("")
   +'</div><button class="btn soft" style="width:100%;margin-top:14px" onclick="closeModal();openVoice()">'+ic("mic")+L("METO Voice Mode","METO वॉइस मोड")+'</button>');
@@ -785,6 +912,7 @@ function pageHome(){
   +[[st.total,t("totalAgents"),"bot","total"],[st.active,t("activeAgents"),"zap","active"],[st.done,t("completed"),"check","done"],[st.rate+"%",t("success"),"chart","rate"]].map(function(s){
    return '<div class="stat"><span class="ic">'+ic(s[2])+'</span><b data-stat="'+s[3]+'">'+s[0]+'</b><span>'+s[1]+'</span></div>';}).join("")
   +'</div>';
+ h+=realHomeStrip();
  var pendingAppr=S.approvals.filter(function(a){return a.status==="Pending";}).length;
  h+='<section class="sec"><div class="card" style="border:2px solid var(--blue)"><div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap"><span class="aicon" style="width:54px;height:54px;border-radius:17px">'+ic("target")+'</span><div style="flex:1;min-width:220px"><span class="badge">'+L("New · Outcome Center","नया · आउटकम सेंटर")+'</span><h3 style="font-size:19px">'+L("One pack. Full outcome. No 10 different apps.","एक पैक। पूरा परिणाम। 10 अलग ऐप नहीं।")+'</h3><p>'+L("Coaching, Clinic, Dukaan and Creator packs combine agent + poster text + WhatsApp draft + payment reminder + follow-up + report. Nothing sends without your approval.","कोचिंग, क्लिनिक, दुकान और क्रिएटर पैक में एजेंट + पोस्टर टेक्स्ट + WhatsApp ड्राफ़्ट + पेमेंट रिमाइंडर + फ़ॉलो-अप + रिपोर्ट एक साथ। आपकी मंज़ूरी के बिना कुछ नहीं भेजा जाता।")+'</p>'
  +(pendingAppr?'<p style="margin-top:8px"><span class="badge bad">'+pendingAppr+' '+L("drafts waiting for approval","ड्राफ़्ट मंज़ूरी का इंतज़ार कर रहे हैं")+'</span></p>':"")
@@ -6271,13 +6399,765 @@ function pageAuto(){
 setTimeout(function(){try{checkMissedOnLoad();}catch(e){}},1800);
 
 
+
+/* ============ REAL AGENTS: Firebase + live channels + always-on chat ============ */
+ICONS.phone='<path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/>';
+ICONS.tg='<path d="M21.5 3.5 3 10.8l6.8 2.2 2.6 7.5 3.8-5.2 5.2 3.7z"/><path d="M21.5 3.5 9.8 13"/>';
+ICONS.insta='<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/>';
+ICONS.rupee='<path d="M6 3h12M6 8h12M6 13c6.5 0 8-2.2 8-5M6 13h3l7 8"/>';
+ICONS.radio='<circle cx="12" cy="12" r="2.2"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.6 4.6a10.5 10.5 0 0 0 0 14.8M19.4 4.6a10.5 10.5 0 0 1 0 14.8"/>';
+ICONS.link='<path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>';
+ICONS.activity='<path d="M3 12h4l2.5-7 4 14 2.5-7h5"/>';
+ICONS.flame='<path d="M12 3s5.5 4.6 5.5 10a5.5 5.5 0 0 1-11 0C6.5 9.5 9 7 10 5c.8 1.6 2 2.4 2 2.4C11.6 5.6 11.7 4.2 12 3z"/>';
+function ensureReal(){
+ if(!S.real||typeof S.real!=="object")S.real={};
+ var d={fb:{apiKey:"",authDomain:"",projectId:"",appId:""},fbUser:null,
+  tg:{token:"",chatId:"",botName:""},wa:{phone:"",msg:"",template:"",lang:"en_US",params:""},
+  ig:{handle:"",caption:""},call:{number:"",script:""},
+  pay:{upi:"",name:"",amount:"",note:""},jobs:[],log:[],chat:[]};
+ for(var k in d){if(S.real[k]===undefined)S.real[k]=d[k];}
+ ["fb","tg","wa","ig","call","pay"].forEach(function(k){
+  if(!S.real[k]||typeof S.real[k]!=="object")S.real[k]=d[k];
+  for(var kk in d[k]){if(S.real[k][kk]===undefined)S.real[k][kk]=d[k][kk];}});
+ ["jobs","log","chat"].forEach(function(k){if(!Array.isArray(S.real[k]))S.real[k]=[];});
+ return S.real;
+}
+function fbReady(){var f=ensureReal().fb;return !!(f.apiKey&&f.authDomain&&f.projectId);}
+function tgReady(){var t=ensureReal().tg;return !!(t.token&&t.chatId);}
+function waServerReady(){return !!(typeof serverBase==="function"&&serverBase()&&S.auto&&S.auto.serverKey&&curUser());}
+function realLog(kind,text,ok){
+ var r=ensureReal();r.log.unshift({id:uid(),kind:kind,text:String(text||"").slice(0,500),ok:ok!==false,at:Date.now()});
+ r.log=r.log.slice(0,60);save();
+ var el=document.getElementById("realLogBox");if(el)el.innerHTML=realLogHTML();
+}
+function realLogHTML(){
+ var r=ensureReal();
+ if(!r.log.length)return '<div class="empty"><b>'+L("No real actions yet","अभी कोई असली कार्रवाई नहीं")+'</b>'+L("Send a Telegram test, open a WhatsApp draft or make a UPI request — the real result will appear here with time.","Telegram टेस्ट भेजो, WhatsApp ड्राफ़्ट खोलो या UPI अनुरोध बनाओ — असली परिणाम समय के साथ यहाँ दिखेगा।")+'</div>';
+ return '<div class="grid">'+r.log.slice(0,12).map(function(x){
+  return '<div class="listrow"><span class="aicon">'+ic(x.ok?"check":"x")+'</span><span style="flex:1;min-width:0"><b>'+esc(x.kind)+'</b><span style="display:block;color:var(--mut);font-size:13px;line-height:1.5">'+esc(x.text)+'</span><span style="color:var(--mut);font-size:12px">'+fmtTime(x.at)+'</span></span><span class="badge '+(x.ok?"ok":"bad")+'">'+(x.ok?L("Done","हो गया"):L("Failed","असफल"))+'</span></div>';
+ }).join("")+'</div>';
+}
+function statusPill(on,label){return '<span class="badge '+(on?"ok":"grey")+'"><span class="livedot'+(on?"":" off")+'"></span>'+esc(label)+'</span>';}
+function chanHead(icon,title,sub,on,onLabel,offLabel){
+ return '<div class="chan-top"><span class="aicon" style="width:52px;height:52px;border-radius:16px">'+ic(icon)+'</span><div style="flex:1;min-width:180px"><h3>'+title+'</h3><p>'+sub+'</p></div>'+statusPill(on,on?onLabel:offLabel)+'</div>';
+}
+function outHTML(txt){return '<div class="output light" style="margin-top:12px">'+esc(txt)+'</div>';}
+function setOut(id,txt){var e=document.getElementById(id);if(e)e.innerHTML=outHTML(txt);}
+/* scroll reveal */
+var _rvObs=null;
+function initReveal(){
+ var els=document.querySelectorAll("#view>.hero,#view>.sec,#view>.stats,#view>.ticker,#view .page>.hero,#view .page>.sec,#view .page>.stats,#view .page>.ticker");
+ if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in");});return;}
+ if(_rvObs)_rvObs.disconnect();
+ _rvObs=new IntersectionObserver(function(entries){
+  entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");_rvObs.unobserve(en.target);}});
+ },{threshold:0,rootMargin:"0px 0px 60px 0px"});
+ setTimeout(function(){document.querySelectorAll("#view .rv:not(.in)").forEach(function(e){var r=e.getBoundingClientRect();if(r.top<window.innerHeight*1.15)e.classList.add("in");});},900);
+ els.forEach(function(e,i){
+  if(e.classList.contains("rv"))return;
+  e.classList.add("rv");
+  e.style.animationDelay=Math.min((i%4)*35,105)+"ms";
+  _rvObs.observe(e);
+ });
+}
+function tickerHTML(){
+ var items=[["tg","Telegram "+L("real send","असली भेजना")],["msg","WhatsApp "+L("draft + template","ड्राफ़्ट + टेम्पलेट")],
+  ["insta","Instagram "+L("official connect","आधिकारिक कनेक्ट")],["phone",L("Call agent","कॉल एजेंट")],
+  ["rupee","UPI "+L("payment request","पेमेंट अनुरोध")],["lock","Firebase "+L("real login","असली लॉगिन")],
+  ["clock",L("Daily automation","रोज़ ऑटोमेशन")],["msg",L("Always-on chat","हमेशा चालू चैट")]];
+ var seq=items.map(function(x){return '<span>'+ic(x[0])+esc(x[1])+'</span>';}).join("");
+ return '<div class="ticker" aria-hidden="true"><div class="ticker-track">'+seq+seq+'</div></div>';
+}
+function pipeHTML(){
+ var nodes=[["zap",L("Trigger","ट्रिगर"),L("Time, chat or tap","समय, चैट या टैप")],
+  ["bot",L("METO Agent","METO एजेंट"),L("Writes + decides","लिखता + तय करता है")],
+  ["send",L("Real channel","असली चैनल"),"Telegram · WhatsApp · "+L("Call","कॉल")],
+  ["check",L("Real result","असली परिणाम"),L("Log with time + error if any","समय के साथ लॉग + त्रुटि हो तो वह भी")]];
+ var h='<div class="pipe">';
+ nodes.forEach(function(n,i){
+  if(i)h+='<span class="pipe-link"><svg viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 7h26M23 2l6 5-6 5"/></svg></span>';
+  h+='<div class="pipe-node"><span class="aicon">'+ic(n[0])+'</span><b>'+n[1]+'</b><small>'+n[2]+'</small></div>';
+ });
+ return h+'</div>';
+}
+function realHomeStrip(){
+ ensureReal();
+ var live=[fbReady(),tgReady(),waServerReady(),!!(S.settings.geminiKey||"").trim()].filter(Boolean).length;
+ return '<section class="sec"><div class="card chan" style="border:2px solid var(--blue)">'
+  +chanHead("radio",L("Real Agents — live channels, no fake buttons","Real Agents — लाइव चैनल, कोई नकली बटन नहीं"),
+    L("Firebase real login, Telegram real send, WhatsApp template via your Worker, call agent, UPI payment request and always-on chat. "+live+" of 4 core connections are live on this device.",
+      "Firebase असली लॉगिन, Telegram असली भेजना, तुम्हारे Worker से WhatsApp टेम्पलेट, कॉल एजेंट, UPI पेमेंट अनुरोध और हमेशा चालू चैट। इस डिवाइस पर 4 में से "+live+" मुख्य कनेक्शन लाइव हैं।"),
+    live>0,live+" "+L("live","लाइव"),L("Setup needed","सेटअप चाहिए"))
+  +pipeHTML()
+  +'<div class="row"><button class="btn" onclick="go(\'real\')">'+ic("radio")+L("Open Real Agents","Real Agents खोलो")+'</button>'
+  +'<button class="btn ghost" onclick="toggleChat(true)">'+ic("msg")+L("Chat with METO","METO से चैट करो")+'</button>'
+  +'<button class="btn ghost" onclick="go(\'real\');setTimeout(function(){scrollToId(\'sec-firebase\')},200)">'+ic("lock")+L("Firebase Login","Firebase लॉगिन")+'</button></div>'
+  +'</div>'+tickerHTML()+'</section>';
+}
+/* ---------- Firebase Auth ---------- */
+function collectFb(){
+ var r=ensureReal();
+ var paste=val("fbPaste");
+ if(paste){
+  var m=function(k){var x=paste.match(new RegExp(k+'\\s*:\\s*["\']([^"\']+)["\']'));return x?x[1]:"";};
+  if(m("apiKey"))r.fb.apiKey=m("apiKey");
+  if(m("authDomain"))r.fb.authDomain=m("authDomain");
+  if(m("projectId"))r.fb.projectId=m("projectId");
+  if(m("appId"))r.fb.appId=m("appId");
+ }
+ if(document.getElementById("fbApiKey"))r.fb.apiKey=val("fbApiKey")||r.fb.apiKey;
+ if(document.getElementById("fbDomain"))r.fb.authDomain=val("fbDomain")||r.fb.authDomain;
+ if(document.getElementById("fbProject"))r.fb.projectId=val("fbProject")||r.fb.projectId;
+ if(document.getElementById("fbAppId"))r.fb.appId=val("fbAppId")||r.fb.appId;
+ save();return r.fb;
+}
+function saveFbConfig(){
+ var f=collectFb();
+ if(!f.apiKey||!f.authDomain||!f.projectId){
+  setOut("fbOut",L("Paste the full Firebase web config, or fill apiKey + authDomain + projectId. Nothing is faked — login works only with your real Firebase project.",
+   "पूरा Firebase वेब config पेस्ट करो, या apiKey + authDomain + projectId भरो। कुछ नकली नहीं — लॉगिन सिर्फ़ तुम्हारे असली Firebase प्रोजेक्ट से होगा।"));return;
+ }
+ realLog("Firebase",L("Config saved for project ","प्रोजेक्ट के लिए config सेव: ")+f.projectId,true);
+ render();scrollToId("sec-firebase");
+ toast(L("Firebase config saved — now sign in","Firebase config सेव — अब साइन इन करो"));
+}
+function fbErr(e){
+ var msg=(e&&e.message)||String(e||"");
+ try{var j=JSON.parse(msg);if(j.error&&j.error.message)msg=j.error.message;}catch(_){}
+ var map={"EMAIL_EXISTS":L("This email already has an account — use Sign in.","इस ईमेल का अकाउंट पहले से है — साइन इन करो।"),
+  "EMAIL_NOT_FOUND":L("No account with this email — use Create account.","इस ईमेल का अकाउंट नहीं है — अकाउंट बनाओ।"),
+  "INVALID_PASSWORD":L("Wrong password.","पासवर्ड गलत है।"),
+  "INVALID_LOGIN_CREDENTIALS":L("Email or password is wrong.","ईमेल या पासवर्ड गलत है।"),
+  "WEAK_PASSWORD : Password should be at least 6 characters":L("Password must be at least 6 characters.","पासवर्ड कम से कम 6 अक्षर का हो।"),
+  "OPERATION_NOT_ALLOWED":L("Enable Email/Password (and Google) in Firebase Console → Authentication → Sign-in method.","Firebase Console → Authentication → Sign-in method में Email/Password (और Google) चालू करो।"),
+  "API_KEY_INVALID":L("apiKey is wrong — copy the web config again from Firebase Console.","apiKey गलत है — Firebase Console से वेब config फिर कॉपी करो।")};
+ for(var k in map){if(msg.indexOf(k)>-1)return map[k];}
+ if(/unauthorized-domain/i.test(msg))return L("This domain is not authorized in Firebase. Add it in Firebase Console → Authentication → Settings → Authorized domains, then try again. Detail: ","यह डोमेन Firebase में authorized नहीं है। Firebase Console → Authentication → Settings → Authorized domains में जोड़कर फिर कोशिश करो। विवरण: ")+msg;
+ if(/popup/i.test(msg))return L("Google popup was blocked or closed. Open METO on its live site (not inside another app preview) and allow popups. Detail: ","Google पॉपअप ब्लॉक हुआ या बंद हो गया। METO को उसकी लाइव साइट पर खोलो (किसी ऐप प्रीव्यू के अंदर नहीं) और पॉपअप अनुमति दो। विवरण: ")+msg;
+ return msg;
+}
+function fbSetUser(u,how){
+ var r=ensureReal();
+ r.fbUser=u?{uid:u.uid||u.localId||"",email:u.email||"",name:u.displayName||u.name||"",photo:u.photoURL||u.photoUrl||""}:null;
+ if(r.fbUser&&r.fbUser.name)S.settings.name=r.fbUser.name;
+ save();
+ if(r.fbUser)realLog("Firebase "+how,L("Signed in as ","साइन इन: ")+(r.fbUser.email||r.fbUser.name||r.fbUser.uid),true);
+ render();scrollToId("sec-firebase");
+}
+function fbEmail(mode){
+ var f=collectFb();
+ if(!fbReady()){setOut("fbOut",L("Save your Firebase config first (steps below).","पहले Firebase config सेव करो (नीचे स्टेप्स हैं)।"));return;}
+ var email=val("fbEmail"),pass=val("fbPass");
+ if(!email||!pass){setOut("fbOut",L("Enter email and password.","ईमेल और पासवर्ड डालो।"));return;}
+ setOut("fbOut",L("Contacting Firebase...","Firebase से संपर्क हो रहा है..."));
+ var ep=mode==="up"?"accounts:signUp":"accounts:signInWithPassword";
+ fetch("https://identitytoolkit.googleapis.com/v1/"+ep+"?key="+encodeURIComponent(f.apiKey),{
+  method:"POST",headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({email:email,password:pass,returnSecureToken:true})})
+ .then(function(res){return res.json().then(function(j){if(!res.ok)throw new Error(JSON.stringify(j));return j;});})
+ .then(function(j){fbSetUser(j,mode==="up"?L("signup","साइनअप"):L("login","लॉगिन"));toast(L("Firebase sign-in done","Firebase साइन इन हो गया"));})
+ .catch(function(e){var m=fbErr(e);setOut("fbOut",L("Firebase error: ","Firebase त्रुटि: ")+m);realLog("Firebase",m,false);});
+}
+var _fbSdkPromise=null;
+function loadFbSdk(){
+ if(window.firebase&&window.firebase.auth)return Promise.resolve();
+ if(_fbSdkPromise)return _fbSdkPromise;
+ var load=function(src){return new Promise(function(res,rej){
+  var s=document.createElement("script");s.src=src;s.onload=res;s.onerror=function(){rej(new Error(L("Could not load Firebase SDK from Google CDN. Check internet and try again.","Google CDN से Firebase SDK लोड नहीं हुआ। इंटरनेट जांचकर फिर कोशिश करो।")));};
+  document.head.appendChild(s);});};
+ _fbSdkPromise=load("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js")
+  .then(function(){return load("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js");});
+ return _fbSdkPromise;
+}
+function fbGoogle(){
+ var f=collectFb();
+ if(!fbReady()){setOut("fbOut",L("Save your Firebase config first (steps below).","पहले Firebase config सेव करो (नीचे स्टेप्स हैं)।"));return;}
+ setOut("fbOut",L("Opening Google sign-in...","Google साइन इन खुल रहा है..."));
+ loadFbSdk().then(function(){
+  var app;
+  try{app=window.firebase.app("meto");}catch(_){app=window.firebase.initializeApp({apiKey:f.apiKey,authDomain:f.authDomain,projectId:f.projectId,appId:f.appId||undefined},"meto");}
+  var provider=new window.firebase.auth.GoogleAuthProvider();
+  return app.auth().signInWithPopup(provider);
+ }).then(function(res){fbSetUser(res.user,L("Google login","Google लॉगिन"));toast(L("Google sign-in done","Google साइन इन हो गया"));})
+ .catch(function(e){var m=fbErr(e);setOut("fbOut",L("Firebase error: ","Firebase त्रुटि: ")+m);realLog("Firebase Google",m,false);});
+}
+function fbSignOut(){
+ var r=ensureReal();var who=r.fbUser?(r.fbUser.email||r.fbUser.name):"";
+ r.fbUser=null;save();
+ if(window.firebase){try{window.firebase.app("meto").auth().signOut();}catch(_){}}
+ realLog("Firebase",L("Signed out ","साइन आउट: ")+who,true);
+ render();scrollToId("sec-firebase");
+}
+function secFirebase(){
+ var r=ensureReal(),f=r.fb,u=r.fbUser;
+ var h='<section class="sec" id="sec-firebase"><div class="card chan">'
+  +chanHead("lock",L("Firebase Login — real account","Firebase लॉगिन — असली अकाउंट"),
+    L("Google sign-in + email/password on your own Firebase project. Your users, your project — METO never sees their passwords.",
+      "तुम्हारे अपने Firebase प्रोजेक्ट पर Google साइन इन + ईमेल/पासवर्ड। तुम्हारे यूज़र, तुम्हारा प्रोजेक्ट — METO उनके पासवर्ड कभी नहीं देखता।"),
+    !!u,u?L("Signed in","साइन इन है"):L("Config ready","Config तैयार"),L("Setup needed","सेटअप चाहिए"));
+ if(u){
+  h+='<div class="notice"><b>'+esc(u.name||u.email||u.uid)+'</b>'+(u.email&&u.name?' · '+esc(u.email):"")
+   +'<br><span class="mono">UID: '+esc(u.uid)+'</span><br>'
+   +L("This is a real Firebase user. Credits/plans still run on your METO Worker server (Auto Center) — Firebase proves who the user is, the Worker controls credits.",
+       "यह असली Firebase यूज़र है। क्रेडिट/प्लान अब भी तुम्हारे METO Worker सर्वर (Auto Center) पर चलते हैं — Firebase बताता है यूज़र कौन है, Worker क्रेडिट संभालता है।")+'</div>'
+   +'<div class="row"><button class="btn ghost" onclick="fbSignOut()">'+ic("x")+L("Sign out","साइन आउट")+'</button>'
+   +'<button class="btn" onclick="go(\'auto\')">'+ic("zap")+L("Credits + plans (Auto Center)","क्रेडिट + प्लान (Auto Center)")+'</button></div>';
+ }
+ h+='<div style="margin-top:16px">'+TA(L("Paste full Firebase web config (fastest)","पूरा Firebase वेब config पेस्ट करो (सबसे तेज़)"),"fbPaste",
+    'const firebaseConfig = { apiKey: "...", authDomain: "...", projectId: "...", appId: "..." };',"")
+  +'<div class="grid c2">'+F("apiKey","fbApiKey","text","AIza...",f.apiKey)
+  +F("authDomain","fbDomain","text","your-project.firebaseapp.com",f.authDomain)
+  +F("projectId","fbProject","text","your-project",f.projectId)
+  +F("appId ("+L("optional","वैकल्पिक")+")","fbAppId","text","1:...:web:...",f.appId)+'</div>'
+  +'<div class="row"><button class="btn" onclick="saveFbConfig()">'+ic("check")+L("Save Firebase config","Firebase config सेव करो")+'</button>'
+  +'<a class="btn ghost" href="https://console.firebase.google.com/" target="_blank" rel="noopener">'+ic("globe")+L("Open Firebase Console","Firebase Console खोलो")+'</a></div>'
+  +'<div class="grid c2" style="margin-top:16px">'+F(L("Email","ईमेल"),"fbEmail","email","you@example.com",u?u.email:"")
+  +F(L("Password","पासवर्ड"),"fbPass","password","••••••••","")+'</div>'
+  +'<div class="row"><button class="btn" onclick="fbGoogle()">'+ic("globe")+L("Continue with Google","Google से जारी रखो")+'</button>'
+  +'<button class="btn soft" onclick="fbEmail(\'in\')">'+ic("lock")+L("Email sign in","ईमेल साइन इन")+'</button>'
+  +'<button class="btn ghost" onclick="fbEmail(\'up\')">'+ic("plus")+L("Create account","अकाउंट बनाओ")+'</button></div>'
+  +'<div id="fbOut"></div>'
+  +'<ol class="rsteps">'
+  +'<li>'+L("Open <b>console.firebase.google.com</b> → Add project (free Spark plan is enough to start).","<b>console.firebase.google.com</b> खोलो → Add project (शुरुआत के लिए मुफ़्त Spark प्लान काफी है)।")+'</li>'
+  +'<li>'+L("Project settings → Your apps → Web app → copy the <b>firebaseConfig</b> and paste it above.","Project settings → Your apps → Web app → <b>firebaseConfig</b> कॉपी करके ऊपर पेस्ट करो।")+'</li>'
+  +'<li>'+L("Authentication → Sign-in method → enable <b>Google</b> and <b>Email/Password</b>.","Authentication → Sign-in method → <b>Google</b> और <b>Email/Password</b> चालू करो।")+'</li>'
+  +'<li>'+L("Authentication → Settings → Authorized domains → add your live domain (for example <b>dropmotion551gpt.github.io</b>) and <b>localhost</b> for testing.","Authentication → Settings → Authorized domains → अपना लाइव डोमेन (जैसे <b>dropmotion551gpt.github.io</b>) और टेस्ट के लिए <b>localhost</b> जोड़ो।")+'</li>'
+  +'<li>'+L("Save config here, then sign in. Users will appear in Firebase Console → Authentication → Users.","यहाँ config सेव करो, फिर साइन इन करो। यूज़र Firebase Console → Authentication → Users में दिखेंगे।")+'</li></ol>'
+  +'<div class="notice warn">'+L("The web apiKey is a public project identifier, not a secret — Firebase security comes from Auth + rules. Never paste a service-account private key anywhere in a website. Without your config, METO honestly stays in local mode; no fake login is shown.",
+    "वेब apiKey सार्वजनिक प्रोजेक्ट पहचान है, सीक्रेट नहीं — Firebase सुरक्षा Auth + rules से आती है। सर्विस-अकाउंट प्राइवेट की किसी वेबसाइट में कभी पेस्ट मत करो। तुम्हारे config के बिना METO ईमानदारी से लोकल मोड में रहता है; कोई नकली लॉगिन नहीं दिखता।")+'</div>'
+  +'</div></div></section>';
+ return h;
+}
+/* ---------- Telegram (real Bot API) ---------- */
+function collectTg(){
+ var r=ensureReal();
+ if(document.getElementById("tgToken"))r.tg.token=val("tgToken");
+ if(document.getElementById("tgChat"))r.tg.chatId=val("tgChat");
+ save();return r.tg;
+}
+function tgApi(method,body){
+ var t=collectTg();
+ if(!t.token)return Promise.reject(new Error(L("Paste your Telegram bot token first.","पहले Telegram बॉट टोकन पेस्ट करो।")));
+ return fetch("https://api.telegram.org/bot"+encodeURIComponent(t.token)+"/"+method,{
+  method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body||{})})
+ .then(function(res){return res.json().catch(function(){return{};}).then(function(j){
+  if(!res.ok||j.ok===false)throw new Error((j&&j.description)||("Telegram HTTP "+res.status));
+  return j;});});
+}
+function tgTest(){
+ setOut("tgOut",L("Checking bot with Telegram...","Telegram से बॉट जांचा जा रहा है..."));
+ tgApi("getMe").then(function(j){
+  var r=ensureReal();r.tg.botName="@"+(j.result.username||"");save();
+  var m=L("Bot is real and live: ","बॉट असली और लाइव है: ")+r.tg.botName+" ("+(j.result.first_name||"")+"). "
+   +L("Now send any message to this bot in Telegram, then tap Find my chat ID.","अब Telegram में इस बॉट को कोई संदेश भेजो, फिर मेरा chat ID खोजो दबाओ।");
+  setOut("tgOut",m);realLog("Telegram",m,true);render();scrollToId("sec-telegram");setOut("tgOut",m);
+ }).catch(function(e){setOut("tgOut",L("Telegram error: ","Telegram त्रुटि: ")+e.message);realLog("Telegram",e.message,false);});
+}
+function tgFindChat(){
+ setOut("tgOut",L("Reading bot updates from Telegram...","Telegram से बॉट अपडेट पढ़े जा रहे हैं..."));
+ tgApi("getUpdates",{limit:20}).then(function(j){
+  var ups=(j.result||[]).slice().reverse(),found=null;
+  for(var i=0;i<ups.length;i++){var msg=ups[i].message||ups[i].channel_post;if(msg&&msg.chat){found=msg.chat;break;}}
+  if(!found)throw new Error(L("No message found yet. Open your bot in Telegram, press Start, send 'hi', then try again.","अभी कोई संदेश नहीं मिला। Telegram में बॉट खोलो, Start दबाओ, 'hi' भेजो, फिर कोशिश करो।"));
+  var r=ensureReal();r.tg.chatId=String(found.id);save();
+  var m=L("Chat ID found: ","Chat ID मिला: ")+found.id+" ("+(found.first_name||found.title||found.username||"")+"). "+L("Now send a real test message.","अब असली टेस्ट संदेश भेजो।");
+  render();scrollToId("sec-telegram");setOut("tgOut",m);realLog("Telegram",m,true);
+ }).catch(function(e){setOut("tgOut",L("Telegram error: ","Telegram त्रुटि: ")+e.message);realLog("Telegram",e.message,false);});
+}
+function tgSend(text){
+ var t=collectTg();
+ if(!t.chatId)return Promise.reject(new Error(L("Chat ID is missing — tap Find my chat ID first.","Chat ID नहीं है — पहले मेरा chat ID खोजो दबाओ।")));
+ return tgApi("sendMessage",{chat_id:t.chatId,text:String(text||"").slice(0,4000)})
+  .then(function(j){return j.result;});
+}
+function tgSendUI(){
+ var text=val("tgMsg")||L("Hello from METO. This is a real message sent by your agent.","METO से नमस्ते। यह तुम्हारे एजेंट का भेजा असली संदेश है।");
+ setOut("tgOut",L("Sending on Telegram...","Telegram पर भेजा जा रहा है..."));
+ tgSend(text).then(function(res){
+  var m=L("Sent on Telegram. Message ID: ","Telegram पर भेज गया। Message ID: ")+(res&&res.message_id);
+  setOut("tgOut",m);realLog("Telegram",m+" · "+text.slice(0,120),true);toast(L("Telegram message sent","Telegram संदेश भेज गया"));
+ }).catch(function(e){setOut("tgOut",L("Telegram error: ","Telegram त्रुटि: ")+e.message);realLog("Telegram",e.message,false);});
+}
+function secTelegram(){
+ var r=ensureReal(),t=r.tg;
+ return '<section class="sec" id="sec-telegram"><div class="card chan">'
+  +chanHead("tg",L("Telegram Agent — real send, daily ready","Telegram एजेंट — असली भेजना, रोज़ तैयार"),
+    L("Your own bot sends real messages through the official Telegram Bot API — offers, reminders, reports. This works from the browser, no server needed.",
+      "तुम्हारा अपना बॉट आधिकारिक Telegram Bot API से असली संदेश भेजता है — ऑफ़र, रिमाइंडर, रिपोर्ट। यह ब्राउज़र से काम करता है, सर्वर नहीं चाहिए।"),
+    tgReady(),(t.botName||"Telegram")+" "+L("live","लाइव"),L("Bot not connected","बॉट कनेक्ट नहीं"))
+  +'<div style="margin-top:16px"><div class="grid c2">'
+  +F(L("Bot token (from @BotFather)","बॉट टोकन (@BotFather से)"),"tgToken","password","123456:ABC-...",t.token)
+  +F(L("Chat ID (who receives)","Chat ID (किसे मिलेगा)"),"tgChat","text","987654321",t.chatId)+'</div>'
+  +TA(L("Message to send","भेजने वाला संदेश"),"tgMsg",L("Example: Today offer — 20% off. Reply YES to book.","उदाहरण: आज का ऑफ़र — 20% छूट। बुक करने के लिए YES लिखो।"),"")
+  +'<div class="row"><button class="btn ghost" onclick="tgTest()">'+ic("check")+L("Test bot","बॉट टेस्ट करो")+'</button>'
+  +'<button class="btn ghost" onclick="tgFindChat()">'+ic("search")+L("Find my chat ID","मेरा chat ID खोजो")+'</button>'
+  +'<button class="btn" onclick="tgSendUI()">'+ic("send")+L("Send real message","असली संदेश भेजो")+'</button></div>'
+  +'<div id="tgOut"></div>'
+  +'<ol class="rsteps"><li>'+L("In Telegram open <b>@BotFather</b> → /newbot → copy the token.","Telegram में <b>@BotFather</b> खोलो → /newbot → टोकन कॉपी करो।")+'</li>'
+  +'<li>'+L("Open your new bot, press <b>Start</b> and send any message.","अपना नया बॉट खोलो, <b>Start</b> दबाओ और कोई संदेश भेजो।")+'</li>'
+  +'<li>'+L("Paste token here → Test bot → Find my chat ID → Send. For a group/channel, add the bot as admin and use that chat ID.","यहाँ टोकन पेस्ट करो → बॉट टेस्ट → chat ID खोजो → भेजो। ग्रुप/चैनल के लिए बॉट को एडमिन बनाकर उस chat ID का उपयोग करो।")+'</li></ol>'
+  +'<div class="notice warn">'+L("Token stays only on this device in METO storage. Anyone with the token controls the bot — never share it in chat, screenshots or GitHub. For phone-off daily sending, the same bot runs from your Cloudflare Worker cron (Auto Center).",
+    "टोकन सिर्फ़ इस डिवाइस पर METO स्टोरेज में रहता है। जिसके पास टोकन है वह बॉट संभालता है — चैट, स्क्रीनशॉट या GitHub में कभी शेयर मत करो। फ़ोन बंद होने पर रोज़ भेजने के लिए यही बॉट तुम्हारे Cloudflare Worker cron (Auto Center) से चलेगा।")+'</div>'
+  +'</div></div></section>';
+}
+/* ---------- WhatsApp ---------- */
+function cleanPhone(p){return String(p||"").replace(/[^\d]/g,"");}
+function collectWa(){
+ var r=ensureReal();
+ if(document.getElementById("waPhone"))r.wa.phone=val("waPhone");
+ if(document.getElementById("waMsg"))r.wa.msg=val("waMsg");
+ if(document.getElementById("waTpl"))r.wa.template=val("waTpl");
+ if(document.getElementById("waLang"))r.wa.lang=val("waLang")||"en_US";
+ if(document.getElementById("waParams"))r.wa.params=val("waParams");
+ save();return r.wa;
+}
+function waDraftUI(){
+ var w=collectWa(),phone=cleanPhone(w.phone);
+ var text=w.msg||L("Hello! This message was prepared by my METO agent.","नमस्ते! यह संदेश मेरे METO एजेंट ने तैयार किया है।");
+ var url="https://wa.me/"+phone+"?text="+encodeURIComponent(text);
+ window.open(url,"_blank");
+ realLog("WhatsApp draft",L("Draft opened for ","ड्राफ़्ट खुला: ")+(phone||L("share picker","शेयर पिकर"))+" — "+L("you press Send in WhatsApp.","WhatsApp में भेजना तुम दबाते हो।"),true);
+ setOut("waOut",L("WhatsApp draft opened. METO prepared it; sending is your tap — that is the honest browser limit.","WhatsApp ड्राफ़्ट खुल गया। METO ने तैयार किया; भेजना तुम्हारा टैप है — यही ब्राउज़र की ईमानदार सीमा है।"));
+}
+function waTemplateUI(){
+ var w=collectWa(),phone=cleanPhone(w.phone);
+ if(!curUser()){setOut("waOut",L("Login to your METO server account first (Auto Center), then send the template.","पहले METO सर्वर अकाउंट में लॉगिन करो (Auto Center), फिर टेम्पलेट भेजो।"));return;}
+ if(!serverBase()||!S.auto.serverKey){setOut("waOut",L("Connect your Cloudflare Worker in Auto Center first — WhatsApp Cloud API keys must stay on the server, never in the browser.","पहले Auto Center में Cloudflare Worker कनेक्ट करो — WhatsApp Cloud API कुंजी सर्वर पर रहनी चाहिए, ब्राउज़र में कभी नहीं।"));return;}
+ if(!phone){setOut("waOut",L("Enter the WhatsApp number with country code.","देश कोड के साथ WhatsApp नंबर डालो।"));return;}
+ if(w.template&&!/^[a-z0-9_]+$/.test(w.template)){setOut("waOut",L("Template name must be exactly the approved Meta name: lowercase letters, numbers, underscores.","टेम्पलेट नाम बिल्कुल approved Meta नाम हो: छोटे अक्षर, नंबर, अंडरस्कोर।"));return;}
+ setOut("waOut",L("Sending approved WhatsApp template through your Worker...","तुम्हारे Worker से approved WhatsApp टेम्पलेट भेजा जा रहा है..."));
+ serverFetch("/whatsapp/test",{method:"POST",auth:true,body:{phone:phone,template:w.template,language:w.lang||"en_US",params:w.params}})
+ .then(function(data){
+  var m=L("WhatsApp template sent. Message ID: ","WhatsApp टेम्पलेट भेज गया। Message ID: ")+((data.whatsapp&&data.whatsapp.messageId)||"");
+  setOut("waOut",m);realLog("WhatsApp template",m,true);toast(L("WhatsApp template sent","WhatsApp टेम्पलेट भेज गया"));
+ }).catch(function(e){
+  var m=L("WhatsApp API error: ","WhatsApp API त्रुटि: ")+e.message;
+  setOut("waOut",m);realLog("WhatsApp template",m,false);
+ });
+}
+function secWhatsApp(){
+ var r=ensureReal(),w=r.wa;
+ return '<section class="sec" id="sec-whatsapp"><div class="card chan">'
+  +chanHead("msg",L("WhatsApp Agent — draft now, template via Worker","WhatsApp एजेंट — अभी ड्राफ़्ट, Worker से टेम्पलेट"),
+    L("Two honest routes: instant wa.me draft you send with one tap, and real Cloud API template sending through your secure Worker with API errors shown.",
+      "दो ईमानदार रास्ते: तुरंत wa.me ड्राफ़्ट जो एक टैप में तुम भेजते हो, और तुम्हारे सुरक्षित Worker से असली Cloud API टेम्पलेट भेजना, API त्रुटि के साथ।"),
+    waServerReady(),L("Worker template live","Worker टेम्पलेट लाइव"),L("Draft ready · template needs Worker","ड्राफ़्ट तैयार · टेम्पलेट के लिए Worker चाहिए"))
+  +'<div style="margin-top:16px"><div class="grid c2">'
+  +F(L("WhatsApp number (with country code)","WhatsApp नंबर (देश कोड के साथ)"),"waPhone","tel","919876543210",w.phone)
+  +F(L("Approved template name (Worker route)","Approved टेम्पलेट नाम (Worker रास्ता)"),"waTpl","text","hello_world",w.template)
+  +F(L("Template language","टेम्पलेट भाषा"),"waLang","text","en_US",w.lang)
+  +F(L("Template params (comma separated)","टेम्पलेट पैराम (कॉमा से अलग)"),"waParams","text","Sahil, 20% off",w.params)+'</div>'
+  +TA(L("Draft message / offer text","ड्राफ़्ट संदेश / ऑफ़र टेक्स्ट"),"waMsg",L("Example: Namaste! Today only — flat 20% off. Reply YES and we will book your slot.","उदाहरण: नमस्ते! सिर्फ़ आज — 20% छूट। YES लिखो, हम तुम्हारा स्लॉट बुक करेंगे।"),w.msg)
+  +'<div class="row"><button class="btn" onclick="waDraftUI()">'+ic("msg")+L("Open WhatsApp draft","WhatsApp ड्राफ़्ट खोलो")+'</button>'
+  +'<button class="btn soft" onclick="waTemplateUI()">'+ic("send")+L("Send template via Worker","Worker से टेम्पलेट भेजो")+'</button>'
+  +'<button class="btn ghost" onclick="go(\'auto\');setTimeout(function(){scrollToId(\'sec-server\')},200)">'+ic("globe")+L("Connect Worker","Worker कनेक्ट करो")+'</button></div>'
+  +'<div id="waOut"></div>'
+  +'<div class="notice">'+L("Daily WhatsApp without touching the phone needs: Meta WhatsApp Cloud API number + approved template + your Cloudflare Worker cron. METO already sends through that Worker and shows the real Message ID or the real API error — never a fake 'sent'.",
+    "फ़ोन छुए बिना रोज़ WhatsApp के लिए चाहिए: Meta WhatsApp Cloud API नंबर + approved टेम्पलेट + तुम्हारा Cloudflare Worker cron। METO उसी Worker से भेजता है और असली Message ID या असली API त्रुटि दिखाता है — कभी नकली 'भेज गया' नहीं।")+'</div>'
+  +'</div></div></section>';
+}
+/* ---------- Instagram (official route only) ---------- */
+function collectIg(){
+ var r=ensureReal();
+ if(document.getElementById("igHandle"))r.ig.handle=val("igHandle").replace(/^@/,"");
+ if(document.getElementById("igCaption"))r.ig.caption=val("igCaption");
+ save();return r.ig;
+}
+function igCaptionUI(){
+ var g=collectIg();
+ var base=g.caption||L("New offer is live. DM us to book your slot today.","नया ऑफ़र लाइव है। आज ही स्लॉट बुक करने के लिए DM करो।");
+ var full=base+"\n\n"+L("Save this post and share it with a friend who needs it.","इस पोस्ट को सेव करो और ज़रूरत वाले दोस्त के साथ शेयर करो।")
+  +"\n#METO #SmallBusiness #India #Offer #ReelsIndia";
+ var e=document.getElementById("igCaption");if(e)e.value=full;
+ collectIg();
+ setOut("igOut",L("Caption pack ready below. Copy it, open Instagram, post the reel/photo and paste — METO does not fake-post to your account.",
+  "कैप्शन पैक नीचे तैयार है। कॉपी करो, Instagram खोलो, रील/फ़ोटो पोस्ट करके पेस्ट करो — METO तुम्हारे अकाउंट पर नकली पोस्ट नहीं करता।"));
+ realLog("Instagram",L("Caption pack prepared for @","कैप्शन पैक तैयार: @")+(g.handle||"your-handle"),true);
+}
+function secInstagram(){
+ var r=ensureReal(),g=r.ig;
+ return '<section class="sec" id="sec-instagram"><div class="card chan">'
+  +chanHead("insta",L("Instagram Agent — official connect, no fake posting","Instagram एजेंट — आधिकारिक कनेक्ट, नकली पोस्टिंग नहीं"),
+    L("METO prepares the full post pack and guides the official Meta connection. It never asks for your Instagram password and never shows fake followers or views.",
+      "METO पूरा पोस्ट पैक तैयार करता है और आधिकारिक Meta कनेक्शन का रास्ता दिखाता है। यह तुम्हारा Instagram पासवर्ड कभी नहीं मांगता और नकली फ़ॉलोअर या व्यूज़ नहीं दिखाता।"),
+    false,"",L("Pack ready · API needs Meta app","पैक तैयार · API के लिए Meta ऐप चाहिए"))
+  +'<div style="margin-top:16px">'
+  +F(L("Instagram handle","Instagram हैंडल"),"igHandle","text","your.handle",g.handle)
+  +TA(L("Caption / offer idea","कैप्शन / ऑफ़र आइडिया"),"igCaption",L("Example: Diwali offer — 20% off this week only.","उदाहरण: दिवाली ऑफ़र — सिर्फ़ इस हफ़्ते 20% छूट।"),g.caption)
+  +'<div class="row"><button class="btn" onclick="igCaptionUI()">'+ic("spark")+L("Make caption pack","कैप्शन पैक बनाओ")+'</button>'
+  +'<button class="btn ghost" onclick="collectIg();copyText(ensureReal().ig.caption)">'+ic("copy")+L("Copy caption","कैप्शन कॉपी करो")+'</button>'
+  +'<a class="btn ghost" href="https://www.instagram.com/" target="_blank" rel="noopener">'+ic("insta")+L("Open Instagram","Instagram खोलो")+'</a></div>'
+  +'<div id="igOut"></div>'
+  +'<ol class="rsteps"><li>'+L("Make the account <b>Business or Creator</b> and link it to a Facebook Page.","अकाउंट को <b>Business या Creator</b> बनाओ और Facebook Page से जोड़ो।")+'</li>'
+  +'<li>'+L("Create a Meta app at <b>developers.facebook.com</b>, add Instagram Graph API, and complete Meta app review for publishing permission.","<b>developers.facebook.com</b> पर Meta ऐप बनाओ, Instagram Graph API जोड़ो, और पब्लिश अनुमति के लिए Meta ऐप रिव्यू पूरा करो।")+'</li>'
+  +'<li>'+L("After approval, publishing runs from your Worker with the official token. Until then, the honest route is: METO pack → you post in one minute.","मंज़ूरी के बाद पब्लिशिंग आधिकारिक टोकन से तुम्हारे Worker से चलेगी। तब तक ईमानदार रास्ता: METO पैक → तुम एक मिनट में पोस्ट करो।")+'</li></ol>'
+  +'</div></div></section>';
+}
+/* ---------- Call agent ---------- */
+function collectCall(){
+ var r=ensureReal();
+ if(document.getElementById("callNum"))r.call.number=val("callNum");
+ if(document.getElementById("callScript"))r.call.script=val("callScript");
+ save();return r.call;
+}
+function callUI(){
+ var c=collectCall(),num=cleanPhone(c.number);
+ if(!num){setOut("callOut",L("Enter the phone number first.","पहले फ़ोन नंबर डालो।"));return;}
+ realLog("Call agent",L("Dialer opened for ","डायलर खुला: ")+num+" — "+L("you confirm the call on your phone.","कॉल तुम फ़ोन पर कन्फ़र्म करते हो।"),true);
+ var a=document.createElement("a");a.href="tel:+"+num;document.body.appendChild(a);a.click();a.remove();
+}
+function callScriptUI(){
+ var c=collectCall();
+ var script=c.script||L("Namaste, I am calling from our shop. Your booked slot is tomorrow at 11 AM. Please reply YES on WhatsApp to confirm. Thank you!",
+  "नमस्ते, मैं हमारी दुकान से कॉल कर रहा हूँ। आपका बुक स्लॉट कल सुबह 11 बजे है। कन्फ़र्म करने के लिए WhatsApp पर YES लिखिए। धन्यवाद!");
+ var e=document.getElementById("callScript");if(e)e.value=script;collectCall();
+ setOut("callOut",L("Call script ready. Read it on the call, or copy it into a WhatsApp/Telegram message.","कॉल स्क्रिप्ट तैयार है। कॉल पर पढ़ो, या WhatsApp/Telegram संदेश में कॉपी करो।"));
+}
+function secCall(){
+ var r=ensureReal(),c=r.call;
+ return '<section class="sec" id="sec-call"><div class="card chan">'
+  +chanHead("phone",L("Call Agent — dial + script in one tap","कॉल एजेंट — एक टैप में डायल + स्क्रिप्ट"),
+    L("METO prepares who to call and what to say, then opens your phone dialer. A browser cannot secretly auto-call people — and it should not.",
+      "METO तैयार करता है किसे कॉल करना है और क्या कहना है, फिर फ़ोन डायलर खोलता है। ब्राउज़र चुपके से लोगों को ऑटो-कॉल नहीं कर सकता — और करना भी नहीं चाहिए।"),
+    !!c.number,L("Number saved","नंबर सेव है"),L("Add a number","नंबर जोड़ो"))
+  +'<div style="margin-top:16px">'
+  +F(L("Phone number (with country code)","फ़ोन नंबर (देश कोड के साथ)"),"callNum","tel","919876543210",c.number)
+  +TA(L("What to say on the call","कॉल पर क्या कहना है"),"callScript",L("Example: Reminder call for tomorrow booking + offer.","उदाहरण: कल की बुकिंग के लिए रिमाइंडर कॉल + ऑफ़र।"),c.script)
+  +'<div class="row"><button class="btn" onclick="callUI()">'+ic("phone")+L("Call now","अभी कॉल करो")+'</button>'
+  +'<button class="btn ghost" onclick="callScriptUI()">'+ic("spark")+L("Make call script","कॉल स्क्रिप्ट बनाओ")+'</button>'
+  +'<button class="btn ghost" onclick="collectCall();copyText(ensureReal().call.script)">'+ic("copy")+L("Copy script","स्क्रिप्ट कॉपी करो")+'</button></div>'
+  +'<div id="callOut"></div>'
+  +'<div class="notice">'+L("True automatic voice calls need a telephony provider (Exotel / Twilio / Plivo) connected to your Worker with the customer consent. METO can prepare the script and schedule; the provider places the call and reports the real call status.",
+    "सच्ची ऑटोमैटिक वॉइस कॉल के लिए टेलीफ़ोनी प्रोवाइडर (Exotel / Twilio / Plivo) तुम्हारे Worker से जुड़ा होना चाहिए, ग्राहक की सहमति के साथ। METO स्क्रिप्ट और शेड्यूल तैयार कर सकता है; प्रोवाइडर कॉल लगाकर असली कॉल स्थिति बताता है।")+'</div>'
+  +'</div></div></section>';
+}
+/* ---------- UPI payment request (never auto-send money) ---------- */
+function collectPay(){
+ var r=ensureReal();
+ if(document.getElementById("payUpi"))r.pay.upi=val("payUpi");
+ if(document.getElementById("payName"))r.pay.name=val("payName");
+ if(document.getElementById("payAmt"))r.pay.amount=val("payAmt");
+ if(document.getElementById("payNote"))r.pay.note=val("payNote");
+ save();return r.pay;
+}
+function upiLink(p){
+ var q="pa="+encodeURIComponent(p.upi)+"&pn="+encodeURIComponent(p.name||"METO")+"&cu=INR";
+ if(p.amount)q+="&am="+encodeURIComponent(p.amount);
+ if(p.note)q+="&tn="+encodeURIComponent(p.note);
+ return "upi://pay?"+q;
+}
+function payUI(){
+ var p=collectPay();
+ if(!p.upi||p.upi.indexOf("@")<1){setOut("payOut",L("Enter a valid UPI ID like name@okhdfcbank.","सही UPI ID डालो, जैसे name@okhdfcbank।"));return;}
+ var link=upiLink(p);
+ var msg=L("Payment request: ","पेमेंट अनुरोध: ")+(p.amount?("₹"+p.amount+" "):"")+(p.note?("— "+p.note+" "):"")
+  +L("Pay securely in your UPI app: ","अपने UPI ऐप में सुरक्षित पेमेंट करो: ")+link;
+ var out=document.getElementById("payOut");
+ if(out)out.innerHTML=outHTML(msg)+'<div class="qrwrap" id="payQr"></div>'
+  +'<div class="row"><a class="btn" href="'+esc(link)+'">'+ic("rupee")+L("Open UPI app","UPI ऐप खोलो")+'</a>'
+  +'<button class="btn ghost" onclick="copyText(\''+esc(link).replace(/'/g,"\\'")+'\')">'+ic("copy")+L("Copy payment link","पेमेंट लिंक कॉपी करो")+'</button>'
+  +'<button class="btn ghost" onclick="payShareWA()">'+ic("msg")+L("Send request on WhatsApp","WhatsApp पर अनुरोध भेजो")+'</button>'
+  +'<button class="btn ghost" onclick="payShareTG()">'+ic("tg")+L("Send request on Telegram","Telegram पर अनुरोध भेजो")+'</button></div>';
+ try{
+  var qr=document.getElementById("payQr");
+  if(qr&&window.QRCode){qr.innerHTML="";new QRCode(qr,{text:link,width:210,height:210});}
+  else if(qr)qr.innerHTML='<span class="mono">'+esc(link)+'</span>';
+ }catch(_){}
+ realLog("UPI request",L("Payment request created: ","पेमेंट अनुरोध बना: ")+(p.amount?("₹"+p.amount):L("open amount","खुली राशि"))+" → "+p.upi+" · "+L("payer approves in UPI app.","भुगतानकर्ता UPI ऐप में मंज़ूरी देता है।"),true);
+}
+function payMsgText(){
+ var p=collectPay();
+ return L("Namaste! Payment request","नमस्ते! पेमेंट अनुरोध")+(p.amount?(": ₹"+p.amount):"")
+  +(p.note?("\n"+p.note):"")+"\n"+L("Pay securely in your UPI app: ","अपने UPI ऐप में सुरक्षित पेमेंट करो: ")+upiLink(p)
+  +"\n"+L("UPI ID: ","UPI ID: ")+p.upi;
+}
+function payShareWA(){
+ var p=collectPay();
+ if(!p.upi){setOut("payOut",L("Create the UPI request first.","पहले UPI अनुरोध बनाओ।"));return;}
+ var phone=cleanPhone(ensureReal().wa.phone);
+ window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(payMsgText()),"_blank");
+ realLog("UPI request",L("WhatsApp draft opened with payment request.","पेमेंट अनुरोध के साथ WhatsApp ड्राफ़्ट खुला।"),true);
+}
+function payShareTG(){
+ var p=collectPay();
+ if(!p.upi){setOut("payOut",L("Create the UPI request first.","पहले UPI अनुरोध बनाओ।"));return;}
+ tgSend(payMsgText()).then(function(res){
+  var m=L("Payment request sent on Telegram. Message ID: ","पेमेंट अनुरोध Telegram पर भेज गया। Message ID: ")+(res&&res.message_id);
+  setOut("payOut",m);realLog("UPI request",m,true);
+ }).catch(function(e){setOut("payOut",L("Telegram error: ","Telegram त्रुटि: ")+e.message);realLog("UPI request",e.message,false);});
+}
+function secPay(){
+ var r=ensureReal(),p=r.pay;
+ return '<section class="sec" id="sec-pay"><div class="card chan">'
+  +chanHead("rupee",L("Money Agent — UPI payment request + offer","मनी एजेंट — UPI पेमेंट अनुरोध + ऑफ़र"),
+    L("Create a real UPI payment link and QR, then send the request on WhatsApp or Telegram. The payer always approves inside their UPI app.",
+      "असली UPI पेमेंट लिंक और QR बनाओ, फिर अनुरोध WhatsApp या Telegram पर भेजो। भुगतानकर्ता हमेशा अपने UPI ऐप में मंज़ूरी देता है।"),
+    !!p.upi,L("UPI saved","UPI सेव है"),L("Add UPI ID","UPI ID जोड़ो"))
+  +'<div style="margin-top:16px"><div class="grid c2">'
+  +F(L("Your UPI ID (receiving)","तुम्हारी UPI ID (पाने वाली)"),"payUpi","text","name@okhdfcbank",p.upi)
+  +F(L("Name shown to payer","भुगतानकर्ता को दिखने वाला नाम"),"payName","text","Your Shop",p.name)
+  +F(L("Amount in rupees","राशि रुपये में"),"payAmt","number","499",p.amount)
+  +F(L("Note / offer","नोट / ऑफ़र"),"payNote","text",L("Monthly plan","मासिक प्लान"),p.note)+'</div>'
+  +'<div class="row"><button class="btn" onclick="payUI()">'+ic("qr")+L("Create UPI request + QR","UPI अनुरोध + QR बनाओ")+'</button></div>'
+  +'<div id="payOut"></div>'
+  +'<div class="notice warn"><b>'+L("METO never auto-sends money.","METO कभी अपने आप पैसा नहीं भेजता।")+'</b> '
+  +L("No agent can move money from anyone account without that person approving in their bank/UPI app — any app claiming that is a scam risk. METO sends the request and offer; payment stays in the payer hands.",
+     "कोई एजेंट किसी के अकाउंट से पैसा नहीं भेज सकता बिना उस व्यक्ति के बैंक/UPI ऐप में मंज़ूरी दिए — ऐसा दावा करने वाला ऐप स्कैम का जोखिम है। METO अनुरोध और ऑफ़र भेजता है; पेमेंट भुगतानकर्ता के हाथ में रहता है।")+'</div>'
+  +'</div></div></section>';
+}
+/* ---------- Daily automation jobs (browser) + Worker note ---------- */
+function jobRun(job,manual){
+ var r=ensureReal();
+ var done=function(ok,msg){
+  job.lastFired=new Date().toISOString().slice(0,10);save();
+  realLog(L("Daily automation","रोज़ ऑटोमेशन"),msg,ok);
+  if(page==="real")render();
+ };
+ if(job.channel==="telegram"){
+  tgSend(job.msg).then(function(res){done(true,L("Telegram sent. Message ID: ","Telegram भेज गया। Message ID: ")+(res&&res.message_id)+" · "+job.msg.slice(0,100));})
+  .catch(function(e){done(false,L("Telegram failed: ","Telegram असफल: ")+e.message);});
+ }else if(job.channel==="whatsapp"){
+  addApproval("WhatsApp",L("Daily WhatsApp draft","रोज़ WhatsApp ड्राफ़्ट"),job.msg,ensureReal().wa.phone);
+  save();notify(L("WhatsApp draft ready for approval","WhatsApp ड्राफ़्ट मंज़ूरी के लिए तैयार"),job.msg.slice(0,90));
+  done(true,L("WhatsApp draft created in Approval Inbox (browser cannot auto-send).","WhatsApp ड्राफ़्ट Approval Inbox में बना (ब्राउज़र ऑटो-भेज नहीं सकता)।"));
+ }else if(job.channel==="call"){
+  notify(L("Call reminder","कॉल रिमाइंडर"),job.msg.slice(0,90));
+  done(true,L("Call reminder fired: ","कॉल रिमाइंडर चला: ")+job.msg.slice(0,120));
+ }else{
+  notify(L("METO reminder","METO रिमाइंडर"),job.msg.slice(0,90));
+  done(true,job.msg.slice(0,140));
+ }
+ if(manual)toast(L("Automation run started — see activity log","ऑटोमेशन रन शुरू — गतिविधि लॉग देखो"));
+}
+function addJobUI(){
+ var r=ensureReal();
+ var job={id:uid(),channel:val("jobChannel")||"telegram",msg:val("jobMsg"),time:val("jobTime")||"09:00",
+  freq:val("jobFreq")||"daily",active:true,lastFired:"",created:Date.now()};
+ if(!job.msg){toast(L("Write the daily message first","पहले रोज़ वाला संदेश लिखो"));return;}
+ r.jobs.unshift(job);save();render();scrollToId("sec-daily");
+ realLog(L("Daily automation","रोज़ ऑटोमेशन"),L("Created: ","बना: ")+job.channel+" · "+job.time+" · "+job.msg.slice(0,100),true);
+ toast(L("Daily automation created","रोज़ ऑटोमेशन बन गया"));
+}
+function toggleJob(id){var j=ensureReal().jobs.filter(function(x){return x.id===id;})[0];if(j){j.active=!j.active;save();render();scrollToId("sec-daily");}}
+function delJob(id){var r=ensureReal();r.jobs=r.jobs.filter(function(x){return x.id!==id;});save();render();scrollToId("sec-daily");}
+function runJobUI(id){var j=ensureReal().jobs.filter(function(x){return x.id===id;})[0];if(j)jobRun(j,true);}
+function checkJobs(){
+ try{
+  var r=ensureReal(),now=new Date();
+  var hhmm=("0"+now.getHours()).slice(-2)+":"+("0"+now.getMinutes()).slice(-2);
+  var today=now.toISOString().slice(0,10);
+  r.jobs.forEach(function(j){
+   if(j.active&&j.time===hhmm&&j.lastFired!==today)jobRun(j,false);
+  });
+ }catch(_){}
+}
+setInterval(checkJobs,30000);
+function secDaily(){
+ var r=ensureReal();
+ var h='<section class="sec" id="sec-daily"><div class="card chan">'
+  +chanHead("clock",L("Daily Automation — agent works on schedule","रोज़ ऑटोमेशन — एजेंट शेड्यूल पर काम करे"),
+    L("Pick a channel, message and time. Telegram sends for real; WhatsApp becomes an approval draft; call becomes a reminder. While this page is open it fires on time.",
+      "चैनल, संदेश और समय चुनो। Telegram असली भेजता है; WhatsApp मंज़ूरी ड्राफ़्ट बनता है; कॉल रिमाइंडर बनता है। पेज खुला रहते समय पर चलता है।"),
+    r.jobs.some(function(j){return j.active;}),r.jobs.filter(function(j){return j.active;}).length+" "+L("active","एक्टिव"),L("No daily job yet","अभी कोई रोज़ काम नहीं"))
+  +'<div style="margin-top:16px"><div class="grid c2">'
+  +SEL(L("Channel","चैनल"),"jobChannel",[["telegram","Telegram — "+L("real send","असली भेजना")],["whatsapp","WhatsApp — "+L("approval draft","मंज़ूरी ड्राफ़्ट")],["call",L("Call reminder","कॉल रिमाइंडर")],["reminder",L("Reminder only","सिर्फ़ रिमाइंडर")]],"telegram")
+  +F(L("Time","समय"),"jobTime","time","","09:00")
+  +SEL(L("Frequency","कितनी बार"),"jobFreq",[["daily",L("Daily","रोज़")],["weekly",L("Weekly (same weekday)","साप्ताहिक (वही दिन)")]],"daily")
+  +'</div>'
+  +TA(L("Message / task","संदेश / काम"),"jobMsg",L("Example: Good morning! Today offer: 20% off. Reply YES to book.","उदाहरण: सुप्रभात! आज का ऑफ़र: 20% छूट। बुक करने के लिए YES लिखो।"),"")
+  +'<div class="row"><button class="btn" onclick="addJobUI()">'+ic("plus")+L("Create daily automation","रोज़ ऑटोमेशन बनाओ")+'</button>'
+  +'<button class="btn ghost" onclick="go(\'auto\');setTimeout(function(){scrollToId(\'sec-schedules\')},200)">'+ic("zap")+L("Phone-off 24x7 schedules (Worker)","फ़ोन बंद 24x7 शेड्यूल (Worker)")+'</button></div>';
+ if(r.jobs.length){
+  h+='<div class="grid" style="margin-top:16px">'+r.jobs.map(function(j){
+   return '<div class="listrow"><span class="aicon">'+ic(j.channel==="telegram"?"tg":j.channel==="whatsapp"?"msg":j.channel==="call"?"phone":"bell")+'</span>'
+    +'<span style="flex:1;min-width:0"><b>'+esc(j.channel)+" · "+esc(j.time)+" · "+esc(j.freq)+'</b>'
+    +'<span style="display:block;color:var(--mut);font-size:13px;line-height:1.5">'+esc(j.msg)+'</span></span>'
+    +'<span class="badge '+(j.active?"ok":"grey")+'">'+(j.active?L("Active","एक्टिव"):L("Paused","रुका"))+'</span>'
+    +'<button class="btn small" onclick="runJobUI(\''+j.id+'\')">'+ic("play")+L("Run now","अभी चलाओ")+'</button>'
+    +'<button class="btn small ghost" onclick="toggleJob(\''+j.id+'\')">'+(j.active?L("Pause","रोकें"):L("Start","शुरू"))+'</button>'
+    +'<button class="btn small danger" onclick="delJob(\''+j.id+'\')">'+ic("trash")+'</button></div>';
+  }).join("")+'</div>';
+ }
+ h+='<div class="notice">'+L("Phone-off, browser-closed daily sending is the Worker job: Cloudflare cron runs your schedule and stores results per user (Auto Center → Schedules + Server). This page job is the instant browser version — both are labelled honestly, neither is fake.",
+   "फ़ोन बंद, ब्राउज़र बंद रोज़ भेजना Worker का काम है: Cloudflare cron तुम्हारा शेड्यूल चलाता है और परिणाम हर यूज़र के लिए सेव करता है (Auto Center → Schedules + Server)। इस पेज का काम तुरंत ब्राउज़र संस्करण है — दोनों ईमानदारी से लेबल हैं, कोई नकली नहीं।")+'</div>'
+  +'</div></div></section>';
+ return h;
+}
+/* ---------- Real Agents page ---------- */
+function pageReal(){
+ var r=ensureReal();
+ var live=[["lock","Firebase",fbReady(),r.fbUser?r.fbUser.email:L("config ready","config तैयार")],
+  ["tg","Telegram",tgReady(),r.tg.botName||L("bot + chat","बॉट + चैट")],
+  ["msg","WhatsApp",waServerReady(),L("Worker template","Worker टेम्पलेट")],
+  ["spark","Gemini AI",!!(S.settings.geminiKey||"").trim(),L("agent brain","एजेंट दिमाग")]];
+ var h='<div class="page"><section class="hero"><span class="badge">'+ic("radio")+" "+L("Real Agents · Live Channels","Real Agents · लाइव चैनल")+'</span>'
+  +'<h1 style="margin-top:12px">'+L("Agents that <span>actually do the work.</span>","एजेंट जो <span>सच में काम करते हैं।</span>")+'</h1>'
+  +'<p>'+L("Real Firebase login, real Telegram sending, WhatsApp template through your Worker, Instagram official route, call agent, UPI payment requests and daily automation — every button shows a real result or a real error. Nothing fake.",
+     "असली Firebase लॉगिन, असली Telegram भेजना, तुम्हारे Worker से WhatsApp टेम्पलेट, Instagram आधिकारिक रास्ता, कॉल एजेंट, UPI पेमेंट अनुरोध और रोज़ ऑटोमेशन — हर बटन असली परिणाम या असली त्रुटि दिखाता है। कुछ नकली नहीं।")+'</p>'
+  +pipeHTML()
+  +'<div class="chips">'
+  +[["sec-firebase","Firebase"],["sec-telegram","Telegram"],["sec-whatsapp","WhatsApp"],["sec-instagram","Instagram"],
+     ["sec-call",L("Call","कॉल")],["sec-pay","UPI"],["sec-daily",L("Daily","रोज़")],["sec-reallog",L("Activity","गतिविधि")]]
+    .map(function(c){return '<button class="chip" onclick="scrollToId(\''+c[0]+'\')">'+c[1]+'</button>';}).join("")
+  +'</div></section>'+tickerHTML();
+ h+='<div class="stats">'+live.map(function(s){
+  return '<div class="stat"><span class="ic">'+ic(s[0])+'</span><b style="font-size:17px">'+esc(s[1])+'</b><span>'+statusPill(s[2],s[2]?L("Live","लाइव"):L("Not connected","कनेक्ट नहीं"))+'<br>'+esc(s[3]||"")+'</span></div>';
+ }).join("")+'</div>';
+ h+='<section class="sec"><div class="card"><div class="sec-head" style="margin:0"><span class="aicon">'+ic("shield")+'</span><div><h2>'+L("Reality board — what is real, what needs a server","सच्चाई बोर्ड — क्या असली है, किसे सर्वर चाहिए")+'</h2></div></div>'
+  +'<div class="grid c2" style="margin-top:14px">'
+  +[[L("Real in this browser now","इस ब्राउज़र में अभी असली"),L("Firebase login (your config), Telegram send, WhatsApp draft, call dialer, UPI request + QR, daily jobs while page is open, chat agent.","Firebase लॉगिन (तुम्हारा config), Telegram भेजना, WhatsApp ड्राफ़्ट, कॉल डायलर, UPI अनुरोध + QR, पेज खुला रहते रोज़ काम, चैट एजेंट।")],
+    [L("Real with your Worker","तुम्हारे Worker के साथ असली"),L("Phone-off schedules, WhatsApp Cloud template sending, server credits/plans, per-user results. Connect it in Auto Center.","फ़ोन बंद शेड्यूल, WhatsApp Cloud टेम्पलेट भेजना, सर्वर क्रेडिट/प्लान, हर यूज़र के परिणाम। Auto Center में कनेक्ट करो।")],
+    [L("Needs official approval","आधिकारिक मंज़ूरी चाहिए"),L("Instagram publishing (Meta app review), automatic voice calls (telephony provider + consent). METO prepares everything and shows the exact steps.","Instagram पब्लिशिंग (Meta ऐप रिव्यू), ऑटोमैटिक वॉइस कॉल (टेलीफ़ोनी प्रोवाइडर + सहमति)। METO सब तैयार करता है और सटीक स्टेप्स दिखाता है।")],
+    [L("Never automatic","कभी ऑटोमैटिक नहीं"),L("Sending money. METO creates the UPI request and offer; the payer approves in their own UPI app. That is how real payments stay safe.","पैसा भेजना। METO UPI अनुरोध और ऑफ़र बनाता है; भुगतानकर्ता अपने UPI ऐप में मंज़ूरी देता है। असली पेमेंट ऐसे ही सुरक्षित रहता है।")]]
+   .map(function(x){return '<div class="notice" style="margin:0"><b>'+x[0]+'</b><br>'+x[1]+'</div>';}).join("")
+  +'</div></div></section>';
+ h+=secFirebase()+secTelegram()+secWhatsApp()+secInstagram()+secCall()+secPay()+secDaily();
+ h+='<section class="sec" id="sec-reallog"><div class="sec-head"><span class="aicon">'+ic("activity")+'</span><div><h2>'+L("Real activity log","असली गतिविधि लॉग")+'</h2><p>'+L("Every real send, login, draft and error — with time.","हर असली भेजना, लॉगिन, ड्राफ़्ट और त्रुटि — समय के साथ।")+'</p></div></div>'
+  +'<div id="realLogBox">'+realLogHTML()+'</div></section>';
+ return h+'</div>';
+}
+/* ---------- Always-on chat agent ---------- */
+var chatOpen=false;
+function renderChatFab(){
+ ensureReal();
+ var fab=document.getElementById("chatFab");
+ if(!fab){
+  fab=document.createElement("button");fab.id="chatFab";fab.className="chatfab";
+  fab.setAttribute("aria-label",L("Chat with METO agent","METO एजेंट से चैट करो"));
+  fab.onclick=function(){toggleChat();};
+  document.body.appendChild(fab);
+  var panel=document.createElement("div");panel.id="chatPanel";panel.className="chatpanel";
+  document.body.appendChild(panel);
+ }
+ fab.innerHTML=ic("msg")+'<span class="livedot"></span>';
+ var panel2=document.getElementById("chatPanel");
+ if(panel2&&!chatOpen)panel2.className="chatpanel";
+ if(panel2&&chatOpen)drawChat();
+}
+function toggleChat(force){
+ chatOpen=(force===true)?true:!chatOpen;
+ renderChatFab();
+ var panel=document.getElementById("chatPanel");
+ if(panel)panel.className="chatpanel"+(chatOpen?" open":"");
+ if(chatOpen){drawChat();setTimeout(function(){var e=document.getElementById("chatIn2");if(e)e.focus();},120);}
+}
+function chatSeed(){
+ var r=ensureReal();
+ if(!r.chat.length){
+  r.chat.push({role:"bot",text:L("Namaste! I am your METO agent — always here. Tell me work like: 'Telegram par offer bhejo', 'WhatsApp draft banao', 'Call karo 98765...', 'UPI 499 request banao', or ask anything.",
+   "नमस्ते! मैं तुम्हारा METO एजेंट हूँ — हमेशा यहाँ। काम ऐसे बोलो: 'Telegram पर ऑफ़र भेजो', 'WhatsApp ड्राफ़्ट बनाओ', 'कॉल करो 98765...', 'UPI 499 अनुरोध बनाओ', या कुछ भी पूछो।"),at:Date.now()});
+  save();
+ }
+}
+function drawChat(){
+ chatSeed();
+ var r=ensureReal(),panel=document.getElementById("chatPanel");
+ if(!panel)return;
+ panel.className="chatpanel open";
+ panel.innerHTML='<div class="chathead"><span class="aicon">'+ic("bot")+'</span><div style="flex:1"><b>METO Agent</b><small><span class="livedot"></span>'+L("Always on · real actions","हमेशा चालू · असली कार्रवाई")+'</small></div>'
+  +'<button class="iconbtn" onclick="toggleChat(false)" aria-label="Close">'+ic("x")+'</button></div>'
+  +'<div class="chatbody" id="chatBody2">'
+  +r.chat.slice(-40).map(function(m){return '<div class="bubble '+(m.role==="me"?"me":"bot")+'">'+esc(m.text)+'</div>';}).join("")
+  +'</div><div class="chatquick">'
+  +[[L("Telegram offer bhejo","Telegram ऑफ़र भेजो"),"Telegram par offer bhejo: "+L("Today 20% off. Reply YES to book.","आज 20% छूट। बुक करने के लिए YES लिखो।")],
+    [L("WhatsApp draft","WhatsApp ड्राफ़्ट"),"WhatsApp draft: "+L("Namaste! Your booking is confirmed for tomorrow.","नमस्ते! आपकी बुकिंग कल के लिए कन्फ़र्म है।")],
+    [L("UPI request","UPI अनुरोध"),"UPI 499 request banao"],
+    [L("Daily automation","रोज़ ऑटोमेशन"),L("Daily automation kaise banau?","रोज़ ऑटोमेशन कैसे बनाऊँ?")]]
+   .map(function(q){return '<button class="chip" onclick="chatQuick(this)" data-q="'+esc(q[1])+'">'+esc(q[0])+'</button>';}).join("")
+  +'</div><div class="chatfoot"><input id="chatIn2" placeholder="'+L("Tell METO what to do...","METO को काम बोलो...")+'" onkeydown="if(event.key===\'Enter\')chatSendUI()">'
+  +'<button class="btn" onclick="chatSendUI()">'+ic("send")+'</button></div>';
+ var body=document.getElementById("chatBody2");
+ if(body)body.scrollTop=body.scrollHeight;
+}
+function chatQuick(btn){var e=document.getElementById("chatIn2");if(e){e.value=btn.getAttribute("data-q")||"";chatSendUI();}}
+function chatPush(role,text){
+ var r=ensureReal();r.chat.push({role:role,text:String(text||"").slice(0,3000),at:Date.now()});
+ r.chat=r.chat.slice(-80);save();drawChat();
+}
+function chatTyping(on){
+ var body=document.getElementById("chatBody2");if(!body)return;
+ var old=document.getElementById("chatTyping");if(old)old.remove();
+ if(on){var d=document.createElement("div");d.id="chatTyping";d.className="bubble bot";
+  d.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';body.appendChild(d);body.scrollTop=body.scrollHeight;}
+}
+function chatSendUI(){
+ var e=document.getElementById("chatIn2");if(!e)return;
+ var text=e.value.trim();if(!text)return;
+ e.value="";chatPush("me",text);chatTyping(true);
+ chatHandle(text).then(function(reply){chatTyping(false);chatPush("bot",reply);})
+ .catch(function(err){chatTyping(false);chatPush("bot",L("Error: ","त्रुटि: ")+(err&&err.message||err));});
+}
+function chatHandle(text){
+ var low=text.toLowerCase(),r=ensureReal();
+ var after=function(){var i=text.indexOf(":");return i>-1?text.slice(i+1).trim():"";};
+ if(/telegram/.test(low)){
+  var msg=after()||text.replace(/telegram/i,"").replace(/(par|per|bhejo|send|message)/gi,"").trim()
+   ||L("Hello from METO agent.","METO एजेंट से नमस्ते।");
+  if(!tgReady())return Promise.resolve(L("Telegram is not connected yet. Open Real Agents → Telegram, paste your @BotFather token, tap Test bot and Find my chat ID. Then I will send for real — no fake send.",
+   "Telegram अभी कनेक्ट नहीं है। Real Agents → Telegram खोलो, @BotFather टोकन पेस्ट करो, बॉट टेस्ट और chat ID खोजो दबाओ। फिर मैं सच में भेजूँगा — नकली भेजना नहीं।"));
+  return tgSend(msg).then(function(res){
+   realLog("Telegram",L("Chat agent sent. Message ID: ","चैट एजेंट ने भेजा। Message ID: ")+(res&&res.message_id),true);
+   return L("Done — sent on Telegram for real. Message ID: ","हो गया — Telegram पर सच में भेज गया। Message ID: ")+(res&&res.message_id)+"\n"+msg;
+  }).catch(function(e){return L("Telegram error: ","Telegram त्रुटि: ")+e.message;});
+ }
+ if(/whatsapp/.test(low)){
+  var wmsg=after()||L("Namaste! This message was prepared by my METO agent.","नमस्ते! यह संदेश मेरे METO एजेंट ने तैयार किया है।");
+  var phone=cleanPhone(r.wa.phone);
+  addApproval("WhatsApp",L("Chat WhatsApp draft","चैट WhatsApp ड्राफ़्ट"),wmsg,r.wa.phone);save();
+  realLog("WhatsApp draft",L("Chat agent created approval draft.","चैट एजेंट ने मंज़ूरी ड्राफ़्ट बनाया।"),true);
+  return Promise.resolve(L("WhatsApp draft ready and saved in Approval Inbox:\n","WhatsApp ड्राफ़्ट तैयार है और Approval Inbox में सेव है:\n")+wmsg
+   +"\n"+L("Open Real Agents → WhatsApp to send it in one tap, or connect the Worker for approved-template sending.","एक टैप में भेजने के लिए Real Agents → WhatsApp खोलो, या approved-टेम्पलेट भेजने के लिए Worker कनेक्ट करो।"));
+ }
+ if(/(call|कॉल)/.test(low)){
+  var num=cleanPhone(text);
+  if(num.length>=10){
+   r.call.number=num;save();
+   realLog("Call agent",L("Chat agent prepared call to ","चैट एजेंट ने कॉल तैयार किया: ")+num,true);
+   return Promise.resolve(L("Call ready for +","कॉल तैयार है +")+num+L(". Open Real Agents → Call Agent and tap Call now — your dialer will open and you confirm. A browser cannot secretly auto-call.",
+    "। Real Agents → Call Agent खोलकर अभी कॉल करो दबाओ — डायलर खुलेगा और तुम कन्फ़र्म करोगे। ब्राउज़र चुपके से ऑटो-कॉल नहीं कर सकता।"));
+  }
+  return Promise.resolve(L("Give me the number like: Call karo 919876543210 — I will prepare the call and script.","नंबर ऐसे दो: कॉल करो 919876543210 — मैं कॉल और स्क्रिप्ट तैयार करूँगा।"));
+ }
+ if(/(upi|payment|paisa|पैसा|pay)/.test(low)){
+  var amt=(text.match(/\d+(\.\d+)?/)||[])[0]||"";
+  if(amt)r.pay.amount=amt;save();
+  if(!r.pay.upi)return Promise.resolve(L("First save your receiving UPI ID in Real Agents → Money Agent. Then I will create the real payment link + QR. I never auto-send money — the payer approves in their UPI app.",
+   "पहले Real Agents → Money Agent में अपनी पाने वाली UPI ID सेव करो। फिर मैं असली पेमेंट लिंक + QR बनाऊँगा। मैं कभी अपने आप पैसा नहीं भेजता — भुगतानकर्ता अपने UPI ऐप में मंज़ूरी देता है।"));
+  var link=upiLink(r.pay);
+  realLog("UPI request",L("Chat agent created payment request ","चैट एजेंट ने पेमेंट अनुरोध बनाया ")+(amt?("₹"+amt):""),true);
+  return Promise.resolve(L("UPI payment request ready","UPI पेमेंट अनुरोध तैयार है")+(amt?(" — ₹"+amt):"")+":\n"+link
+   +"\n"+L("Send it on WhatsApp/Telegram from Real Agents → Money Agent. Payer approves in their UPI app.","Real Agents → Money Agent से WhatsApp/Telegram पर भेजो। भुगतानकर्ता अपने UPI ऐप में मंज़ूरी देगा।"));
+ }
+ if(/(daily|roz|रोज़|schedule|automation)/.test(low)){
+  return Promise.resolve(L("Daily automation: open Real Agents → Daily Automation, pick Telegram/WhatsApp/Call, write the message and time, create it. Telegram sends for real while the page is open; phone-off 24x7 runs from your Worker cron in Auto Center.",
+   "रोज़ ऑटोमेशन: Real Agents → Daily Automation खोलो, Telegram/WhatsApp/Call चुनो, संदेश और समय लिखो, बनाओ। पेज खुला रहते Telegram सच में भेजता है; फ़ोन बंद 24x7 तुम्हारे Worker cron से Auto Center में चलता है।"));
+ }
+ if(/(firebase|login|sign)/.test(low)){
+  return Promise.resolve(r.fbUser
+   ?L("You are signed in with Firebase as ","तुम Firebase से साइन इन हो: ")+(r.fbUser.email||r.fbUser.name)
+   :L("Firebase login: open Real Agents → Firebase, paste your firebaseConfig, save, then Continue with Google or email sign in. Steps are written there — real users appear in your Firebase Console.",
+     "Firebase लॉगिन: Real Agents → Firebase खोलो, firebaseConfig पेस्ट करो, सेव करो, फिर Google या ईमेल से साइन इन करो। स्टेप्स वहाँ लिखे हैं — असली यूज़र तुम्हारे Firebase Console में दिखेंगे।"));
+ }
+ if((S.settings.geminiKey||"").trim()){
+  if(curUser()&&creditBlock(RUN_COST))return Promise.resolve(creditBlockMsg());
+  return gemini("You are METO, an always-on automation agent for an Indian user. Reply helpfully and briefly. User: "+text)
+   .then(function(out){
+    if(curUser())deductCredits("Command","METO Chat",uid());
+    return out;
+   }).catch(function(e){return L("AI error: ","AI त्रुटि: ")+e.message;});
+ }
+ return Promise.resolve(L("I can do real work right now: 'Telegram par offer bhejo: ...', 'WhatsApp draft: ...', 'Call karo 91...', 'UPI 499 request banao', 'Daily automation kaise banau?' Add a free Gemini key in Settings and I will also answer any question with real AI.",
+  "मैं अभी असली काम कर सकता हूँ: 'Telegram पर ऑफ़र भेजो: ...', 'WhatsApp ड्राफ़्ट: ...', 'कॉल करो 91...', 'UPI 499 अनुरोध बनाओ', 'रोज़ ऑटोमेशन कैसे बनाऊँ?' Settings में मुफ़्त Gemini कुंजी डालो तो मैं हर सवाल का जवाब असली AI से भी दूँगा।"));
+}
+
 /* ============ render ============ */
 function render(){
  document.documentElement.lang=S.settings.lang==="hi"?"hi":"en";document.body.classList.toggle("dark",!!S.settings.dark);
  renderChrome();
- var pages={home:pageHome,auto:pageAuto,outcomes:pageOutcomes,growth:pageGrowth,compare:pageCompare,agents:pageAgents,create:pageCreate,templates:pageTemplates,teams:pageTeams,studio:pageStudio,runs:pageRuns,integrations:pageIntegrations,knowledge:pageKnowledge,analytics:pageAnalytics,usage:pageUsage,billing:pageBilling,settings:pageSettings,help:pageHelp,tools:pageTools};
+ var pages={home:pageHome,real:pageReal,auto:pageAuto,outcomes:pageOutcomes,growth:pageGrowth,compare:pageCompare,agents:pageAgents,create:pageCreate,templates:pageTemplates,teams:pageTeams,studio:pageStudio,runs:pageRuns,integrations:pageIntegrations,knowledge:pageKnowledge,analytics:pageAnalytics,usage:pageUsage,billing:pageBilling,settings:pageSettings,help:pageHelp,tools:pageTools};
  var fn=pages[page]||pageHome;
  document.getElementById("view").innerHTML=fn();
+ try{initReveal();renderChatFab();}catch(e){}
 }
 if(window.speechSynthesis)speechSynthesis.getVoices();
 render();
